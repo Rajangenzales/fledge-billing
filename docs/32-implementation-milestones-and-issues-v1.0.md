@@ -142,3 +142,9 @@ Changes to V1 scope, statutory behaviour, security commitments or release gates 
 ---
 
 **Planning principle:** Keep the work small enough to verify, the dependencies visible, and the release gate honest.
+
+## 8. Backlog reconciliation (7 December 2026)
+The issue groups and issue descriptions above were created as an execution backlog. Their original status labels and milestone grouping are not a live implementation dashboard. Several listed work items have since merged; current capability status and evidence are maintained in [docs/31](./31-product-completion-prd-v1.1.md) and [docs/38](./38-current-implementation-status.md). Use [docs/34](./34-v1-acceptance-runbook.md) for outstanding manual acceptance and release gates. Do not reopen completed implementation issues solely because the original backlog table still describes their work.
+
+V1 distribution is PWA-only. Desktop installers and cloud synchronization are deferred. PDF download/share has an observed runtime module-loading failure and remains unresolved; it is a release blocker until diagnosed and verified. The one-week execution plan must be derived from the current open gates, not copied mechanically from the original issue ordering.
+
