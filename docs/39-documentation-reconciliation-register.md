@@ -53,6 +53,10 @@ The README is an index and summary, not the authority for detailed status. GitHu
 - The backup feature is encrypted export/restore, not encryption-at-rest for the live browser database.
 - The PRD's broad GST ambition is not the same as current automated legal determination. Use the constrained scenario review.
 - PDF download/share implementation claims do not override the observed hosted-runtime failure. The defect remains open until root-caused and manually verified.
+- The original docs/04 entity list is conceptual: `district`, `app_setting` and `audit_event` are not present in the inspected current SQLite/IndexedDB schema; `business_setting` exists in SQLite, and the original `payment` entity evolved into receipt/allocation/adjustment events.
+- docs/06's broader layout controls are not all implemented. Current template customization is limited to protected sections/fields, labels/order/visibility, custom fields, brand colour, limited font choice and density; no unrestricted layout designer exists.
+- docs/13's future-dated invoice and historical-import rules remain proposed and are not enforced by the inspected finalization path.
+- docs/14's original implementation sequence is historical and superseded; docs/18–19 authoring-time test statements are superseded by current automated test evidence, while receipt print/PDF remains application-layer only without browser UI wiring.
 
 ## 5. Open reconciliation / evidence items
 
