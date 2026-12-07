@@ -896,3 +896,19 @@ The SQLite schema is normalized into child tables and later additive migrations;
 The shared BillingDocument type and application toDocument() populate logoReferenceSnapshot from the business profile. Browser IndexedDB writeDocument() persists the full document record, and preview.ts uses the stored reference to load bytes from logoAssets. However, the inspected SQLite persistence readDocument() SELECT/return mapping and writeDocument() INSERT/UPDATE mapping contain no logoReferenceSnapshot column or property mapping. The SQLite document tests do not mention this property.
 
 **Classification:** Confirmed SQLite/IndexedDB adapter-parity defect. A document finalized through the SQLite path can lose its logo reference on persistence/reload, so the later preview/export path cannot recover the original logo from the document snapshot. Record for Phase 2 code verification and correction; do not silently treat it as implemented.
+
+
+## 41. Persistence adapter parity audit summary
+
+| Aggregate | Inspected mapping | Finding |
+|---|---|---|
+| Business profile | SQLite business.ts readBusiness/insertBusiness/updateBusiness/replaceSettings; browser business store; business profile application contract | All current profile fields map, with payment_details and invoice_preferences in business_setting. Single-business invariant enforced. No district_id. |
+| Customer | SQLite customer.ts toStoredCustomer and CRUD; browser customers store; Customer application/domain contracts | name/contact/GST registration/address/state/pincode/notes/creditDays/active/timestamps map. No district_id. Migration 15 adds credit_days; legacy default behaviour is tested. |
+| Product and saved rate | SQLite product.ts toStoredProduct/toSavedGstRate/writeProduct; browser products/savedGstRates; domain product types | Product fields and saved rate ownership map. Tax categories are controlled reference data. No statutory HSN/SAC catalogue. |
+| Billing document | application BillingDocument/toDocument; SQLite document.ts readDocument/writeDocument; browser writeDocument/finalizeBrowserDocument | Most aggregate properties map to normalized SQLite columns/child tables or nested IndexedDB records. Confirmed missing SQLite logoReferenceSnapshot mapping. Legacy partial/paid statuses remain in type/schema. |
+| Template | SQLite template.ts readTemplate/revision/custom-field operations; browser templates store; domain template model | Revision/default/section/field/custom-field/brand/font/density model represented. Arbitrary layout controls absent by design; no additional persistence field mismatch identified in the reviewed contract. |
+| Customer receipt | SQLite customer-receipt.ts; browser customerReceipts; receipt identity snapshot | Receipt idempotency, identity snapshot and historical rendering are tested. Ordinary receipt PDF API exists; browser output UI absent. |
+| Allocation and adjustment events | SQLite allocation.ts and payment-adjustment.ts; browser paymentAllocationEvents/paymentAdjustmentEvents | Append-only allocation/release/refund/reversal events; tests cover invariants and idempotency. |
+| Customer payment activity | Application read model; SQLite and IndexedDB snapshot readers | Derived balances and event history are read from one consistent snapshot; separate downloadable statement absent. |
+
+**Serializer close-out:** The confirmed cross-adapter mismatch is logoReferenceSnapshot. The document status enum/schema mismatch is a separate domain-contract issue. All other reviewed core aggregate mappings are recorded above; remaining unverified edge cases are explicitly classified as manual acceptance or future code-verification work rather than presumed parity.
