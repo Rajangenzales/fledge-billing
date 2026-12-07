@@ -158,3 +158,7 @@ M8 implementation may begin only after:
 - M5/M6/M7 dependencies are confirmed sufficient for immutable tax/party snapshots and deterministic rendering.
 
 Until then, M8-01 is a research/decision milestone only. No payment code, schema migration or statutory tax automation is authorized by this document.
+
+
+## Current implementation check (7 December 2026)
+The future-date and historical-import controls in this document remain proposed product/compliance decisions, not verified implementation. Inspection of the current application document workflow shows that the user-selected documentDate is used to derive the financial year, and finalization records a separate finalizedAt timestamp; the inspected application and SQLite finalization paths do not enforce a rule rejecting a future-dated GST tax invoice or provide a dedicated historical-import workflow. No test proving either control was found in the reviewed test files. Treat this as an implementation gap requiring qualified practitioner and product-owner approval before release; do not infer that the proposed policy is enforced by the current application.
