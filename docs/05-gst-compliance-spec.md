@@ -79,3 +79,9 @@ Not V1: GSTR-1 filing, GSTR-3B assistance, e-invoicing, e-way bill, advanced RCM
 
 ## 21. Compliance Review Rule
 Before every release that changes GST behaviour, verify the implementation against current official sources and record the review date and source references.
+
+## 22. Current implementation boundary and review status (7 December 2026)
+This document defines intended GST compliance architecture and requirements. It is not evidence that all listed rules are implemented or legally approved. The current engine accepts a user-entered GST rate and an explicitly selected place of supply; it calculates supported tax components from the known supplier jurisdiction and selected place of supply. HSN/SAC rate classification, legal place-of-supply determination, comprehensive reverse-charge applicability, cess and several transaction-specific cases are not automated. See [gst-supported-scenarios-review.md](./gst-supported-scenarios-review.md) and [docs/38](./38-current-implementation-status.md).
+
+A qualified practitioner review has been reported by the project owner, but the reviewer identity/qualification, sources and amendment cut-off, reviewed scenarios, findings and explicit approval are not yet fully recorded in the repository. Therefore this document and the calculation tests must not be described as a complete GST compliance sign-off. Unresolved statutory decisions in [docs/13](./13-m8-01-gst-compliance-and-product-decisions.md) remain gated. Do not implement legal determinations by inference.
+
