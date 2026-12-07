@@ -378,20 +378,23 @@ Do not silently upgrade any row to Pass. The exact deployed URL and commit SHA f
 
 ## 17. Remaining trace work
 
-A targeted source review has now covered the original foundation documents (01–11), payments/GST and async repository design records (12–30), and current completion, backlog, PWA, acceptance, hosting, backup and architecture records (31–40), including the GST supported-scenarios review. The matrix contains initial requirement crosswalks and exact named tests for selected critical paths. This is **not** yet an exhaustive line-by-line trace of every requirement in every document.
+The current trace pass has now:
+- Reviewed the source-document groups 01–40 and the GST supported-scenarios review.
+- Mapped the PRD V1.1 workstreams A0–M12 and their explicit acceptance criteria to implementation, tests, manual evidence or open status.
+- Traced the original docs/04 entities and key BillingDocument property groups to SQLite, IndexedDB, application paths and test files.
+- Inventoried all 45 test files found in the repository tree and recorded named cases for the critical money, GST, document, template, payment, migration, backup, PWA and UI paths.
+- Recorded owner-observed hosted-session findings separately from automated tests.
+- Reconciled known stale statements in docs/04, 06, 13, 14, 18, 19, 30, 31, 32, 34, 38, 39 and README; the exact changes are described in docs/39.
 
-The remaining work before Phase 1 can close is:
+The remaining work before Phase 1 can close is now narrower:
 
-1. Expand the PRD workstream and end-to-end acceptance journey into individual trace rows, including every acceptance criterion and dependency.
-2. Complete field-by-field mapping for every docs/04 logical field and every migration-added field to SQLite DDL, IndexedDB record shape, writer, reader, validation and test evidence.
-3. Trace every invoice-template, update, security, privacy, backup, offline and platform requirement to exact code/test evidence or explicit absence.
-4. Verify all original and later document statements against the authoritative current status; mark historical statements as superseded where needed.
-5. Close or formally defer product-owner decisions and documentation conflicts; record missing evidence without assuming a pass.
-6. Run and retain documentation validation and current-main CI evidence after the final reconciliation commits.
-7. Only then create the final frozen specification baseline and refreshed project document pack.
+1. Finish the per-property serializer audit for nested IndexedDB document records and migration-added SQLite fields, confirming every reader/writer/validator against the application aggregate and test evidence.
+2. Run a final document-link/consistency validation across all Markdown sources; the targeted relative links inspected so far resolve, but a complete automated link check has not yet been retained.
+3. Complete the final GitHub Actions run on the latest reconciliation commit. Multiple prior reconciliation commits passed; one intermediate test-stage failure was followed by green runs, with no root cause established for that transient failure.
+4. Keep product-owner decisions explicitly open or deferred where approval/evidence is missing. This includes GST-practitioner evidence, future-date policy approval, document/payment status enum cleanup, credit/debit note scope, one-versus-multiple business profiles, hosting/signing, support and private-pilot versus commercial scope.
+5. Only after the preceding evidence is complete, publish the frozen specification baseline and refreshed ChatGPT Project document pack.
 
-Do not mark this matrix complete or freeze the documentation baseline until these steps are finished.
-
+Do not mark this matrix complete or freeze the documentation baseline until these remaining checks are finished.
 
 ## 18. QA and release workstream trace (PRD M11–M12)
 
