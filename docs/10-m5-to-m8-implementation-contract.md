@@ -32,11 +32,11 @@ This is an implementation specification, not permission to implement all four mi
 - The project is a TypeScript pnpm monorepo with domain, application, persistence and app packages.
 - Local persistence uses SQLite and versioned migrations.
 - Money uses exact arithmetic and explicit half-up rounding; never use JavaScript floating-point arithmetic for money.
-- M4 stores documents, items, charges and numbering. M4 does not calculate CGST, SGST, UTGST or IGST.
-- M4 tax_total remains zero pending M5. Do not treat the current zero tax total as a completed GST calculation.
-- M4 has no template reference implementation, PDF renderer, payment repository, user account/authentication system or email verification workflow.
-- The current app package is a CLI/local HTTP health shell, not a completed login-enabled customer UI.
-- The current business profile persistence is single-business oriented. Do not claim cloud multi-tenancy exists.
+- At the M4 planning snapshot, document, item, charge and numbering persistence existed; GST components were deferred to M5. This is historical milestone context, not current product status.
+- At that M4 snapshot, tax_total remained zero pending M5. The current constrained GST engine and its limits are documented in docs/05, docs/38 and the GST supported-scenarios review.
+- At that M4 snapshot, templates, PDF output and payment repositories were not yet implemented. Later template/output/payment delivery is recorded in docs/06, docs/15 and docs/17–20. Account/authentication and email verification remain absent from the current V1 baseline.
+- At the original M4 planning snapshot, the app package was a CLI/local HTTP health shell. This statement is superseded by the browser PWA implementation and current status in docs/31 and docs/38.
+- The original SQLite business profile was single-business oriented. The current browser PWA also enforces one business profile per local installation; cloud multi-tenancy is not implemented.
 
 ---
 
