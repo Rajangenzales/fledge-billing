@@ -281,7 +281,65 @@ The payment specifications were checked against docs 12 and 14–20 and the curr
 5. **GST practitioner review:** several records say the owner reported a review, but the reviewer identity/qualification, checked source amendments, reviewed scenarios, findings and explicit approval are absent. This remains an evidence gap, not a claim that no review occurred.
 6. **Business profile cardinality:** current browser IndexedDB enforces at most one business profile in a local installation. docs/34 records one-versus-multiple business profiles as an unresolved owner decision. This is a product-scope decision and acceptance constraint, not something to infer from the database.
 
-## 17. Remaining trace work
+
+## 17. Template, preview and PWA automated-test trace
+
+### Template safety and historical rendering
+
+packages/domain/src/template.test.ts:
+- covers every family and gives each document type one default
+- keeps the statutory parts visible
+- rejects markup and a hidden protected field
+- renames a safe label and hides an optional field
+- allows business-specific labels for non-statutory billing fields
+- allows business-specific item column labels while protecting GST headings
+- rejects a hidden statutory field, a renamed statutory label, and a statutory alias
+
+packages/persistence/src/template.test.ts:
+- installs a default GST template without changing the invoice total
+- exposes item column labels on existing templates and persists them in new revisions
+- saves a label change as a new version and leaves an issued document on the old one
+- stores custom field values on the document and leaves them when the template changes
+- previews sample invoices without saving a document or a template edit
+- renders an issued invoice from its saved template after the default changes
+
+packages/domain/src/preview.test.ts:
+- shows sample GST amounts under the template labels and marks itself as a preview
+- renders an issued document from stored amounts and the saved field label
+
+**Classification:** Template safety, revision immutability and selected historical rendering have automated evidence. The owner-observed browser preview remains visually deficient, so these tests do not establish acceptable invoice design/output.
+
+### PWA update and release tests
+
+packages/web/src/pwa-updates.test.js:
+- registers the root-scoped application service worker
+- reports unsupported browsers explicitly
+- returns current when the installed release is latest
+- marks a compatible verified release available before calling the browser update
+- reports mandatory updates separately
+- reports a failed update when the browser finds no new worker
+- orders semantic pre-release versions correctly
+- returns unavailable when release metadata has not been published
+- surfaces failed metadata requests
+- rejects missing release integrity metadata
+- rejects an integrity mismatch without invoking service-worker update
+- rejects malformed manifests and invalid distribution metadata
+- detects approved platform and browser versions
+- requires an integrity-verified release before applying a waiting worker
+- reports an unverified waiting worker and supports cleanup
+- keeps development and public release descriptors in sync
+
+**Classification:** Update state/compatibility logic has automated tests. The manifest is unsigned, current release version is 0.0.0-dev, production hosting/signing ownership is unresolved, and no real browser/device installation/offline/update/recovery acceptance has been recorded.
+
+### Hosting and deployment
+
+docs/35 is a proposed Cloudflare Pages testing-host plan, not evidence of an actual deployment. docs/34 records historical Vercel status observations but no verified canonical URL or deployed commit. Therefore:
+- Cloudflare project creation/connection is pending in the proposal.
+- The actual public/test URL and deployed commit remain unverified.
+- Hosting provider and operations ownership remain product-owner decisions.
+- A successful hosting status must not be treated as app acceptance or production readiness.
+
+## 18. Remaining trace work
 
 This document is deliberately not marked complete. Continue the trace across the remaining authoritative and historical specifications, including:
 
