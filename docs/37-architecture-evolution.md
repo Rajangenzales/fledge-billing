@@ -89,7 +89,7 @@ The detailed PWA lifecycle, supported browser/OS matrix and release gates remain
 
 M9 backup encrypts the exported backup file using AES-GCM-256 with a PBKDF2-SHA-256-derived key. It does not encrypt live IndexedDB records. Browser storage may be cleared or evicted, so independent backups remain necessary.
 
-Backup format version 1 is documented as supporting IndexedDB schema version 5 only. Restore validates the backup and replaces the local business records atomically; it is not a schema migration mechanism.
+Backup format version 1 currently records IndexedDB schema version 6 and eleven stores. Restore also accepts the specific schema-v5 legacy payload that lacks `logoAssets`, adding that empty store during validation. Other schema mismatches are rejected. This is a narrow compatibility conversion, not a general migration mechanism.
 
 See `36-m9-backup-recovery.md` for the user-facing procedure and compatibility limits.
 
