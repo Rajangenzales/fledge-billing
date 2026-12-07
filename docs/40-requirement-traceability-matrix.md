@@ -4,7 +4,7 @@
 **Version:** 0.1  
 **Status:** In progress; not a frozen baseline  
 **Started:** 7 December 2026  
-**Scope:** Initial trace of Product Completion PRD V1.1 and Database Design V1.0  
+**Scope:** Working requirement-to-code, automated-test and manual-evidence trace across repository documentation 01–40 and current implementation  
 **Rule:** A source file proves implementation presence, not end-to-end acceptance. Automated tests and owner-observed manual evidence are recorded separately. Missing evidence is not inferred.
 
 ## 1. Status vocabulary
