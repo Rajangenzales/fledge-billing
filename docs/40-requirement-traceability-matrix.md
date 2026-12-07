@@ -676,3 +676,56 @@ packages/web/src/service-worker.test.js:
 - retains the previous complete shell cache for recovery
 
 **Evidence boundary:** These are component/unit tests using test infrastructure, not end-to-end tests in real Chrome/Edge/Firefox/Safari on Windows, Android, iOS/iPadOS or macOS. The component test exposing print/share/download actions does not prove the actions succeed in the hosted deployment; the owner-observed PDF module error remains open.
+
+
+## 30. Domain validation, money and reference-data test trace
+
+packages/domain/src/business-profile.test.ts:
+- calculates the published GSTIN check digit
+- accepts an unregistered business and defaults the display name
+- accepts a GSTIN whose state code matches the selected state
+- keeps GST registration status separate from the GSTIN
+- requires an active State or Union Territory and a legal name
+
+packages/domain/src/customer.test.ts:
+- accepts an unregistered customer and an optional shipping address
+- accepts a GSTIN that matches the customer state
+- keeps registration type separate from the GSTIN
+- defaults credit periods to zero and accepts a configured duration
+- requires a whole credit period from zero through 365 days
+- requires an active State or Union Territory
+
+packages/domain/src/custom-field.test.ts:
+- adds a text field without treating it as a statutory heading
+- rejects statutory names, unsupported sections, and invalid values
+
+packages/domain/src/product.test.ts:
+- accepts taxable goods with a saved GST rate and an exact rupee price
+- stores a saved GST percentage as user configuration
+- keeps exempt and non-GST items free of a saved rate and inclusive pricing
+- rejects a discount above the price and a price finer than paise
+
+packages/domain/src/money.test.ts:
+- adds decimal amounts that floating point cannot represent exactly
+- subtracts amounts, including down through zero
+- treats equivalent writings as the same amount
+- orders amounts
+- divides exact amounts without rounding
+- multiplies by an exact ratio without rounding
+- keeps a non-terminating product exact until rounding
+- does not change the original amount when adding or rounding
+- rejects values that are not decimal strings
+- rounds half away from zero at the requested scale
+- uses paise when the INR scale is requested
+- rejects a scale outside the supported range
+
+packages/domain/src/state-ut.test.ts:
+- lists every current state and union territory, plus former Daman and Diu
+- uses current GST codes for places that changed after GST began
+- does not treat other-territory or other-country codes as states
+
+packages/application/src/errors.test.ts:
+- returns a message carried by a domain or persistence error
+- hides unexpected errors
+
+These tests support domain-level validation and exact arithmetic. They do not establish that all UI field errors are understandable or that statutory GST determinations are complete.
