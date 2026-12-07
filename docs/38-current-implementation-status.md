@@ -34,6 +34,8 @@ The local engineering baseline previously run by the project owner passed:
 
 That baseline predates the latest documentation-only synchronization and is not a substitute for re-running validation after code changes.
 
+During the 7 December 2026 documentation reconciliation, GitHub Actions CI passed on multiple documentation-only commits. One intermediate run failed at the test step after dependency installation; a subsequent run on a later documentation-only commit passed. The failed run's detailed log was not available through the connected repository view, so no root cause is assigned. The latest documentation changes still require a completed green CI run on the final reconciliation commit before baseline freeze.
+
 ## 3. Capability status
 
 | Capability | Status | Evidence / remaining proof |
