@@ -442,3 +442,31 @@ Do not mark this matrix complete or freeze the documentation baseline until thes
 - Whether a commercial-only credit/debit note workflow is in V1, distinct from statutory GST adjustment.
 
 All are recorded as open in docs/34. No dependent scope may be silently treated as approved.
+
+
+## 21. Database field-level crosswalk (initial pass)
+
+This table maps the original docs/04 fields to the current SQLite model and browser representation. “Absent” means not found in the inspected current migration/store definitions, not that the concept can never be added.
+
+| Original entity/fields | Current SQLite representation | Browser representation | Disposition |
+|---|---|---|---|
+| business: id, legal_name, display_name, address, state_id, pin_code, gst_registered, gstin, business_type, phone, email, logo_reference, timestamps | business table contains these fields; district_id from the original sketch is absent | Single business record in business store; logo bytes are separately stored in logoAssets | Core mapping implemented; district normalization absent |
+| state_ut: id, name, code, gst_state_code, type, country_code, active | state_ut master table and migration | Static domain STATE_UTS reference data; no dedicated IndexedDB store | Reference-data mapping; browser store intentionally absent |
+| district: id, state_ut_id, name, code, active | No district table in inspected migration inventory | No district store | Not implemented / absent from current model |
+| customer: business_id, name, phone, email, gstin, registration_type, billing/shipping address, state_ut_id, pin_code, active, timestamps | customer table includes these fields plus notes; migration 15 adds credit-period fields; district_id is absent | customers record scoped by businessId | Implemented with later domain additions; district absent |
+| product_service: business_id, type, name, code, description, hsn_sac, unit, default_price, default_discount, tax_category_id, saved_gst_rate_id, tax_inclusive, active | product_service table plus tax_category and saved_gst_rate tables; timestamps and ownership constraints included | products and savedGstRates stores | Implemented; actual GST rate is user configuration, not statutory catalogue |
+| tax_rate: percentage/category/source/effective dates/rule version | Split between saved_gst_rate (business-entered name/percentage/active) and gst_rule_version/UTGST territory data; no exhaustive statutory rate catalogue | savedGstRates store plus compiled domain GST_RULE_VERSIONS | Partial/constrained; no HSN/SAC statutory rate catalogue |
+| gst_rule_version: version/effective dates/source/status/notes | gst_rule_version table plus gst_rule_utgst_territory | GST_RULE_VERSIONS compiled in domain; no separate rule store | Implemented version metadata for the currently seeded calculation structure |
+| document: identity, type/status/number/FY/date/place-of-supply/GST/template/totals/timestamps | document table; migrations add supplier/recipient registration and jurisdiction snapshots, reverse charge, exempt/non-GST/cess totals, rounding residual, calculation notes, due date, party/payment/preferences/logo snapshots and promotional offers | documents store contains document record and child arrays/snapshots | Implemented, but exact property-by-property adapter contract still needs final field audit |
+| document_item: product reference, description/HSN snapshots, quantity/unit/rate/discount/taxable/GST rate/tax-inclusive/sort order | document_item table includes source snapshots and tax category/supply nature added later | Nested lines in documents record | Implemented concept; exact property mapping to complete |
+| document_tax: tax type/rate/taxable value/amount/jurisdiction/rule version | document_tax table includes item-or-charge linkage and reverse_charge flag | Nested taxes in documents record | Implemented concept; exact property mapping to complete |
+| document_charge: description/amount/taxable/sort order | document_charge table; later tax category and GST rate snapshot fields | Nested charges in documents record | Implemented concept |
+| payment: document_id/amount/method/date/reference/notes | Original single payment model superseded by customer_receipt, payment_allocation_event and payment_adjustment_event; receipts carry business/customer identity snapshot | customerReceipts, paymentAllocationEvents and paymentAdjustmentEvents stores | Replaced by append-only event model; not one-to-one |
+| number_series | number_series table with business/document/FY/prefix/next number/padding/active | numberSeries store with unique business/type/FY index | Implemented |
+| invoice_template: business/name/type/version/design tokens/active | invoice_template with builtin_key, family, purpose, document_type, version, brand/font/density/default/active metadata | templates store with business/key/version index and revision/config data | Implemented richer model |
+| template_section | template_section table with section ordering/visibility/protected state; template_field table adds field-level labels/order/visibility/required/protected | Template configuration and revision data within templates records | Implemented richer model |
+| app_setting | No app_setting table found | No app settings store found | Not evidenced / not implemented |
+| business_setting | business_setting table exists with business_id/key/value | No separate business_setting store; browser-specific profile/preferences mapping needs inspection | SQLite implemented; browser mapping incomplete |
+| audit_event | No general audit_event table found | No audit event store found | Not evidenced / not implemented |
+
+**Migration-added fields to trace further:** customer credit period (migration 15); document due date (13); document party snapshots (14); supplier/business detail snapshots (16); promotional offers (17); receipt identity snapshot (12); GST supplier/recipient/reverse-charge/tax-category/tax-row data (migration 6). This table identifies the additions but does not yet map every column to all read/write functions and named tests.
