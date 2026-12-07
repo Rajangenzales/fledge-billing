@@ -33,7 +33,7 @@
 
 | ID | Capability | Implementation evidence | Test evidence | Manual evidence | Classification |
 |---|---|---|---|---|---|
-| PRD-C01 | Business profile setup, State/UT, GST and invoice preferences | Browser business repository and business UI; SQLite business persistence; state data in domain | Business/domain/persistence tests to map fully | Owner created/edited sample business; full validation/reload/scoping pending | Implemented foundation / manual pending |
+| PRD-C01 | Business profile setup, State/UT, GST and invoice preferences/payment details | Browser business repository and business UI; SQLite business persistence plus business_setting key/value; state data in domain | business-profile, business.test.ts and App.test.jsx cover GSTIN/state validation and payment/invoice preferences | Owner created/edited sample business; full validation/reload/scoping pending | Implemented foundation / manual pending; payment QR generation/image support not evidenced |
 | PRD-C02 | Seven optional sector presets and matching templates | Domain preset/template definitions and browser setup workflow | Preset/template tests to map fully | Not fully accepted | Implemented foundation / manual pending |
 | PRD-C03 | Customer CRUD and business ownership | Browser customer repository in `indexed-db.js`; SQLite customer persistence | Customer adapter tests to map fully | Owner created sample customer; full CRUD/scoping pending | Implemented foundation / manual pending |
 | PRD-C04 | Products/services, HSN/SAC, units, price, discount and saved rates | Browser product/saved-rate repositories; SQLite product persistence | Product and saved-rate tests to map fully | User entered saved GST rates and product; edit/inactive/reload pending | Implemented foundation / manual pending |
@@ -786,6 +786,9 @@ This table traces each PRD workstream's explicit acceptance criteria, not just i
 
 **Branch protection note:** The workflow is configured, but repository rules/branch protection were not verified. A workflow that runs on pull requests is not proof that failed checks are required to block merges.
 
+
+
+**Payment QR boundary:** docs/02 §11 says payment QR information may be configured at business level. Current business profile exposes a paymentDetails text field and settings persistence, but no QR generation, QR image upload/rendering or QR validation workflow was found in the inspected code. Treat this optional capability as not evidenced/partial, not as a completed QR-payment feature.
 
 ## 34. Update UX and release metadata trace (PRD docs/02 §14, M10)
 
