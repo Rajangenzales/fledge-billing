@@ -40,7 +40,7 @@ The README is an index and summary, not the authority for detailed status. GitHu
 | Technology and platform | 09–11 | Original stack/platform strategy retained; addenda distinguish current PWA from deferred cloud/desktop/account ambitions. |
 | Payments and statutory decisions | 12–20 | Detailed domain and implementation records retained. Payment events/allocations/refunds/receipts/activity have implementation records; credit/debit notes and statutory voucher/tax effects remain gated. |
 | Browser migration | 21–30 | W0–W1/W2 planning history retained; stale statements about missing service worker, document/payment stores and backup are superseded by later records. |
-| Completion and release | 31–38 | Current completion plan, issue backlog, PWA lifecycle, acceptance runbook, hosting proposal, backup guide, architecture evolution and evidence register. These are the primary current operating references. |
+| Completion, release and traceability | 31–40 | Current completion plan, issue backlog, PWA lifecycle, acceptance runbook, hosting proposal, backup guide, architecture evolution, evidence register and in-progress requirement-to-code traceability matrix. |
 | GST scenario review | gst-supported-scenarios-review.md | Current constrained calculation scope and statutory limitations; not a compliance sign-off. |
 | Reconciliation register | 39 | This document. |
 
@@ -61,7 +61,7 @@ The README is an index and summary, not the authority for detailed status. GitHu
 3. Redesign and visually verify invoice output so the preview is a readable customer invoice, not a vertically stacked text dump; compare preview, PDF and print.
 4. Complete real-browser/device testing for business setup, products, invoices, payments, backup/restore, PWA installation, offline use, update and recovery.
 5. Resolve hosting ownership, public pilot versus commercial V1 scope, authentication/subscription requirements, support and operational ownership.
-6. Reconcile backup compatibility as IndexedDB schema evolves beyond v5.
+6. Preserve and test the narrow schema-v5-to-v6 backup compatibility conversion; define explicit conversion logic and tests for any future schema beyond v6.
 7. Obtain founder approval of the final product name before any rename work.
 
 ## 6. Change-control rule
