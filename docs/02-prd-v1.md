@@ -155,3 +155,11 @@ GST treatment of advances, receipt vouchers, credit/debit notes and reporting mu
 - Issue linked credit/debit notes with independent dates/numbers/reasons and retained tax snapshots.
 - Keep derived payment status separate from document lifecycle.
 - Preserve finalized financial documents immutably.
+
+## 23. Current V1 implementation and distribution authority (7 December 2026)
+This PRD is the original product requirements baseline. For current implementation status and acceptance gaps, use [Product Completion PRD V1.1](./31-product-completion-prd-v1.1.md), [Current Implementation Status](./38-current-implementation-status.md), and [V1 Acceptance Runbook](./34-v1-acceptance-runbook.md). Requirements in this original PRD are not evidence that the corresponding feature is complete.
+
+V1 distribution is PWA-only. Desktop installers are deferred. The PWA must be installed after an online load; core billing may operate offline after required assets have been cached. First-load offline installation is not supported. Cloud synchronization is deferred. See [Architecture Evolution](./37-architecture-evolution.md).
+
+GST automation, statutory receipt-voucher/refund-voucher classification, credit/debit-note tax effects, and other unresolved statutory determinations remain constrained by [docs/13](./13-m8-01-gst-compliance-and-product-decisions.md) and [gst-supported-scenarios-review.md](./gst-supported-scenarios-review.md). Do not infer legal behaviour from a UI field or configurable percentage.
+
