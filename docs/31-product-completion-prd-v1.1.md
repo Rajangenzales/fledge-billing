@@ -18,7 +18,7 @@ It is an execution-oriented companion to the original PRD. It does not replace o
 
 The objective is to take Fledge Billing from its current partially implemented state to a dependable, tested, distributable V1 product.
 
-## 2. Product objective
+## 2. Product objective\n\n**Product identity note (7 December 2026):** “Fledge Billing” is the current working product label in the repository and planning documents, not a confirmed founder-approved final brand. Rename only after explicit founder approval.
 
 Fledge Billing is a local-first billing application for Indian businesses. It must enable a business to configure its profile, manage customers and products/services, create compliant billing documents, record customer payments, and retrieve and present its records reliably.
 
