@@ -1,6 +1,6 @@
 # Documentation reconciliation register
 
-**Status:** Phase 1 reconciliation in progress; final baseline freeze pending  
+**Status:** Freeze candidate; Phase 1 tasks 1–4 complete, final commit CI pending  
 **Date:** 7 December 2026  
 **Repository:** `Rajangenzales/fledge-billing`  
 **Purpose:** Establish document authority, resolve stale specifications, and prevent historical implementation notes from being mistaken for current product scope or release evidence.
@@ -21,7 +21,7 @@ The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-m
 
 
 
-**Latest completed green CI checkpoint (7 December 2026):** Commit `ef64b519ce59d8bdcdfd0add9199fe387047867f` passed CI run `47796086358`. Subsequent task-closeout commits for docs/39 and docs/40 are pending their own completed CI runs. Phase 1 tasks 1–4 are complete as recorded in docs/40 §§43, 46, 47 and 48. Task 5 (final baseline freeze) remains open until the final documentation pack, exact repository commit and successful CI result are verified together. Product, acceptance, practitioner and release gates in section 5 remain open regardless of the eventual documentation freeze.
+**Latest completed green CI checkpoint (7 December 2026):** Commit `70cef8aa13be887088ebfb65460e93262ae46a55` passed CI run `47796642360`, including tests, typecheck, workspace build and browser build. The freeze-candidate commit for docs/39 and docs/40 must still receive its own completed CI run. Phase 1 tasks 1–4 are complete as recorded in docs/40 §§43, 46, 47 and 48. Task 5 remains open until the final documentation pack, exact repository commit and successful CI result are verified together. Product, acceptance, practitioner and release gates in section 5 remain open regardless of the eventual documentation freeze.
 
 ## 2. Current decisions that override earlier ambiguity
 
