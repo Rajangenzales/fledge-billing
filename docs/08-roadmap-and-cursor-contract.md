@@ -233,11 +233,11 @@ Before coding any milestone, Cursor must read:
 
 Then the coding agent summarizes the relevant architecture and implementation plan, identifies affected packages/migrations/tests, and proceeds with one approved/specified issue. It must not redesign the system unless explicitly instructed.
 
-## 16. Current implementation baseline and next work
+## 16. Historical implementation baseline and current authority
 
-Use the verified snapshot in section 2.1 as the current repository baseline. M0–M4 must not be recreated. M5 has a merged core GST component engine, but the documented statutory and product gaps remain open. M6 and M7 are partially implemented. M8 is partially implemented: receipts, allocations, refunds/reversals, ordinary payment receipt print/PDF and a read-only customer payment activity statement are merged; credit/debit-note workflows and statutory GST automation remain gated.
+The implementation snapshot in §2.1 and the original planning text in this section are historical. M0–M4 domain foundations remain; M5 has a constrained GST calculation engine; M6 template management and M7 document output have implementation foundations with manual visual/output acceptance still open. M8 is partially delivered: receipts, advances, allocations/releases, refunds/reversals, receipt identity snapshots, ordinary receipt export/PDF application APIs and customer payment activity are implemented in the current repository. Browser receipt output UI, credit/debit-note workflows and statutory GST voucher/tax automation remain gated.
 
-The current app is still a CLI/local HTTP health shell. Before customer-facing release, implement the customer PWA, IndexedDB persistence, offline browser workflows, authentication/security, subscription/entitlement services, Admin Control Centre, privacy controls and platform validation in focused issues. M9–M12 remain required release milestones.
+The current repository is no longer only a CLI/local HTTP health shell. It includes a React/Vite PWA with IndexedDB persistence, offline shell caching, update workflow, browser billing/payment screens and encrypted backup/restore. The Node/SQLite runtime is retained as a separate adapter path. Authentication, subscriptions, payment gateway, Admin Control Centre and cloud sync are not implemented in the current V1 baseline; their necessity depends on the owner-approved private-pilot versus public/commercial scope. Use docs/31, docs/34, docs/38 and docs/40 for current implementation and release status. M9 backup is implemented with manual acceptance pending; M10 PWA/update logic is implemented with platform acceptance and production metadata gates; M11/M12 quality and release gates remain open.
 
 ## 17. Release Gate
 
@@ -249,12 +249,12 @@ Multi-device synchronization must not be advertised as available until sync, con
 ## 18. Billing dates, GST mode and expanded M8 scope
 
 - GST is not mandatory for every Fledge business. Registration and statutory obligations still govern the applicable business and transaction.
-- Core GST/non-GST domain/application support exists, but customer-facing setup and invoice-entry workflows are not implemented.
+- Core GST/non-GST domain/application support and browser business/document workflows exist; manual setup, invoice lifecycle and output acceptance remain pending. Statutory legal determinations remain constrained.
 - The saved document date is already used for numbering and rendering. The future UI must expose date selection and preserve that exact date in PDF/print.
 - Do not print today's date or a generated-on date by default. Keep document date, created timestamp, finalized timestamp and optional due date separate. Financial-year numbering follows document date.
 - Past/future date support is subject to legally verified validation. Technical acceptance is not legal permission.
 - Payment state is separate from document lifecycle. Reconcile legacy `partial`/`paid` schema values safely if persisted.
-- Payments, advances, allocations, refunds, credit notes and debit notes remain unimplemented until M8 is delivered.
+- Payment receipts, advances, allocations/releases, refunds/reversals and derived activity are implemented in the current repository. Credit/debit-note workflows and statutory voucher/tax effects remain gated.
 - M8 depends on stable finalized totals, immutable GST snapshots, historical party identity snapshots and a canonical render model.
 - Read docs/12 for detailed M8 scope. Unresolved statutory questions remain blocking decisions, not assumptions.
 
@@ -282,7 +282,7 @@ The official-source research baseline and proposed product decisions are recorde
 - Credit notes and debit notes are linked independent documents. Section 34 credit-note tax-adjustment deadline and conditions must be enforced separately from commercial customer-credit accounting.
 - M8 implementation remains blocked pending product-owner approval, GST-practitioner review of open statutory questions, and confirmation that M5/M6/M7 snapshot/render dependencies are adequate.
 
-The decision record is a research baseline, not legal advice or authorization to automate unresolved tax treatment. Do not implement open decisions by inference.
+The date and statutory rules above are proposed policy in a research baseline, not proof that current code enforces them and not legal advice or authorization to automate unresolved tax treatment. Current finalization does not enforce future-date rejection or provide a dedicated historical-import workflow. Do not implement open decisions by inference.
 
 ## 16. Current roadmap authority (7 December 2026)
 The milestone descriptions above are the original implementation roadmap. The historical snapshot in §2.1 is explicitly superseded and must not be used as the current status. Current implementation and release scope are governed by [Product Completion PRD V1.1](./31-product-completion-prd-v1.1.md), [V1 Implementation Milestones & GitHub Issue Backlog](./32-implementation-milestones-and-issues-v1.0.md), [Current Implementation Status](./38-current-implementation-status.md), and [V1 Acceptance Runbook](./34-v1-acceptance-runbook.md).
