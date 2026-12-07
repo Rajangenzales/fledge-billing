@@ -729,3 +729,25 @@ packages/application/src/errors.test.ts:
 - hides unexpected errors
 
 These tests support domain-level validation and exact arithmetic. They do not establish that all UI field errors are understandable or that statutory GST determinations are complete.
+
+
+## 31. Application use-case test trace
+
+packages/application/src/customer-receipt-pdf.test.ts:
+- creates a readable A4 PDF from saved receipt details
+
+packages/application/src/customer-payment-activity.test.ts:
+- combines receipt, allocation and adjustment history without mutating events
+
+packages/application/src/template.test.ts:
+- waits for built-in installation and template listing before resolving
+- propagates template repository read failures
+- waits for built-in installation before listing templates
+- waits for the atomic default-template update before resolving
+
+packages/application/src/document.test.ts:
+- waits for a delayed document read before resolving
+- propagates document repository read failures
+- selects a document-type-compatible template when changing a draft type
+
+These application tests cover async repository ordering, error propagation, read-model composition and selected PDF output. The receipt PDF test does not prove a browser Payments screen can invoke it; no such UI wiring was identified.
