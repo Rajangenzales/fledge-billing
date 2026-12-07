@@ -2,7 +2,7 @@
 
 **Document ID:** TRACE-001  
 **Version:** 1.0  
-**Status:** Working requirement-and-evidence trace; Phase 1 close-out and baseline freeze pending  
+**Status:** Freeze candidate; tasks 1–4 complete, final commit CI pending  
 **Started:** 7 December 2026  
 **Scope:** Working requirement-to-code, automated-test and manual-evidence trace across repository documentation 01–40 and current implementation  
 **Rule:** A source file proves implementation presence, not end-to-end acceptance. Automated tests and owner-observed manual evidence are recorded separately. Missing evidence is not inferred.
