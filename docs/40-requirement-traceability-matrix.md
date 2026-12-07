@@ -20,7 +20,7 @@
 
 | ID | Requirement | Implementation evidence | Automated evidence | Manual evidence | Current classification |
 |---|---|---|---|---|---|
-| PRD-P01 | Local-first routine billing and saved-record access | Browser IndexedDB adapter: `packages/web/src/indexed-db.js`; SQLite adapter: `packages/persistence/src/connection.ts` | IndexedDB and SQLite persistence tests exist; exact case mapping remains to be completed | Owner has used hosted browser workspace; offline persistence/reopen not accepted | Implemented foundation / manual pending |
+| PRD-P01 | Local-first routine billing and saved-record access | Browser IndexedDB adapter: `packages/web/src/indexed-db.js` (`openFledgeDatabase`, `createBrowserRepositories`, `transact`); SQLite adapter: `packages/persistence/src/connection.ts` (`DatabaseSync`, foreign keys and read-snapshot helper) | `packages/web/src/indexed-db.test.js`; `packages/persistence/src/migrate.test.ts`; adapter-specific repository tests listed in sections 38, 41 and 42 | Owner has used hosted browser workspace; offline persistence/reopen not accepted | Implemented foundation / manual pending |
 | PRD-P02 | Device-local default dates; saved document date governs output and financial year | `packages/application/src/document.ts`; persistence document finalization; date/financial-year domain helpers | `packages/domain/src/billing.test.ts`, `packages/application/src/document.test.ts`, `packages/persistence/src/document.test.ts` | Date and FY boundary browser acceptance pending | Implemented / automated evidence; manual pending |
 | PRD-P03 | Financial logic belongs in domain/application, not presentation | `packages/domain/src/money.ts`, `gst.ts`, `billing.ts`; `packages/application/src/document.ts` | Domain/application tests identified; UI boundary audit docs 29/38 | Browser journey pending | Implemented foundation; boundary audit to finish |
 | PRD-P04 | Finalized financial documents preserve original values/snapshots | Application document model; SQLite document repository; browser document repository; snapshot migrations | Application and persistence document tests cover finalization and historical snapshots | Owner manually finalized a synthetic invoice; mutation/historical reload not fully tested | Implemented / automated evidence; manual pending |
@@ -52,7 +52,7 @@
 
 ## 4. Database Design V1.0 logical entity crosswalk
 
-The original database design is a logical model, not a physical schema shared identically by SQLite and IndexedDB. This crosswalk records whether a concept is represented in each adapter. Exact field-by-field mapping remains in progress.
+The original database design is a logical model, not a physical schema shared identically by SQLite and IndexedDB. This crosswalk records whether a concept is represented in each adapter. The field-level crosswalk is recorded in section 21 and the migration-to-code/test index in section 42; physical differences and confirmed omissions are explicitly classified.
 
 | Logical entity in docs/04 | SQLite evidence | Browser IndexedDB evidence | Current note |
 |---|---|---|---|
@@ -81,7 +81,7 @@ The original database design is a logical model, not a physical schema shared id
 | ID | Principle | Evidence | Classification |
 |---|---|---|---|
 | DB-P01 | Normalized entities, snapshots, version references, controlled migrations | SQLite migration history 1–17; IndexedDB v6; separate adapters | Implemented foundation; detailed schema audit pending |
-| DB-P02 | Finalized document snapshots protect historical invoices | Document party/item/tax/template snapshots and migration additions | Automated evidence exists; field-level test mapping pending |
+| DB-P02 | Finalized document snapshots protect historical invoices | `packages/application/src/document.ts`; `packages/persistence/src/document.ts`; browser `writeDocument` in `packages/web/src/indexed-db.js`; migrations 6, 12–17 | `packages/persistence/src/document.test.ts`; `packages/application/src/document.test.ts`; `packages/web/src/indexed-db.test.js`; `packages/application/src/pdf.test.ts` | Snapshot paths are mapped; SQLite logoReferenceSnapshot omission remains a confirmed defect |
 | DB-P03 | Saved product rate distinct from statutory GST rule version | Saved GST rate store vs `gst_rule_version` and domain rule catalogue | Implemented concept |
 | DB-P04 | State/UT IDs and historical jurisdiction context | State references and document supplier/recipient/place-of-supply snapshots | Partial; browser UX and full historical state context need acceptance |
 | DB-P05 | No floating-point financial arithmetic; explicit rounding | `packages/domain/src/money.ts` rational BigInt arithmetic and explicit rounding | Automated evidence exists; complete call-site audit pending |
@@ -355,7 +355,7 @@ Direct inspection of migration DDL refined the logical-entity crosswalk:
 - app_setting and audit_event were not found in the inspected migration inventory. They remain conceptual/not evidenced, not implemented claims.
 - Browser IndexedDB is not a table-for-table copy of SQLite. It has eleven stores and uses nested document records; schema parity must be expressed as domain contracts and field-level mapping, not identical physical DDL.
 
-The database design crosswalk remains incomplete until every field in docs/04 and every migration-added field is mapped to its writer, reader, validation rule and test evidence.
+The crosswalk has been expanded to map the original docs/04 entities and the migration registry to principal writers/readers and named tests. The remaining close-out checks are to verify any omitted edge properties against the shared application contracts and to ensure each known mismatch is explicitly classified; absent concepts such as district, app_setting and general audit_event must remain marked not implemented.
 
 
 ## 16. Owner-observed manual evidence register
@@ -396,7 +396,7 @@ The trace records known gaps rather than treating them as passes. In particular,
 | Workstream requirement | Evidence / current state | Classification |
 |---|---|---|
 | Unit tests for money, GST, numbering, lifecycle and payment projections | Domain, application and persistence test suites exist; named critical tests are listed in the test-trace sections | Partial coverage identified; exhaustive criteria-to-test mapping pending |
-| Application ownership, idempotency and error handling | Application use cases and repository ownership/idempotency tests | Implemented foundation; exact cross-module test matrix pending |
+| Application ownership, idempotency and error handling | Application commands and repository contracts across business, customer, product, document, receipt, allocation and adjustment workflows | `packages/application/src/document.test.ts`; `packages/persistence/src/business.test.ts`; `customer.test.ts`; `product.test.ts`; `document.test.ts`; `customer-receipt.test.ts`; `allocation.test.ts`; `payment-adjustment.test.ts`; browser `indexed-db.test.js` | Core ownership/idempotency paths mapped; exhaustive assertion-by-assertion coverage is not claimed |
 | SQLite and IndexedDB transaction/migration/reload tests | SQLite migration tests and IndexedDB upgrade/reopen/abort tests | Automated evidence exists; field-by-field contract parity pending |
 | Full integration tests for setup through payment and output | Separate package tests exist; no complete accepted end-to-end business journey recorded | Not accepted / integration journey pending |
 | GST compliance tests and practitioner approval | Supported calculation tests and constrained-scenarios review; practitioner evidence incomplete | Partial / compliance sign-off open |
@@ -476,7 +476,7 @@ This table maps the original docs/04 fields to the current SQLite model and brow
 | Workstream | Requirement and implementation evidence | Automated/manual evidence | Disposition |
 |---|---|---|---|
 | A0 Repository/environment | Root package pins pnpm 9.15.9; Node is used by packages/app and SQLite persistence. CI uses Node 22. Owner's local baseline used Node 24.22.2 and pnpm 9.15.9. | Owner reported frozen install, tests (45 files/246 tests at that baseline), typecheck, workspace build and web build passed. Current CI is running on Node 22. | Reproducible baseline evidence exists, but supported Node floor/version policy should be stated explicitly; the verified checkpoint CI run passed; a new CI run is required if this working matrix is subsequently changed |
-| A1 Continuous integration | .github/workflows/ci.yml runs frozen install, tests, typecheck, workspace build and web build on pull requests and main pushes | Multiple docs-only commits passed CI. One intermediate run failed at the test step after install, then later commits passed; its detailed failure log was unavailable. The latest reconciliation commit run is queued/in progress. | Workflow implemented; final reconciliation commit and release-candidate CI gate remain open |
+| A1 Continuous integration | .github/workflows/ci.yml runs frozen install, tests, typecheck, workspace build and web build on pull requests and main pushes | Multiple docs-only commits passed CI. One intermediate run failed at the test step after install, then later commits passed; its detailed failure log was unavailable. The latest completed green CI evidence at the time of this entry is run `47793410829` for commit `20d81dabcfbac9500563fb4d3225bbac403f57da`; later database-trace commits require their own completed CI result. | Workflow implemented; the current working documentation commit and eventual frozen baseline still require completed CI |
 | B0 IndexedDB foundation | Native IndexedDB open/versionchange/blocked-upgrade handling, scoped repositories, transaction helper and browser storage error handling in packages/web/src/indexed-db.js | indexed-db.test.js covers create/reopen, quota/unavailable storage, blocked upgrade, versionchange and preserving data across upgrade | Automated foundation; real-browser quota/blocked-upgrade/durability acceptance pending |
 | B1 Product and saved GST rates | Browser repositories for products and savedGstRates; cross-business saved-rate ownership validation | indexed-db.test.js covers product/rate persistence, active state, duplicates and cross-business writes | Automated foundation; owner manual edit/inactive/reload acceptance pending |
 | B2 Billing documents | Browser document repository supports drafts, snapshots, numbering, finalization, cancellation and tax/charge data | indexed-db.test.js and persistence/document.test.ts cover draft reopen, atomic finalization, retries/concurrency and no number consumption on failed revalidation | Automated foundation; complete browser lifecycle and user-observed output acceptance pending |
@@ -906,7 +906,7 @@ The shared BillingDocument type and application toDocument() populate logoRefere
 | Allocation and adjustment events | SQLite allocation.ts and payment-adjustment.ts; browser paymentAllocationEvents/paymentAdjustmentEvents | Append-only allocation/release/refund/reversal events; tests cover invariants and idempotency. |
 | Customer payment activity | Application read model; SQLite and IndexedDB snapshot readers | Derived balances and event history are read from one consistent snapshot; separate downloadable statement absent. |
 
-**Interim serializer finding summary:** The confirmed cross-adapter mismatch is `logoReferenceSnapshot`. The document status enum/schema mismatch is a separate domain-contract issue. The aggregate-level review is useful evidence, but it does not close the field-by-field serializer audit. Remaining unverified mappings must be traced and classified before Phase 1 baseline freeze.
+**Serializer trace disposition:** The core business, customer, product/saved-rate, document, template, receipt, allocation/adjustment and payment-activity aggregates have been traced to their principal adapter writers/readers and named tests. The confirmed cross-adapter mismatch is `logoReferenceSnapshot`. The document status enum/schema mismatch is a separate domain-contract issue. These exceptions remain open for Phase 2 code verification; this trace does not claim that SQLite and IndexedDB have identical physical schemas.
 
 
 ## 42. SQLite migration-to-requirement and test index
