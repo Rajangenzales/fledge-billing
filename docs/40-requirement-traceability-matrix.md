@@ -934,3 +934,22 @@ This index ties the ordered SQLite migration registry to the primary schema chan
 | 17 | `packages/persistence/src/document-promotional-offers.ts` | Promotional-offer snapshots on billing documents | `packages/persistence/src/document.test.ts`; `packages/domain/src/billing.test.ts` | Implemented; snapshot and calculation coverage identified |
 
 **Migration registry evidence:** `packages/persistence/src/migrations.ts` imports and registers versions 1–17 in sequence. `packages/persistence/src/migrate.ts` validates sequential versions, unique names, installed history and transactional application. `packages/persistence/src/migrate.test.ts` covers migration runner behaviour. The latest CI validation run verifies this test suite at the recorded commit; it does not prove upgrades against real customer databases.
+
+
+## 43. Phase 1 task 1 close-out: requirement-to-code trace
+
+**Disposition:** Complete for the current documented V1 scope and repository checkpoint.
+
+The trace now covers:
+- Original product requirements and capability requirements in docs/02, including document lifecycle, dates, numbering, GST, payments, templates, offline behaviour, updates, error handling and V1 acceptance.
+- Completion workstreams and explicit acceptance criteria in docs/31, including A0–M12 disposition.
+- Logical entities and migration-added schema in docs/04, with principal SQLite/IndexedDB writers/readers, physical representation differences and named tests indexed in sections 21 and 42.
+- Architecture and platform boundaries in docs/03, 09, 11, 21–30 and 33–37.
+- GST requirements and supported/unsupported scenario boundaries in docs/05, 13 and the GST supported-scenarios review.
+- Invoice template, preview and output controls in docs/06 and related implementation records.
+- Payments, advances, allocations, refunds, reversals, receipt snapshots and activity in docs/12–20.
+- Historical design/implementation records in docs/01–40, with current status and supersession boundaries distinguished.
+
+Requirements with no current implementation are explicitly classified as absent, deferred, constrained or unverified rather than assigned an invented code path. Confirmed implementation defects, including the SQLite `logoReferenceSnapshot` omission and document-status contract mismatch, remain visible as mapped gaps.
+
+**Boundary:** This closes only Phase 1 task 1 (requirement-to-code trace). It does not close task 2 (test evidence disposition per requirement), task 3 (all conflict/gap classifications), task 4 (complete document reconciliation), or task 5 (final baseline freeze). It does not authorize Phase 2.
