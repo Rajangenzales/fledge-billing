@@ -21,7 +21,7 @@ The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-m
 
 
 
-**Latest verified CI checkpoint (7 December 2026):** Commit `8457e7d0209d1de334cbebc732736272d35823d6` passed CI run `47795342051`. The latest subsequent formatting-only commits for README/docs/02/docs/31 were still running when this register was updated; verify their runs before final baseline freeze. Phase 1 tasks 1–3 are complete as recorded in docs/40 §§43, 46 and 47. Task 4 (complete cross-document reconciliation) is complete in docs/40 §48. Task 5 (final baseline freeze) remains open until the exact final commit and CI result are verified. Product, acceptance, practitioner and release gates in section 5 remain open regardless of the eventual documentation freeze.
+**Latest completed green CI checkpoint (7 December 2026):** Commit `ef64b519ce59d8bdcdfd0add9199fe387047867f` passed CI run `47796086358`. Subsequent task-closeout commits for docs/39 and docs/40 are pending their own completed CI runs. Phase 1 tasks 1–4 are complete as recorded in docs/40 §§43, 46, 47 and 48. Task 5 (final baseline freeze) remains open until the final documentation pack, exact repository commit and successful CI result are verified together. Product, acceptance, practitioner and release gates in section 5 remain open regardless of the eventual documentation freeze.
 
 ## 2. Current decisions that override earlier ambiguity
 
@@ -46,7 +46,7 @@ The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-m
 | Technology and platform | 09–11 | Original stack/platform strategy retained; addenda distinguish current PWA from deferred cloud/desktop/account ambitions. |
 | Payments and statutory decisions | 12–20 | Detailed domain and implementation records retained. Payment events/allocations/refunds/receipts/activity have implementation records; credit/debit notes and statutory voucher/tax effects remain gated. |
 | Browser migration | 21–30 | W0–W1/W2 planning history retained; stale statements about missing service worker, document/payment stores and backup are superseded by later records. |
-| Completion, release and traceability | 31–40 | Current completion plan, issue backlog, PWA lifecycle, acceptance runbook, hosting proposal, backup guide, architecture evolution, evidence register and requirement-to-code/test-evidence matrix (Phase 1 tasks 1–3 complete; final document reconciliation and baseline freeze pending). |
+| Completion, release and traceability | 31–40 | Current completion plan, issue backlog, PWA lifecycle, acceptance runbook, hosting proposal, backup guide, architecture evolution, evidence register and requirement-to-code/test-evidence matrix (Phase 1 tasks 1–4 complete; final baseline freeze pending). |
 | GST scenario review | gst-supported-scenarios-review.md | Current constrained calculation scope and statutory limitations; not a compliance sign-off. |
 | Reconciliation register | 39 | This document. |
 
