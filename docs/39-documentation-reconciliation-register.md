@@ -17,11 +17,11 @@ When documents appear to conflict, use this order:
 
 The README is an index and summary, not the authority for detailed status. GitHub issues are execution records, not substitutes for specifications or acceptance evidence.
 
-The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-matrix.md) is the working crosswalk for requirements, code paths, automated tests, manual evidence and open gaps. It is an evidence index, not a replacement for the governing specifications. Phase 1 close-out remains in progress until every requirement has a mapped implementation and test/manual-evidence disposition, conflicts are resolved, and the final baseline is committed.
+The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-matrix.md) is the working crosswalk for requirements, code paths, automated tests, manual evidence and open gaps. It is an evidence index, not a replacement for the governing specifications. **Phase 1 task 1 (requirement-to-code trace) is complete** as recorded in docs/40 §43. Tasks 2–5 remain open: test evidence disposition, final gap/conflict classification, complete cross-document reconciliation and final baseline freeze.
 
 
 
-**Checkpoint verification (7 December 2026):** Repository commit `40cf5c259bc72f4d455c6b5ee2c6767682ca96f8` and CI run `47791462678` were verified successfully. This is a verified documentation checkpoint, not the final Phase 1 baseline freeze. The traceability matrix still contains incomplete requirement-to-test mappings and conflicting close-out statements; Phase 1 remains open until these are reconciled. Product, acceptance, practitioner and release gates in section 5 remain open regardless of the eventual documentation freeze.
+**Checkpoint verification (7 December 2026):** Repository commit `40cf5c259bc72f4d455c6b5ee2c6767682ca96f8` and CI run `47791462678` were verified successfully. This is a verified documentation checkpoint, not the final Phase 1 baseline freeze. The requirement-to-code trace has since been completed in docs/40 §43. Requirement-to-test evidence mapping and remaining cross-document conflict checks are the next close-out work; Phase 1 remains open until all five tasks are complete. Product, acceptance, practitioner and release gates in section 5 remain open regardless of the eventual documentation freeze.
 
 ## 2. Current decisions that override earlier ambiguity
 
