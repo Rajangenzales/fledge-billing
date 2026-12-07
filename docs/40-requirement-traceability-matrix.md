@@ -827,3 +827,15 @@ docs/02 §7 and §11 require document lifecycle to remain independent from deriv
 | docs/11 PWA Offline/Sync/Platform Operations | Local offline PWA and optional future cross-device sync | Service worker and IndexedDB local data; no sync service; docs/33/37 | Offline shell after online load implemented in code; device acceptance pending; sync deferred |
 
 This source-group trace does not replace the detailed requirement tables above. Historical design choices are preserved, while current product scope is governed by docs/31, docs/34 and docs/38.
+
+
+## 37. GitHub backlog and milestone trace (docs/32)
+
+Live GitHub issue search on 7 December 2026 confirms:
+- Issues #46–#61 all exist.
+- #55 M9 is closed as completed; the other 15 issues remain open.
+- No milestone is assigned to any of the 16 issues.
+- #59 contains one 7 December product-owner decision comment confirming PWA-only V1, first-load-online install, offline after caching and desktop installers deferred. Other product decisions remain open.
+- GitHub milestone creation/assignment is still pending. The milestone groups in docs/32 are proposed planning groups, not active GitHub milestone records.
+
+The closed #55 implementation issue does not close the manual browser backup/restore acceptance gate. This is a deliberate distinction between implementation backlog status and product release acceptance.
