@@ -622,3 +622,57 @@ packages/web/src/indexed-db.test.js:
 - rejects a blocked database upgrade and closes the late connection
 
 This is strong automated coverage of the fake-IndexedDB adapter, including upgrade, concurrency and rollback behaviour. It does not replace testing the browser's actual IndexedDB implementation, quota/eviction behaviour or offline operation on supported devices.
+
+
+## 29. Browser UI component and service-worker test trace
+
+packages/web/src/App.test.jsx:
+- loads and exposes business type, payment details and invoice preferences
+- offers the seven ready-to-bill business sectors
+- waits for the local database before showing workspace data
+
+packages/web/src/CustomerDirectory.test.jsx:
+- requires a saved business profile before customer records can be added
+- shows saved and inactive customers with their credit terms
+
+packages/web/src/DocumentDirectory.test.jsx:
+- suggests a due date using the customer
+- handles month and year boundaries
+- leaves the due date blank for immediate payment or legacy customers
+- selects the matching sector template before the generic default
+- keeps the generic default for custom or unmatched business types
+- safely defaults missing document collections to empty lists
+- requires a business profile before showing document actions
+- lists saved documents and explains template selection
+- copies the catalog goods or service type into a new invoice line
+- restores supply nature when reopening a saved draft
+- passes the retained supply nature into the application document command
+
+packages/web/src/IssuedDocumentOutput.test.jsx:
+- uses the saved render lines and exposes print, share and PDF download actions
+
+packages/web/src/PaymentsDirectory.test.jsx:
+- distinguishes ordinary payment receipts from statutory GST vouchers
+
+packages/web/src/ProductDirectory.test.jsx:
+- shows business products and user-configured saved rates
+- prompts for business setup before allowing catalog work
+
+packages/web/src/dashboard.test.js:
+- adds balances using integer paise
+- returns zero for an empty invoice set
+- rejects malformed stored amounts
+- formats a valid balance for the dashboard
+- shows an unavailable state for invalid values
+
+packages/web/src/service-worker.test.js:
+- precaches the app shell and all entry assets before installation completes
+- uses a distinct application cache for each generated build fingerprint
+- serves the previously cached app shell for offline navigation after first load
+- does not intercept same-origin data requests
+- checks release metadata online before falling back to a cached copy
+- does not turn a failed no-store release check into a stale successful response
+- keeps the active version until the user activates an installed waiting worker
+- retains the previous complete shell cache for recovery
+
+**Evidence boundary:** These are component/unit tests using test infrastructure, not end-to-end tests in real Chrome/Edge/Firefox/Safari on Windows, Android, iOS/iPadOS or macOS. The component test exposing print/share/download actions does not prove the actions succeed in the hosted deployment; the owner-observed PDF module error remains open.
