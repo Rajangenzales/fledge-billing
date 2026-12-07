@@ -17,6 +17,8 @@ When documents appear to conflict, use this order:
 
 The README is an index and summary, not the authority for detailed status. GitHub issues are execution records, not substitutes for specifications or acceptance evidence.
 
+The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-matrix.md) is the working crosswalk for requirements, code paths, automated tests, manual evidence and open gaps. It is an evidence index, not a replacement for the governing specifications, and remains in progress until Phase 1 reconciliation is complete.
+
 ## 2. Current decisions that override earlier ambiguity
 
 - **Distribution:** V1 is PWA-only. Desktop installers are deferred and require separate approval.
