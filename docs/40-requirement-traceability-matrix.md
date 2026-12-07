@@ -801,3 +801,10 @@ This table traces each PRD workstream's explicit acceptance criteria, not just i
 - Product docs define latest-three-major browser support, but minimum OS versions are not encoded and real-platform update UI has not been accepted.
 
 **Classification:** Update UX and service logic are implemented, but production release metadata and support-floor configuration are incomplete; UI and platform acceptance remain pending.
+
+
+## 35. Document lifecycle versus payment-state contract
+
+docs/02 §7 and §11 require document lifecycle to remain independent from derived payment settlement. The current payment activity model derives outstanding/settled balances from receipt/allocation/adjustment events and the inspected payment workflows do not mutate document status to partial/paid. However, the shared DocumentStatus TypeScript union and SQLite document.status CHECK constraint still permit "partial" and "paid" alongside draft/finalized/cancelled. The browser cancel path only writes cancelled; finalization writes finalized.
+
+**Classification:** Runtime behaviour currently follows the separation principle in inspected write paths, but the type/schema contract still allows the prohibited coupling. No test or migration removes or formally deprecates these legacy status values. Record as a schema/domain contract mismatch to resolve before the baseline is frozen; do not claim the invariant is enforced by the type or database.
