@@ -21,7 +21,7 @@ The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-m
 
 
 
-**Baseline freeze (7 December 2026):** Requirement/evidence trace v1.0 is recorded in [docs/40](./40-requirement-traceability-matrix.md). This freezes the current specification and evidence map, not product release readiness. The open items in section 5 remain explicit engineering, acceptance, practitioner or product-owner gates. The frozen repository commit is identified in the accompanying project handover record.
+**Baseline freeze (7 December 2026):** Requirement/evidence trace v1.0 is recorded in [docs/40](./40-requirement-traceability-matrix.md). This freezes the current specification and evidence map, not product release readiness. The open items in section 5 remain explicit engineering, acceptance, practitioner or product-owner gates. The exact frozen repository commit and CI run are recorded in the final project handover message.
 
 ## 2. Current decisions that override earlier ambiguity
 
