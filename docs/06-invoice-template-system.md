@@ -59,3 +59,9 @@ Templates have their own version. Updating a template must not change historical
 
 ## 12. Future
 Possible later features: drag-and-drop designer, user-uploadable templates, marketplace templates, multilingual templates, thermal printer layouts.
+
+## 13. Current implementation reconciliation (7 December 2026)
+The template architecture has progressed beyond this original design baseline. Browser template defaults, safe customization, custom fields, revision history, document-level template selection and representative preview are implemented and have automated coverage. Issued documents retain template and financial snapshots. The current implementation still requires realistic browser output comparison; template preview is not equivalent to accepted PDF/print output. See [docs/31](./31-product-completion-prd-v1.1.md), [docs/34](./34-v1-acceptance-runbook.md), and [docs/38](./38-current-implementation-status.md).
+
+The browser preview currently has a documented readability/layout deficiency: invoice content appears as a vertically stacked text sequence, with line item fields presented in a pipe-delimited row. PDF download/share also has an observed dynamic-import loading failure in the owner's hosted workspace session. These observations are not yet root-cause diagnoses. Do not mark customer document output complete until corrected and manually compared across preview, PDF and print.
+
