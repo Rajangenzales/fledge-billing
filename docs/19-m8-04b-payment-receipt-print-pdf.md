@@ -46,3 +46,7 @@ Automated tests have not been executed in the authoring environment. Review CI b
 - Logo history, allocation presentation and adjustment statement design remain out of scope.
 - Statutory receipt voucher classification, Rule 50 content and GST advance tax treatment require qualified GST-practitioner review.
 - No user interface wiring or end-to-end customer-facing workflow is included in this application-layer slice.
+
+
+## Current evidence note (7 December 2026)
+The statement above that tests had not been executed in the authoring environment is a historical authoring-time note, not the current repository test status. Current automated application/persistence tests cover ordinary receipt rendering and PDF output. This remains an application-layer export capability; the browser Payments screen does not currently establish a customer-facing receipt print/PDF workflow. Manual acceptance remains pending. See docs/17, docs/20 and docs/38.
