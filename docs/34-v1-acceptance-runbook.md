@@ -20,7 +20,7 @@ Use synthetic business, customer, product and payment data during acceptance. Do
 - Bundle C merge commit: `47f8d044f6cc843eeff9061489c268ddc02fab46`.
 - PR #90's implementation CI passed on its head commit, according to the recorded PR validation.
 - The merge commit has a successful Vercel status for `fledge-billing-v1`; the separate `web` project deployment failed because the Vercel account exceeded its daily deployment quota. The successful status currently points to a Vercel deployment record, not a verified application URL.
-- No real browser/device acceptance has yet been recorded.
+- No complete real-browser/device acceptance run has been recorded. The product owner has performed a limited exploratory session in the hosted workspace; observations and unresolved failures are recorded in [docs/38](./38-current-implementation-status.md). This does not satisfy the platform acceptance matrix.
 - The production release manifest remains `0.0.0-dev`; the development descriptor is not a production release manifest.
 - Backup format v1 records IndexedDB schema version 6 and covers eleven stores. Restore supports a narrow schema-v5 legacy conversion for backups created before the logo-assets store; other schema mismatches are rejected.
 - The release manifest is unsigned. Same-origin HTTPS checksums do not protect against a compromised hosting origin.
