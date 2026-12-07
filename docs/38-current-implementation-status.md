@@ -85,6 +85,8 @@ The project owner's manual browser run completed a synthetic GST invoice with:
 
 The browser preview displayed the invoice content as a narrow, vertically stacked text sequence. Item fields appeared as a single pipe-delimited line. When the owner clicked the PDF download/share actions, the page displayed a failed dynamic import for the PDF module at the hosted workspace origin. The native print action opened the system print dialog and offered A4 portrait output.
 
+The owner also reported that a GSTIN value they believed was correctly formatted was rejected during business/customer setup, and they could not locate an explicit place-of-supply selector during that session. The exact GSTIN test value, validation message and browser build/commit were not retained, so neither observation can yet be diagnosed. Record them as unresolved owner-observed UI findings, not proof that all valid GSTINs are rejected or that the place-of-supply field is absent from the code. A later source inspection found an explicit place-of-supply field in the document workflow; the user-facing discoverability and actual hosted build still require manual verification.
+
 **Current conclusion:** The invoice lifecycle reached finalization and print-dialog invocation in this test. PDF download/share are not accepted as working in this environment. Print layout is not yet accepted because the rendered page output has not been inspected.
 
 **Not yet established:** Whether the PDF import failure is caused by an incorrect build artifact, missing hosted file, stale package output, workspace URL rewriting, deployment configuration or another runtime issue. Diagnose from browser console/network evidence and the actual production build before changing code.
