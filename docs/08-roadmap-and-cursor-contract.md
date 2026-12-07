@@ -118,7 +118,7 @@ Before public V1 release, plan and implement focused issues for:
 
 ### Platform direction
 
-- Product name: Fledge Billing.
+- Working product label: Fledge Billing; final founder-approved brand name remains pending. Rename only after explicit approval.
 - Delivery direction: cross-platform Progressive Web Application (PWA).
 - Initial target platforms: Windows, Android, iPhone/iPad and macOS.
 - PWA browser persistence: IndexedDB adapter.
