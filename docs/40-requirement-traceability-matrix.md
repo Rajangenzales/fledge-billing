@@ -95,7 +95,141 @@ The original database design is a logical model, not a physical schema shared id
 3. **Payment model evolution:** the original single `payment` entity is superseded by receipts, allocation events and adjustment events. Preserve this distinction in the canonical schema documentation.
 4. **Acceptance gap:** automated tests and code are not evidence of real-browser acceptance. Owner-observed PDF download/share failure and uninspected print output remain open defects/gates.
 
-## 7. Remaining trace work
+
+## 8. Deeper automated-test trace: GST, documents, IndexedDB and backup
+
+The following are exact test names read from the current test files. They are stronger evidence than a general statement that tests exist, but they still do not replace practitioner review or real-browser acceptance.
+
+### GST calculation tests — packages/domain/src/gst.test.ts
+
+- uses the 1 July 2017 structure and rejects the day before
+- keeps the active UTGST jurisdiction set and statutory source traceable
+- refuses overlapping active rules
+- charges CGST and SGST for an intra-state supply in Kerala
+- charges IGST when the place of supply differs, even if the customer is in the supplier state
+- does not change the split for an unregistered recipient when the locations match
+- uses UTGST in Chandigarh and SGST in Delhi
+- rejects the inactive former Daman and Diu code as place of supply
+- keeps the same components for goods and services when place of supply is explicit
+- rounds each intra-state component to paise and does not hide the one-paise IGST difference
+- extracts inclusive tax without adding it again
+- taxes the discounted value and keeps a saved-rate mismatch visible
+- sums more than one rate and taxes a taxable charge
+- separates exempt, nil-rated and non-GST amounts
+- shows reverse-charge tax without adding it to the amount payable
+- rejects cess, a missing place of supply, and an unregistered tax invoice
+- keeps a non-GST invoice and a bill of supply free of tax rows
+
+**Interpretation:** Tests prove the explicitly supplied rate/place-of-supply calculation paths listed above. They do not prove legal place-of-supply determination, HSN/SAC rate classification, reverse-charge eligibility, cess calculation, exports/imports/SEZ or all transaction-specific GST rules. The GST review's limitations remain authoritative.
+
+### Billing and document tests
+
+packages/domain/src/billing.test.ts:
+- labels the Indian financial year from April
+- rounds a line net to paise from the unrounded quantity and rate
+- extracts an inclusive taxable value without adding tax again
+- keeps a bill of supply out of GST pricing
+- pads the sequence inside the financial year
+
+packages/application/src/document.test.ts:
+- waits for a delayed document read before resolving
+- propagates document repository read failures
+- selects a document-type-compatible template when changing a draft type
+
+packages/persistence/src/document.test.ts:
+- requires a business and a customer before a draft can be saved
+- saves a draft from source values and leaves the number unassigned
+- snapshots promotional offer details without changing invoice totals
+- recalculates a draft and keeps the previous draft when a line is rejected
+- assigns the next number only when a draft is finalized
+- starts a series at a chosen number and refuses to move backward after issue
+- stores IGST when the place of supply is in another state
+- stores UTGST for an intra-Union Territory supply in Chandigarh
+- keeps a finalized tax snapshot when a later rule version becomes effective
+- saves a local PDF and print sheet without changing the issued invoice
+- snapshots payment details and default invoice notes for historical documents
+- leaves an already finalized M4 document untaxed
+
+### Browser persistence tests — packages/web/src/indexed-db.test.js
+
+Named coverage includes:
+- persistence across database reopen for business/customer, products/rates, templates and drafts;
+- idempotent receipts, allocations, refunds, reversals and snapshots;
+- one-snapshot customer payment activity;
+- concurrent allocation serialization and distinct concurrent invoice numbers;
+- atomic document finalization and no number consumption after failed product revalidation;
+- draft cancellation and immutable history;
+- product/rate activation and business-scoping checks;
+- actionable quota/unavailable-IndexedDB errors;
+- version-change connection closure and preservation of records;
+- upgrades from schema v1 to v6 and v4 to current stores;
+- blocked upgrade handling;
+- additional taxable charges.
+
+### Backup tests — packages/web/src/backup.test.js
+
+Exact named coverage:
+- round-trips every business-owned IndexedDB store in the encrypted backup
+- restores a financial workspace into a clean profile with counts and balances preserved
+- uses fresh random salt and IV for each export
+- shows encryption, data-sensitivity and replacement warnings in the recovery flow
+- rejects a wrong passphrase and tampering without changing any live records
+- rejects unsupported formats and schemas before replacing records
+- rejects malformed or mixed-business records before mutating any store
+- rolls back all queued store clears if the atomic replacement transaction fails
+
+### PDF test evidence — packages/application/src/pdf.test.ts
+
+- draws the stored total on A4 and continues onto another page
+- wraps unbroken descriptions across lines and pages without dropping text
+- rejects invalid saved document dates instead of substituting a date
+
+The PDF test file is not the only PDF evidence source; persistence tests also verify historical snapshots and PDF/print-sheet generation. The owner's hosted browser PDF download/share module-loading failure remains a separate unresolved runtime defect.
+
+## 9. Architecture and platform trace
+
+| ID | Requirement / decision | Source and implementation evidence | Current classification |
+|---|---|---|---|
+| ARCH-01 | Preserve platform-independent domain/application logic | packages/domain, packages/application; browser-safe entry; async repository contracts in docs 22–29 | Implemented architecture foundation; adapter parity still requires trace |
+| ARCH-02 | Preserve SQLite while adding browser IndexedDB | packages/persistence SQLite path; packages/web/src/indexed-db.js; docs 37 | Implemented; no one-to-one physical schema assumption |
+| ARCH-03 | Keep GST calculations out of UI | Domain GST engine and application document use case; GST tests above | Implemented in inspected paths; full UI boundary audit remains |
+| ARCH-04 | Versioned SQLite migrations | packages/persistence/src/migrations.ts versions 1–17; migrate.ts validates sequential history and wraps each migration transactionally | Implemented / source evidence; full migration-to-domain-field crosswalk pending |
+| ARCH-05 | PWA-only V1; desktop packaging deferred | Decisions in docs 07, 11, 31, 33, 34 and 37 | Reconciled product decision |
+| ARCH-06 | Offline only after successful online load and required assets cached | packages/web/public/sw.js, Vite PWA configuration and docs 33 | Implemented shell behaviour; real browser/device acceptance pending |
+| ARCH-07 | Local browser records remain in IndexedDB; no cloud sync/backup | No cloud-sync adapter or account recovery in current baseline; encrypted file backup in docs 36 | Cloud services deferred; browser data durability acceptance pending |
+| ARCH-08 | Release integrity and update compatibility | Release manifest, generated SHA-256 artifact hashes and update validation in docs 33 | Partial; manifest unsigned, production hosting/signing ownership unresolved |
+
+## 10. GST specification trace and legal boundary
+
+| Requirement in docs/05 | Current implementation evidence | Automated evidence | Classification |
+|---|---|---|---|
+| Official-source hierarchy and source/effective-date retention | GST_RULE_VERSIONS in domain and SQLite gst_rule_version; one seeded structure is recorded in GST review | GST rule date/overlap/source test | Partial: current source basis is not an exhaustive updated statutory catalogue |
+| Rule 46 invoice particulars | Document snapshots and canonical render fields exist | Preview/PDF/persistence tests cover selected fields | Partial: complete Rule 46 checklist and practitioner approval not evidenced |
+| Consecutive FY numbering | Number series keyed by business/document type/FY | billing and persistence numbering tests | Implemented calculation/storage foundation; manual acceptance pending |
+| Legally determine supply type/place of supply | Engine consumes explicitly selected place of supply; does not derive statutory place from transaction facts | Tests verify component split for explicit input only | Not implemented / constrained |
+| CGST/SGST/UTGST/IGST components | Domain GST engine uses supplier jurisdiction and explicit place of supply | Kerala, Chandigarh, Delhi, IGST and rounding tests listed above | Implemented for supported explicit-input scenarios |
+| Versioned statutory rates/classification | User-saved GST rates are configuration; HSN/SAC catalogue lookup is absent | Saved-rate mismatch and tax calculation tests | Partial; automated HSN/SAC rate classification not implemented |
+| Inclusive/exclusive pricing and rounding | Exact money/domain GST calculation | Inclusive/exclusive and paise rounding tests | Implemented / automated evidence |
+| Exempt/nil-rated categories | Explicit tax categories in domain/document model | GST category test listed above | Implemented for tested categories |
+| Bill of Supply distinct from tax invoice | Document type and GST validation path | Bill of Supply tests listed above | Implemented foundation; browser document-type availability requires manual reconciliation |
+| Reverse charge | Explicit boolean flag only; no eligibility engine | Test covers presentation/payable treatment and rejection boundaries | Partial / no legal applicability determination |
+| Cess | Rejected, not calculated | Test explicitly rejects cess | Not implemented; safely constrained |
+| Historical GST integrity | Rule version and tax snapshots persisted | Historical tax snapshot test | Implemented / automated evidence |
+| Rule updates must not rewrite finalized documents | Snapshot-oriented document finalization and read/render paths | Historical rule-version test | Implemented / automated evidence |
+
+## 11. Reconciliation corrections completed during this trace
+
+The following backup-schema references were found to be stale and corrected in the current branch:
+
+- docs/04-database-design.md: current schema v6 / eleven stores and narrow v5 legacy conversion.
+- docs/30-w2-indexeddb-foundation-and-local-setup.md: supersession note corrected to current eleven-store inventory and schema v6.
+- docs/31-product-completion-prd-v1.1.md: baseline table and M9 status corrected to current schema v6 / eleven stores.
+- README.md: current backup statement corrected and this traceability matrix indexed.
+- docs/36-m9-backup-recovery.md, docs/37-architecture-evolution.md, docs/34-v1-acceptance-runbook.md and docs/38-current-implementation-status.md were directly inspected and found to describe schema v6 / eleven stores with the narrow schema-v5 conversion.
+
+This closes the identified schema-version documentation conflict. It does not mean all documentation conflicts or the full trace are complete.
+
+## 12. Remaining trace work
 
 This document is deliberately not marked complete. Continue the trace across the remaining authoritative and historical specifications, including:
 
