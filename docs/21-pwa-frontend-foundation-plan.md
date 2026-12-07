@@ -142,3 +142,9 @@ The initial business-profile and customer workflow is implemented in `packages/w
 ## 10. Current boundary and next decision
 
 The product owner approved React + Vite, `packages/web` and IndexedDB. W1H is complete. The first IndexedDB slice uses native APIs; it does not select a reusable wrapper or implement invoice/payment stores. Extend the adapter only through focused vertical slices that preserve the atomicity contracts in docs/23 and the payment activity snapshot contract in docs/29. The service worker, manifest, offline first-load lifecycle, backup and sync remain future work.
+
+## 11. Supersession and current status (7 December 2026)
+Sections 1, 4, 7.2, 7.3 and 10 contain the historical W0/W1/W2 planning baseline. Their statements that no service worker, manifest, IndexedDB document/payment persistence, backup or PWA lifecycle exists are superseded by the later merged implementation records. Current browser capability status is recorded in [docs/31](./31-product-completion-prd-v1.1.md) and [docs/38](./38-current-implementation-status.md). The completed PWA lifecycle is described in [docs/33](./33-m10-pwa-lifecycle.md); backup/restore in [docs/36](./36-m9-backup-recovery.md); and the current browser/SQLite architecture split in [docs/37](./37-architecture-evolution.md).
+
+The browser app now has IndexedDB workflows for business profiles, customers, products, saved GST rates, billing documents, templates and payment events. Encrypted backup/validated restore and PWA shell/update implementation are present. These are implementation claims, not manual acceptance sign-off. Real-browser/device, offline, PDF/print/share and recovery verification remain open as listed in [docs/34](./34-v1-acceptance-runbook.md).
+
