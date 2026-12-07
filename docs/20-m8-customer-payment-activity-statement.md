@@ -1,6 +1,6 @@
 # Fledge Billing — M8 Customer Payment Activity Statement
 
-**Status:** Implemented and merged in PR #32  
+**Status:** Implemented in application and SQLite/IndexedDB adapters; browser Payments screen integrated. Manual acceptance pending  
 **Scope:** Read-only customer-scoped payment activity and summary  
 **Depends on:** docs/14, docs/15, docs/17, docs/18 and docs/19
 
@@ -44,7 +44,11 @@ Original events remain visible when later compensated. A reversal is not represe
 - No invoice outstanding recalculation is introduced; existing invoice settlement remains its own derived view.
 - No full accounting ledger, double-entry postings, bank reconciliation or journal entries.
 - No new schema migration or mutable customer balance.
-- No UI, PDF, email or WhatsApp delivery in this application-layer slice.
+- No separate downloadable statement/PDF, email or WhatsApp delivery. The read-only activity summary and event history are integrated into the browser Payments screen.
+
+## Browser integration
+
+The browser Payments screen loads a consistent customer activity snapshot and displays receipt totals, allocated totals and unallocated advance, with event history used to drive allocation release and reversal actions. This is an in-app operational view, not a formal customer statement or accounting ledger.
 
 ## Acceptance coverage
 
