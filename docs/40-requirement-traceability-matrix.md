@@ -84,7 +84,7 @@ The original database design is a logical model, not a physical schema shared id
 | DB-P02 | Finalized document snapshots protect historical invoices | `packages/application/src/document.ts`; `packages/persistence/src/document.ts`; browser `writeDocument` in `packages/web/src/indexed-db.js`; migrations 6, 12–17 | `packages/persistence/src/document.test.ts`; `packages/application/src/document.test.ts`; `packages/web/src/indexed-db.test.js`; `packages/application/src/pdf.test.ts` | Snapshot paths are mapped; SQLite logoReferenceSnapshot omission remains a confirmed defect |
 | DB-P03 | Saved product rate distinct from statutory GST rule version | Saved GST rate store vs `gst_rule_version` and domain rule catalogue | Implemented concept |
 | DB-P04 | State/UT IDs and historical jurisdiction context | State references and document supplier/recipient/place-of-supply snapshots | Partial; browser UX and full historical state context need acceptance |
-| DB-P05 | No floating-point financial arithmetic; explicit rounding | `packages/domain/src/money.ts` rational BigInt arithmetic and explicit rounding | Automated evidence exists; complete call-site audit pending |
+| DB-P05 | No floating-point financial arithmetic; explicit rounding | `packages/domain/src/money.ts` rational BigInt arithmetic and explicit rounding | `packages/domain/src/money.test.ts`; `packages/domain/src/billing.test.ts`; `packages/domain/src/gst.test.ts`; document and PDF tests listed in sections 7, 23 and 31 | Automated arithmetic evidence mapped; complete runtime call-site audit belongs to Phase 2 code verification |
 | DB-P06 | Stable internal IDs distinct from human-readable invoice numbers | Entity IDs and number-series/document number fields | Implemented foundation |
 | DB-P07 | Schema version known before domain access | SQLite migration metadata/runner; IndexedDB database version 6 | Implemented foundation; upgrade acceptance pending |
 
@@ -776,7 +776,7 @@ This table traces each PRD workstream's explicit acceptance criteria, not just i
 | B3 | Template settings persist; historical docs use saved presentation/data snapshots; unsafe config rejected; template cannot change money | domain/template, persistence/template, preview and IndexedDB tests cover protected statutory fields, revisions, saved labels/custom fields and immutable totals. Broader alignment/border/logo/page controls are not implemented. Visual acceptance pending. |
 | B4 | Receipt/allocations/refunds/reversals; idempotent retries; derived balances; atomicity/read-snapshot tests | Persistence receipt/allocation/adjustment/activity tests and IndexedDB tests cover event invariants, idempotency, concurrency and snapshots. Payments UI exists. Receipt PDF remains app-layer only; manual workflow acceptance pending. |
 | C1 | Every supported GST scenario traceable/tested; unsupported cases blocked/constrained; no GST in UI; practitioner review record | GST tests and supported-scenarios review cover explicit rate/place scenarios. Cess rejected; legal PoS, HSN/SAC rate, RCM eligibility, future-date guard and historical import are not implemented. Domain/application own calculation. Practitioner review reported but evidence incomplete. Partial/compliance gate open. |
-| C2 | Preview/PDF/print values match; historical output reproducible; readable short/long invoices; browser bundle checks pass | Canonical render, snapshot and PDF tests exist; Vite bundle guard exists. Owner observed pipe-delimited/stacked preview and PDF/share dynamic import failure; print output not inspected. Not accepted. |
+| C2 | Preview/PDF/print values match; historical output reproducible; readable short/long invoices; browser bundle checks pass | `packages/domain/src/preview.test.ts`; `packages/application/src/pdf.test.ts`; `packages/persistence/src/document.test.ts`; `packages/web/src/IssuedDocumentOutput.test.jsx`; browser bundle guard in Vite build | Structural/PDF tests mapped; no visual-regression suite. Owner observed pipe-delimited/stacked preview and PDF/share dynamic-import failure; print output not inspected. Not accepted. |
 | M9 | Complete backup; clean-profile restore with counts/invariants; corruption rejected safely; schema compatibility; user guidance | Backup tests cover all 11 stores, clean profile, tamper/wrong passphrase, unsupported schema and rollback. Current schema v6 with narrow v5 conversion. Real-browser restore and guidance acceptance pending. |
 | M10 | Install on support matrix; offline after first load; update states; safe migration failure; installed/GST version visible | ApplicationUpdates.jsx displays installed version, GST rules version, DB schema and offline status; PWA/service-worker and pwa-updates tests cover shell cache, update metadata, hash and worker states. Release manifest is still 0.0.0-dev with no production hashes; no dedicated UI test or real-device install/offline/update/recovery acceptance. |
 | M11 | Green release-candidate checks; critical journeys pass; no critical/high defects; owner accepts limitations; evidence retained | CI has passed on multiple reconciliation commits, but final commit run must be green. PDF defect and invoice layout defect remain high-priority. Full supported-platform journeys and formal owner acceptance are absent. Not satisfied. |
@@ -965,7 +965,7 @@ Observed CI evidence must be kept commit-specific:
 - This single failure is recorded as observed evidence. It is not labelled a code regression or a flaky test without a same-commit reproduction/root-cause check.
 - Later trace commits have separate CI runs. A successful run on an earlier commit does not validate a later commit; final baseline freeze requires a green run for the exact final commit.
 
-**Task 2 status:** Test files and key assertion groups are indexed by requirement areas throughout sections 7, 14 and 23–32, with primary test references on PRD capability rows and the migration index. Remaining work is to reconcile any requirement that still has only broad suite-level evidence, explicitly mark requirements with no automated test, and keep manual evidence separate. This section does not claim exhaustive assertion-to-acceptance-criterion coverage.
+**Task 2 status:** Complete for the evidence register. All 45 repository test files are inventoried and referenced; primary automated test files are mapped to PRD capability, QA, GST, database and migration requirement groups; absent/limited automated evidence is explicitly recorded in section 45; owner-observed manual evidence remains separate in section 16. This is a requirement-level evidence map, not an assertion-by-assertion coverage guarantee. Manual acceptance remains open wherever marked pending.
 
 ## 45. Explicit missing-test and limited-test evidence register
 
@@ -987,3 +987,14 @@ The following requirements must not be upgraded to “tested” based only on ad
 
 **Interpretation:** “No test” can mean a missing test for an implemented path, a deliberately unimplemented requirement, or a real-world behaviour that cannot be proven by unit tests. Each case is classified above. No test is invented for a deferred or legally unresolved feature.
 
+
+
+## 46. Phase 1 task 2 close-out: test evidence disposition
+
+**Disposition:** Complete for the requirement-level evidence register.
+
+For each traced requirement group, docs/40 now records the relevant automated test file(s), owner-observed manual evidence where available, and explicit missing/limited evidence where no suitable test exists. The inventory includes all 45 test files found in the repository tree. Sections 7, 14, 18, 23–32, 33, 42, 44 and 45 provide the evidence map.
+
+The CI record is commit-specific. The last completed green run at the time of this entry is run `47794446382` for commit `4118fe241ee577c679ab8d7e41911809d4df729d`; the latest documentation commit must still receive its own completed run before the baseline can be frozen. One prior run (`47793962053`) recorded a single failed IndexedDB blocked-upgrade test; the exact test and 245/246 result are preserved in section 44.
+
+**Boundary:** This closes Phase 1 task 2 only. It does not mean the application has passed manual acceptance. Task 3 (final gap/conflict classification), task 4 (complete cross-document reconciliation) and task 5 (final baseline freeze) remain open. Phase 2 is not authorized.
