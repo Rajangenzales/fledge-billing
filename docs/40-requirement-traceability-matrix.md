@@ -1,8 +1,8 @@
 # Requirement-to-code traceability matrix
 
 **Document ID:** TRACE-001  
-**Version:** 0.1  
-**Status:** In progress; not a frozen baseline  
+**Version:** 1.0  
+**Status:** Frozen requirement-and-evidence baseline; product/release gaps remain open  
 **Started:** 7 December 2026  
 **Scope:** Working requirement-to-code, automated-test and manual-evidence trace across repository documentation 01–40 and current implementation  
 **Rule:** A source file proves implementation presence, not end-to-end acceptance. Automated tests and owner-observed manual evidence are recorded separately. Missing evidence is not inferred.
@@ -376,10 +376,10 @@ The following evidence comes from the project owner's prior hosted-workspace ses
 
 Do not silently upgrade any row to Pass. The exact deployed URL and commit SHA for this owner session were not captured in the current evidence register.
 
-## 17. Remaining trace work
+## 17. Trace baseline scope and change control
 
-The requirement-to-code and evidence trace now covers:
-- All source-document groups 01–40 and the GST supported-scenarios review.
+This version freezes the requirement/evidence trace for the current repository state as of 7 December 2026. It includes:
+- Source-document groups 01–40 and the GST supported-scenarios review.
 - PRD V1.1 workstreams A0–M12 and explicit acceptance criteria.
 - Original docs/04 entities, key BillingDocument properties, persistence adapters and test-file references.
 - All 45 test files found in the repository tree, with named tests recorded for critical money, GST, document, template, payment, migration, backup, PWA, domain-validation and browser UI paths.
@@ -388,15 +388,9 @@ The requirement-to-code and evidence trace now covers:
 - A complete relative-Markdown-link scan across all 40 numbered docs and the GST scenario review, with zero broken relative links.
 - Reconciliation updates to docs/04, 06, 13, 14, 18, 19, 30, 31, 32, 34, 38, 39 and README.
 
-The serializer audit identified and recorded two confirmed contract issues: SQLite does not persist BillingDocument.logoReferenceSnapshot, and DocumentStatus/database constraints still permit partial/paid values even though payment settlement is required to be derived separately. These are not documentation blockers to recording the baseline; they are explicit code/domain gaps to carry into Phase 2.
+The trace records known gaps rather than treating them as passes. In particular, the SQLite logoReferenceSnapshot omission, legacy partial/paid document statuses, future-date policy, GST legal-determination limits, receipt export UI gap, PDF runtime defect and visual output issues remain explicitly open. Product-owner/practitioner decisions remain open or deferred in docs/39 and GitHub issue #59.
 
-Remaining Phase 1 close-out:
-1. Complete a green GitHub Actions run on the latest documentation-reconciliation commit.
-2. Record unresolved product-owner and practitioner decisions as formally deferred/open; do not invent approvals.
-3. Publish the frozen specification baseline and refreshed ChatGPT Project document pack, with commit identity and known limitations.
-
-Do not freeze the baseline until the latest CI run is green and the unresolved decision register is included in the final pack.
-
+**Freeze rule:** This document is the baseline evidence map, not a claim that V1 is release-ready. Any subsequent code change, owner decision, new test evidence or manual acceptance result must update the relevant source document, docs/38 and this matrix under the change-control rule in docs/39. Phase 2 code verification may now use this frozen baseline without silently rewriting its scope.
 ## 18. QA and release workstream trace (PRD M11–M12)
 
 | Workstream requirement | Evidence / current state | Classification |
