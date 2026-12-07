@@ -38,3 +38,7 @@ Automated tests have not been executed in the authoring environment. CI results,
 ## Boundaries
 
 This slice does not implement receipt numbering, receipt PDF/print rendering, statutory receipt vouchers, GST advance tax automation, refund vouchers, payment gateway integrations, or cloud sync. Those remain separately scoped and gated by the decisions in docs/13 and docs/17.
+
+
+## Current evidence note (7 December 2026)
+The statement above that tests had not been executed in the authoring environment is a historical authoring-time note, not the current repository test status. Current test cases cover receipt identity snapshot capture, immutability after master-data edits and idempotent retry, and preservation of legacy receipts without snapshots. See packages/persistence/src/customer-receipt.test.ts and the current implementation register in docs/38. Real-browser payment/receipt acceptance remains pending.
