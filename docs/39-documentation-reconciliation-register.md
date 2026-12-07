@@ -1,6 +1,6 @@
 # Documentation reconciliation register
 
-**Status:** Frozen documentation reconciliation baseline  
+**Status:** Phase 1 reconciliation in progress; final baseline freeze pending  
 **Date:** 7 December 2026  
 **Repository:** `Rajangenzales/fledge-billing`  
 **Purpose:** Establish document authority, resolve stale specifications, and prevent historical implementation notes from being mistaken for current product scope or release evidence.
@@ -17,11 +17,11 @@ When documents appear to conflict, use this order:
 
 The README is an index and summary, not the authority for detailed status. GitHub issues are execution records, not substitutes for specifications or acceptance evidence.
 
-The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-matrix.md) is the working crosswalk for requirements, code paths, automated tests, manual evidence and open gaps. It is an evidence index, not a replacement for the governing specifications, and remains in progress until Phase 1 reconciliation is complete.
+The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-matrix.md) is the working crosswalk for requirements, code paths, automated tests, manual evidence and open gaps. It is an evidence index, not a replacement for the governing specifications. Phase 1 close-out remains in progress until every requirement has a mapped implementation and test/manual-evidence disposition, conflicts are resolved, and the final baseline is committed.
 
 
 
-**Baseline freeze (7 December 2026):** Requirement/evidence trace v1.0 is recorded in [docs/40](./40-requirement-traceability-matrix.md). This freezes the current specification and evidence map, not product release readiness. The open items in section 5 remain explicit engineering, acceptance, practitioner or product-owner gates. The exact frozen repository commit and CI run are recorded in the final project handover message.
+**Checkpoint verification (7 December 2026):** Repository commit `40cf5c259bc72f4d455c6b5ee2c6767682ca96f8` and CI run `47791462678` were verified successfully. This is a verified documentation checkpoint, not the final Phase 1 baseline freeze. The traceability matrix still contains incomplete requirement-to-test mappings and conflicting close-out statements; Phase 1 remains open until these are reconciled. Product, acceptance, practitioner and release gates in section 5 remain open regardless of the eventual documentation freeze.
 
 ## 2. Current decisions that override earlier ambiguity
 
@@ -46,7 +46,7 @@ The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-m
 | Technology and platform | 09–11 | Original stack/platform strategy retained; addenda distinguish current PWA from deferred cloud/desktop/account ambitions. |
 | Payments and statutory decisions | 12–20 | Detailed domain and implementation records retained. Payment events/allocations/refunds/receipts/activity have implementation records; credit/debit notes and statutory voucher/tax effects remain gated. |
 | Browser migration | 21–30 | W0–W1/W2 planning history retained; stale statements about missing service worker, document/payment stores and backup are superseded by later records. |
-| Completion, release and traceability | 31–40 | Current completion plan, issue backlog, PWA lifecycle, acceptance runbook, hosting proposal, backup guide, architecture evolution, evidence register and in-progress requirement-to-code traceability matrix. |
+| Completion, release and traceability | 31–40 | Current completion plan, issue backlog, PWA lifecycle, acceptance runbook, hosting proposal, backup guide, architecture evolution, evidence register and working requirement-to-code traceability matrix. |
 | GST scenario review | gst-supported-scenarios-review.md | Current constrained calculation scope and statutory limitations; not a compliance sign-off. |
 | Reconciliation register | 39 | This document. |
 
