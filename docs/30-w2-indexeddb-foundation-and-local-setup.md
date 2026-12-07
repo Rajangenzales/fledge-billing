@@ -71,3 +71,9 @@ This is a growing W2/W3 foundation, not complete browser billing:
 - The web assets still require a network load. There is no manifest, service worker, offline first-load guarantee, cloud backup, sync, authentication or subscription handling.
 
 Implement additional browser workflows in focused vertical slices, then add the PWA lifecycle and platform matrix separately as described in [docs/21](./21-pwa-frontend-foundation-plan.md) and [docs/11](./11-pwa-offline-sync-and-platform-operations.md).
+
+## 6. Supersession note (7 December 2026)
+The limitations in sections 3 and 5 are the W2/W3 historical state and are superseded by later implementation. IndexedDB now includes business, customer, product, saved-rate, document, template, receipt, payment/allocation/refund/reversal and logo-asset stores. M9 encrypted backup and validated atomic restore are implemented for backup format v1 / IndexedDB schema v5. M10 PWA shell, manifest, service worker and update lifecycle are also implemented. See [docs/31](./31-product-completion-prd-v1.1.md), [docs/33](./33-m10-pwa-lifecycle.md), [docs/36](./36-m9-backup-recovery.md), and [docs/38](./38-current-implementation-status.md).
+
+These later implementations do not close manual acceptance: browser persistence durability, offline operation, backup/restore, update recovery and PDF/print/share still require real-browser/device evidence. The live IndexedDB records are not encrypted by the backup export feature. Preserve the distinction between implementation, automated tests and manual acceptance.
+
