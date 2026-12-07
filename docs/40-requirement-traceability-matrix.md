@@ -1031,3 +1031,23 @@ This register distinguishes implementation defects, constrained capabilities, ab
 | GAP-21 | Intermittent CI history includes one failed IndexedDB blocked-upgrade test on run 47793962053, with 245/246 tests passing; later commits have green runs | Test-stability observation, not root-caused | Section 44 | Same-commit reproduction/root-cause only if repeated; exact final commit CI must pass |
 
 **Task 3 disposition:** The known findings are classified in this matrix. The remaining work is not to invent fixes, but to verify the consistency of these classifications across every governing document and preserve the open owner/practitioner decisions. This closes the gap-classification inventory only; task 4 document reconciliation and task 5 baseline freeze remain open.
+
+
+## 48. Phase 1 task 4 close-out: cross-document reconciliation
+
+**Disposition:** Complete for the current documentation baseline, with unresolved owner/practitioner decisions preserved as explicit gates rather than silently resolved.
+
+Reconciliation completed across the governing document groups:
+- **docs/01–11:** original product, PRD, architecture, database, GST, template, distribution, roadmap and technology baselines retained with current-status addenda. The PWA-only V1 decision, SQLite plus IndexedDB adapter split, constrained GST scope, template-control limits, current PWA lifecycle and working product-label status are aligned.
+- **docs/12–20:** payment/advance/allocation/refund/reversal and receipt snapshot/application-export implementation is distinguished from statutory voucher automation, credit/debit-note workflows and browser receipt-output UI. Historical “not implemented” audit statements are labelled as historical checkpoints.
+- **docs/21–30:** W1/W2 planning and audit documents are treated as historical implementation snapshots where later merged work supersedes them. They are not used as current release status.
+- **docs/31–40:** completion scope, acceptance runbook, PWA lifecycle, hosting proposal, backup/recovery, architecture evolution, current implementation register, reconciliation authority and traceability evidence are aligned. CI status and current implementation statements were corrected where stale.
+- **README:** remains an index, now points to the reconciliation/evidence baseline and identifies Fledge Billing as a working label, not founder-approved final branding.
+
+**Reconciled conflicts:** backup schema/store count; logical versus physical database entities; payment-event model evolution; SQLite/IndexedDB responsibilities; PWA-only distribution; historical M4/W1/M8 status statements; current CI status; product-label approval status. Each is either corrected in its governing document or explicitly identified as a historical snapshot.
+
+**Still-open decisions are not treated as unresolved documentation contradictions:** commercial versus private-pilot account scope; single versus multiple businesses per local installation; credit/debit-note V1 scope; receipt PDF UI requirement; future-date/historical-import policy; qualified GST-practitioner approval evidence; hosting/signing/support ownership; minimum OS/browser floors; final product name approval.
+
+**Link evidence:** the earlier full documentation scan recorded zero broken relative Markdown links across the numbered documentation set and GST scenario review. A subsequent targeted scan of seven updated authority/PRD/matrix files checked 102 relative links and found zero broken links. Newly added cross-references in docs/08, 10, 12, 17 and 39 point to existing repository documents.
+
+**Boundary:** This closes Phase 1 task 4. Task 5 remains open until the final documentation pack is frozen, the exact final repository commit is verified, and CI passes on that same commit. No code-verification or manual-acceptance phase is authorized before task 5 is complete.
