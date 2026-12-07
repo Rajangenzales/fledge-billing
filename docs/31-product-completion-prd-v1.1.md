@@ -5,7 +5,7 @@
 **Status:** Completion planning baseline  
 **Date:** 1 November 2026  
 **Repository:** `Rajangenzales/fledge-billing`  
-**Supersedes:** None  
+**Supersedes:** None; distribution scope in §9 is superseded by the approved PWA-only V1 decision recorded 7 December 2026  
 **Extends:** [PRD V1](./02-prd-v1.md) and [Roadmap & Cursor Development Contract](./08-roadmap-and-cursor-contract.md)
 
 ---
@@ -323,7 +323,7 @@ Requirements:
 - Backup and restore operations are tested across supported schema versions.
 - User-facing guidance explains where the backup is stored and how to protect it.
 
-**Current status:** M9 is complete for the current browser schema. AES-GCM/PBKDF2-protected export and validation-before-atomic-restore cover all ten business-owned IndexedDB stores. Automated tests restore a financial workspace into a clean profile, compare records and per-store counts, and verify invoice settlement and customer advance invariants. Backup format version 1 supports IndexedDB schema version 5 only and rejects other schemas; see [M9 backup and recovery guidance](./32-m9-backup-recovery.md). Real-browser/platform verification and future compatibility conversions remain maintenance work. Cloud backup and synchronization are out of scope.
+**Current status:** M9 is complete for the current browser schema. AES-GCM/PBKDF2-protected export and validation-before-atomic-restore cover all ten business-owned IndexedDB stores. Automated tests restore a financial workspace into a clean profile, compare records and per-store counts, and verify invoice settlement and customer advance invariants. Backup format version 1 supports IndexedDB schema version 5 only and rejects other schemas; see [M9 backup and recovery guidance](./36-m9-backup-recovery.md). Real-browser/platform verification and future compatibility conversions remain maintenance work. Cloud backup and synchronization are out of scope.
 
 ### M10 — PWA lifecycle, update system and distribution
 
@@ -442,12 +442,12 @@ Offline entitlement/grace behaviour must be explicit and tested. Remote revocati
 
 The product owner has approved the following scope:
 
-- **Distribution:** V1 includes both a PWA and packaged desktop distribution. Exact supported platforms and minimum versions remain deferred.
+- **Distribution:** The 1 November 2026 planning statement that V1 includes both a PWA and packaged desktop distribution is superseded. On 7 December 2026, the product owner approved PWA-only distribution for V1. Packaged desktop installers are deferred to a separately approved milestone. The PWA is installed while online; core local billing is supported offline only after successful initial asset caching. First-load offline use is not supported. See [V1 Acceptance Runbook](./34-v1-acceptance-runbook.md), [M10 PWA Lifecycle](./33-m10-pwa-lifecycle.md) and [Architecture Evolution](./37-architecture-evolution.md).
 - **Accounts and commercial services:** V1 includes accounts, subscriptions and payment-gateway capability. Providers, plans, entitlement/grace rules and operational ownership remain to be decided.
 
 The following decisions still require explicit confirmation before dependent work is treated as final:
 
-1. **Supported environment matrix:** Confirm exact browser versions and minimum operating-system versions for the PWA and packaged desktop targets.
+1. **Supported environment matrix:** Confirm exact browser versions and minimum operating-system versions for the approved PWA targets. Packaged desktop targets are outside V1 unless separately approved.
 2. **Backup protection:** Resolved for M9: local backups must use passphrase-based authenticated encryption. A lost passphrase cannot be reset or recovered; the export/restore workflow must make this limitation clear.
 3. **Business profiles:** Confirm whether one local installation supports one active business profile or multiple business profiles.
 4. **Credit/debit note statutory workflows:** Confirm the approved correction workflows only after accountant and qualified GST-practitioner review.
