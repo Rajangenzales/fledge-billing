@@ -47,6 +47,7 @@ The approved product and engineering baseline is maintained in [`docs/`](./docs/
 37. [GST V1 Supported-Scenarios Review](./docs/gst-supported-scenarios-review.md)
 38. [Architecture Evolution: SQLite to Browser PWA](./docs/37-architecture-evolution.md)
 39. [Current Implementation Status & Evidence Register](./docs/38-current-implementation-status.md)
+40. [Documentation Reconciliation Register](./docs/39-documentation-reconciliation-register.md)
 
 These documents are the source of truth. Implementation must not silently expand V1 scope or introduce GST rules in UI code.
 
