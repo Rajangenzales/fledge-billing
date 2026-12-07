@@ -644,3 +644,9 @@ Before a public/customer release, additionally verify:
 - No credentials, secrets, private keys or customer data are committed.
 
 **Cursor final instruction:** Implement the smallest complete issue, not the entire milestone in one pass. Report changed files, migration number, tests run and results, unresolved questions, and the next issue. Stop on legal ambiguity, data-loss risk, security boundary ambiguity or a conflict with docs/01–09; explain the conflict instead of guessing.
+
+## Current milestone implementation reconciliation (7 December 2026)
+This contract remains useful for domain and implementation invariants, but its original sequence/status must be read with later delivery records. M8 payment/advance receipt, allocation/release, refund/reversal, receipt identity snapshots, ordinary payment receipt print/PDF and customer payment activity have implementation records in [docs/15](./15-m8-02c-refunds-and-reversals.md) and [docs/17–20](./17-m8-04-payment-receipt-generation.md). Credit/debit note work remains design-only and gated by owner/accountant and qualified GST-practitioner decisions in [docs/13](./13-m8-01-gst-compliance-and-product-decisions.md) and [docs/16](./16-m8-03-credit-debit-note-domain-model.md).
+
+For current browser delivery, see the W1/W2 records [docs/21–30](./21-pwa-frontend-foundation-plan.md), the completion PRD [docs/31](./31-product-completion-prd-v1.1.md), and the evidence register [docs/38](./38-current-implementation-status.md). Implementation status must not be inferred from an older milestone label.
+
