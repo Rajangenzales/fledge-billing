@@ -90,10 +90,10 @@ The original database design is a logical model, not a physical schema shared id
 
 ## 6. Known source/document conflicts discovered in this trace
 
-1. **Backup schema drift:** PRD V1.1 and Database Design previously described ten stores/schema v5. Source code currently defines eleven stores/schema v6 and an exact schema-v5 compatibility conversion. The PRD and database design were corrected on 7 December 2026. Verify docs 34, 36, 37 and all other backup references before baseline freeze.
-2. **Physical schema mismatch:** docs/04 describes conceptual entities such as `payment`, `district`, `app_setting`, `business_setting` and `audit_event`; current adapter inventories do not establish a one-to-one physical implementation for all of them. They must not be represented as live tables without evidence.
-3. **Payment model evolution:** the original single `payment` entity is superseded by receipts, allocation events and adjustment events. Preserve this distinction in the canonical schema documentation.
-4. **Acceptance gap:** automated tests and code are not evidence of real-browser acceptance. Owner-observed PDF download/share failure and uninspected print output remain open defects/gates.
+1. **Backup schema drift (reconciled):** Earlier PRD/design statements describing ten stores/schema v5 were superseded. Current source and docs 34, 36, 37, 38 and 04 record eleven stores/schema v6 and the narrow exact schema-v5 compatibility conversion. Final baseline link/consistency scan remains part of task 4.
+2. **Logical versus physical schema (classified):** docs/04 is a conceptual model. The current crosswalk in sections 21 and 42 identifies `district`, `app_setting` and general `audit_event` as absent; `business_setting` is SQLite key/value storage while IndexedDB embeds profile settings; and the original `payment` concept is replaced by receipt/allocation/adjustment events. These are documented model differences, not unverified live tables.
+3. **Payment model evolution (reconciled):** the original single `payment` entity is superseded by customer receipts, allocation events and adjustment events. This distinction is recorded in docs/04 and sections 21 and 42.
+4. **Acceptance gap (open):** automated tests and code are not evidence of real-browser acceptance. Owner-observed PDF download/share failure and uninspected print output remain open defects/gates.
 
 
 ## 7. Deeper automated-test trace: GST, documents, IndexedDB and backup
@@ -273,6 +273,8 @@ The payment specifications were checked against docs 12 and 14–20 and the curr
 | docs/29 W1H final async audit | All application repository contracts async; no missing awaits; browser-safe dependency graph; consistent activity snapshot | Browser entry, Vite guard and async use cases; docs 29 records completed audit | Audit complete as of PR #44; does not prove real-browser product acceptance |
 
 ## 13. Remaining document-level conflicts and decisions
+
+The following are classified as unresolved scope/evidence questions, not hidden contradictions. Resolved historical conflicts are recorded in section 6 and docs/39.
 
 1. **Credit/debit notes:** docs/02 §21–22 describes linked credit/debit note capability. docs/12 §16 and docs/16 state no note schema or workflow is authorized yet. docs/31 does not unambiguously decide whether a commercial-only note workflow is part of V1. Product-owner decision required.
 2. **Ordinary receipt output:** docs/17–19 define application-layer print/PDF, but docs/19 explicitly excludes UI wiring. Current browser Payments screen does not expose a complete customer-facing receipt print/PDF journey. Product Completion PRD language must not be read as proof this workflow is complete.
@@ -998,3 +1000,34 @@ For each traced requirement group, docs/40 now records the relevant automated te
 The CI record is commit-specific. The last completed green run at the time of this entry is run `47794446382` for commit `4118fe241ee577c679ab8d7e41911809d4df729d`; the latest documentation commit must still receive its own completed run before the baseline can be frozen. One prior run (`47793962053`) recorded a single failed IndexedDB blocked-upgrade test; the exact test and 245/246 result are preserved in section 44.
 
 **Boundary:** This closes Phase 1 task 2 only. It does not mean the application has passed manual acceptance. Task 3 (final gap/conflict classification), task 4 (complete cross-document reconciliation) and task 5 (final baseline freeze) remain open. Phase 2 is not authorized.
+
+
+## 47. Phase 1 task 3 close-out: gap and conflict classification
+
+This register distinguishes implementation defects, constrained capabilities, absent/deferred scope, owner decisions, unverified observations and release/acceptance gates. “Open” does not automatically mean “implement now”; work remains subject to the agreed phase sequence and approved scope.
+
+| ID | Finding | Classification | Evidence / current disposition | Next gate |
+|---|---|---|---|---|
+| GAP-01 | SQLite omits BillingDocument.logoReferenceSnapshot read/write mapping while IndexedDB preserves it | Confirmed implementation defect | Sections 39–41; docs/38 | Phase 2 code verification and regression test |
+| GAP-02 | DocumentStatus type and SQLite CHECK permit legacy partial/paid values despite derived payment status contract | Confirmed type/schema contract defect | Section 35; docs/31 | Phase 2 code verification and migration/test decision |
+| GAP-03 | Hosted PDF download/share actions fail with a dynamic-import module fetch error | Owner-observed runtime defect; root cause unverified | Sections 16, 19; docs/38/39 | Phase 2 reproduce on exact deployed commit and diagnose |
+| GAP-04 | Invoice preview is vertically stacked/pipe-delimited and print output has not been inspected | Owner-observed output defect / acceptance blocker | Sections 16, 19; docs/38 | Phase 2 source verification, then manual visual acceptance in Phase 3 |
+| GAP-05 | GSTIN was rejected in owner's hosted session, but exact input and message were not retained | Unverified observation | Section 16; docs/38 | Phase 2 reproduce with controlled valid/invalid examples |
+| GAP-06 | Place-of-supply selector was not discoverable to owner in hosted session, although source contains the workflow field | UX/discoverability concern; runtime build association unverified | Sections 16 and 19; docs/38 | Phase 2 verify source/build, Phase 3 user acceptance |
+| GAP-07 | GST engine accepts user-entered rate and explicit place of supply; it does not legally determine place of supply, HSN/SAC rates or RCM applicability; cess is rejected | Partial/constrained capability | docs/05, docs/13 and GST scenario review; section 9 | Keep unsupported cases constrained; practitioner evidence before compliance claim |
+| GAP-08 | Future-date rejection and historical-import workflow are not enforced | Not implemented / policy decision pending | docs/13; section 27; section 45 | Owner/practitioner decision before code is authorized |
+| GAP-09 | Browser UI does not expose receipt print/PDF even though application export/PDF modules exist | Partial implementation / product-scope decision | docs/17–19; sections 11, 38, 45 | Owner decides V1 requirement before UI implementation |
+| GAP-10 | Credit/debit note workflows and statutory tax effects are not authorized/implemented | Deferred pending product and practitioner decision | docs/02, 12, 13, 16, 31; section 13 | Explicit owner/accountant/practitioner approval |
+| GAP-11 | Template controls do not include arbitrary alignment, borders, logo placement, date/number formatting or page-behaviour design | Partial capability; broader layout designer not implemented | docs/06; section 25 | Keep current boundary unless owner approves expansion |
+| GAP-12 | PWA install/offline/update/recovery has code and unit tests but no real-device/browser acceptance | Implemented foundation / manual acceptance pending | docs/33/34; sections 14, 18, 45 | Phase 3 platform acceptance |
+| GAP-13 | Backup encrypts exported files, not live IndexedDB records; browser storage may be evicted | Known data/security limitation | docs/36; section 45 | Security/product risk acceptance and user guidance before public release |
+| GAP-14 | One business profile is enforced per local browser installation | Implemented constraint / owner decision pending | Browser business repository; docs/34; section 20 | Owner confirms single-business V1 scope or approves change |
+| GAP-15 | District, app_setting and general audit_event concepts in docs/04 are absent from current schema/adapters | Not implemented / conceptual-model exclusions | Sections 21, 36, 42 | Explicitly exclude from V1 or approve future scope |
+| GAP-16 | Cloud sync, cloud backup, authentication, subscriptions, payment gateway and Admin Control Centre are absent | Deferred / commercial-scope decision | docs/31, 34, 37, 38, 39 | Decide private pilot versus public/commercial V1 |
+| GAP-17 | Desktop installers are not part of V1 | Deferred by explicit product-owner decision | Issue #59; docs/34/37 | No work unless separately approved |
+| GAP-18 | Canonical hosting, actual deployed URL/commit, signing ownership, support and incident owner are not verified/assigned | Release/operations blocker | docs/34/35; section 20 | Owner assigns and verifies before external acceptance/release |
+| GAP-19 | Release manifest remains 0.0.0-dev and unsigned; production release metadata incomplete | Release-readiness blocker | docs/33/34/38; section 34 | Release owner supplies approved version, date, compatibility and integrity/signing plan |
+| GAP-20 | Qualified GST practitioner review is reported but reviewer, amendment cutoff, scope, findings and approval are not recorded | Compliance evidence gap | docs/05/13/31/34/39 | Record review evidence before GST compliance sign-off |
+| GAP-21 | Intermittent CI history includes one failed IndexedDB blocked-upgrade test on run 47793962053, with 245/246 tests passing; later commits have green runs | Test-stability observation, not root-caused | Section 44 | Same-commit reproduction/root-cause only if repeated; exact final commit CI must pass |
+
+**Task 3 disposition:** The known findings are classified in this matrix. The remaining work is not to invent fixes, but to verify the consistency of these classifications across every governing document and preserve the open owner/practitioner decisions. This closes the gap-classification inventory only; task 4 document reconciliation and task 5 baseline freeze remain open.
