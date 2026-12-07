@@ -96,7 +96,7 @@ The original database design is a logical model, not a physical schema shared id
 4. **Acceptance gap:** automated tests and code are not evidence of real-browser acceptance. Owner-observed PDF download/share failure and uninspected print output remain open defects/gates.
 
 
-## 8. Deeper automated-test trace: GST, documents, IndexedDB and backup
+## 7. Deeper automated-test trace: GST, documents, IndexedDB and backup
 
 The following are exact test names read from the current test files. They are stronger evidence than a general statement that tests exist, but they still do not replace practitioner review or real-browser acceptance.
 
@@ -186,7 +186,7 @@ Exact named coverage:
 
 The PDF test file is not the only PDF evidence source; persistence tests also verify historical snapshots and PDF/print-sheet generation. The owner's hosted browser PDF download/share module-loading failure remains a separate unresolved runtime defect.
 
-## 9. Architecture and platform trace
+## 8. Architecture and platform trace
 
 | ID | Requirement / decision | Source and implementation evidence | Current classification |
 |---|---|---|---|
@@ -199,7 +199,7 @@ The PDF test file is not the only PDF evidence source; persistence tests also ve
 | ARCH-07 | Local browser records remain in IndexedDB; no cloud sync/backup | No cloud-sync adapter or account recovery in current baseline; encrypted file backup in docs 36 | Cloud services deferred; browser data durability acceptance pending |
 | ARCH-08 | Release integrity and update compatibility | Release manifest, generated SHA-256 artifact hashes and update validation in docs 33 | Partial; manifest unsigned, production hosting/signing ownership unresolved |
 
-## 10. GST specification trace and legal boundary
+## 9. GST specification trace and legal boundary
 
 | Requirement in docs/05 | Current implementation evidence | Automated evidence | Classification |
 |---|---|---|---|
@@ -217,7 +217,7 @@ The PDF test file is not the only PDF evidence source; persistence tests also ve
 | Historical GST integrity | Rule version and tax snapshots persisted | Historical tax snapshot test | Implemented / automated evidence |
 | Rule updates must not rewrite finalized documents | Snapshot-oriented document finalization and read/render paths | Historical rule-version test | Implemented / automated evidence |
 
-## 11. Reconciliation corrections completed during this trace
+## 10. Reconciliation corrections completed during this trace
 
 The following backup-schema references were found to be stale and corrected in the current branch:
 
@@ -230,7 +230,7 @@ The following backup-schema references were found to be stale and corrected in t
 This closes the identified schema-version documentation conflict. It does not mean all documentation conflicts or the full trace are complete.
 
 
-## 13. Payments, receipts and adjustment scope clarification
+## 11. Payments, receipts and adjustment scope clarification
 
 The payment specifications were checked against docs 12 and 14–20 and the current browser/application paths:
 
@@ -250,7 +250,7 @@ The payment specifications were checked against docs 12 and 14–20 and the curr
 **Receipt terminology:** Keep an ordinary commercial payment acknowledgement distinct from a statutory GST receipt voucher. The existence of a domain document type named receipt does not prove the browser has a receipt document workflow.
 
 
-## 15. Domain and repository-contract document trace
+## 12. Domain and repository-contract document trace
 
 | Source document | Contract / intended invariant | Current code and test evidence | Disposition |
 |---|---|---|---|
@@ -272,7 +272,7 @@ The payment specifications were checked against docs 12 and 14–20 and the curr
 | docs/28 W1G payment repositories | Async receipt/allocation/adjustment and payment activity contracts | payment application/repository modules and browser-safe exports | Implemented and merged; full current validation evidence is tracked separately |
 | docs/29 W1H final async audit | All application repository contracts async; no missing awaits; browser-safe dependency graph; consistent activity snapshot | Browser entry, Vite guard and async use cases; docs 29 records completed audit | Audit complete as of PR #44; does not prove real-browser product acceptance |
 
-## 16. Remaining document-level conflicts and decisions
+## 13. Remaining document-level conflicts and decisions
 
 1. **Credit/debit notes:** docs/02 §21–22 describes linked credit/debit note capability. docs/12 §16 and docs/16 state no note schema or workflow is authorized yet. docs/31 does not unambiguously decide whether a commercial-only note workflow is part of V1. Product-owner decision required.
 2. **Ordinary receipt output:** docs/17–19 define application-layer print/PDF, but docs/19 explicitly excludes UI wiring. Current browser Payments screen does not expose a complete customer-facing receipt print/PDF journey. Product Completion PRD language must not be read as proof this workflow is complete.
@@ -282,7 +282,7 @@ The payment specifications were checked against docs 12 and 14–20 and the curr
 6. **Business profile cardinality:** current browser IndexedDB enforces at most one business profile in a local installation. docs/34 records one-versus-multiple business profiles as an unresolved owner decision. This is a product-scope decision and acceptance constraint, not something to infer from the database.
 
 
-## 17. Template, preview and PWA automated-test trace
+## 14. Template, preview and PWA automated-test trace
 
 ### Template safety and historical rendering
 
@@ -340,7 +340,7 @@ docs/35 is a proposed Cloudflare Pages testing-host plan, not evidence of an act
 - A successful hosting status must not be treated as app acceptance or production readiness.
 
 
-## 18. Database schema observations from migration DDL
+## 15. Database schema observations from migration DDL
 
 Direct inspection of migration DDL refined the logical-entity crosswalk:
 
@@ -358,7 +358,7 @@ Direct inspection of migration DDL refined the logical-entity crosswalk:
 The database design crosswalk remains incomplete until every field in docs/04 and every migration-added field is mapped to its writer, reader, validation rule and test evidence.
 
 
-## 19. Owner-observed manual evidence register
+## 16. Owner-observed manual evidence register
 
 The following evidence comes from the project owner's prior hosted-workspace session and is not equivalent to a complete acceptance run:
 
@@ -376,7 +376,7 @@ The following evidence comes from the project owner's prior hosted-workspace ses
 
 Do not silently upgrade any row to Pass. The exact deployed URL and commit SHA for this owner session were not captured in the current evidence register.
 
-## 20. Remaining trace work
+## 17. Remaining trace work
 
 A targeted source review has now covered the original foundation documents (01–11), payments/GST and async repository design records (12–30), and current completion, backlog, PWA, acceptance, hosting, backup and architecture records (31–40), including the GST supported-scenarios review. The matrix contains initial requirement crosswalks and exact named tests for selected critical paths. This is **not** yet an exhaustive line-by-line trace of every requirement in every document.
 
@@ -391,3 +391,54 @@ The remaining work before Phase 1 can close is:
 7. Only then create the final frozen specification baseline and refreshed project document pack.
 
 Do not mark this matrix complete or freeze the documentation baseline until these steps are finished.
+
+
+## 18. QA and release workstream trace (PRD M11–M12)
+
+| Workstream requirement | Evidence / current state | Classification |
+|---|---|---|
+| Unit tests for money, GST, numbering, lifecycle and payment projections | Domain, application and persistence test suites exist; named critical tests are listed in the test-trace sections | Partial coverage identified; exhaustive criteria-to-test mapping pending |
+| Application ownership, idempotency and error handling | Application use cases and repository ownership/idempotency tests | Implemented foundation; exact cross-module test matrix pending |
+| SQLite and IndexedDB transaction/migration/reload tests | SQLite migration tests and IndexedDB upgrade/reopen/abort tests | Automated evidence exists; field-by-field contract parity pending |
+| Full integration tests for setup through payment and output | Separate package tests exist; no complete accepted end-to-end business journey recorded | Not accepted / integration journey pending |
+| GST compliance tests and practitioner approval | Supported calculation tests and constrained-scenarios review; practitioner evidence incomplete | Partial / compliance sign-off open |
+| Preview/PDF/print consistency and long content | PDF and template tests cover selected cases; owner observed layout and PDF module-loading defects | Partial / high-priority output gate open |
+| Offline startup, CRUD, billing and recovery | Service-worker logic and tests exist | Real-browser offline acceptance not recorded |
+| Backup integrity/restore/corruption/compatibility | Backup tests cover eleven stores, clean profile restore, corruption, unsupported schema and transaction rollback | Automated evidence; real-browser acceptance pending |
+| Update integrity, compatibility and failed update recovery | PWA update tests cover manifest/hash/platform/schema/worker states | Automated evidence; real-platform acceptance pending |
+| Authentication, authorization, session and admin security | Authentication, subscription and Admin Control Centre not implemented | Product-scope decision and security work open |
+| Browser/device matrix | docs/33 defines Windows, Android, iOS/iPadOS and macOS targets | No platform test evidence recorded |
+| Usability/first-run/error/recovery guidance | UI states and errors exist; user-observed validation/discoverability issues recorded | Partial / usability acceptance pending |
+| Production hosting, support, monitoring and incident readiness | docs/35 is a proposed Cloudflare test host; docs/34 has no verified deployment URL or owner sign-off | Not ready / owner decisions open |
+
+**Release conclusion:** Current automated foundations do not satisfy M11/M12. The application is not release-ready. Preserve these as open items for later phases.
+
+## 19. Priority gap register from the trace
+
+| Gap | Impact | Evidence | Required disposition |
+|---|---|---|---|
+| PDF download/share module loading failure | High: primary customer document output blocked in owner's hosted session | Owner observation recorded in docs/38 | Diagnose in code verification, then reproduce and manually verify |
+| Invoice preview layout is text-like/pipe-delimited | High: customer-facing document quality unacceptable | Owner observation and IssuedDocumentOutput.jsx implementation | Define expected invoice table/layout and verify preview/PDF/print |
+| GSTIN input rejection | Unclassified until exact input/message available | Owner observation; exact value/message not retained | Reproduce with controlled valid/invalid test values |
+| Place-of-supply selector discoverability | High for supported GST calculations if users cannot locate/set it | Owner could not locate control; source contains placeOfSupplyStateId field | Verify hosted build and end-user visibility |
+| Ordinary receipt print/PDF not exposed in browser UI | Medium/high for payment acknowledgement workflow | Application API exists; no PaymentsDirectory UI controls identified | Product owner decides V1 requirement; implement only if approved |
+| Credit/debit notes scope ambiguous | High scope/compliance risk | docs/02 vs docs/12/docs/16/docs/31 | Explicit owner/accountant/practitioner decision |
+| No statutory receipt/refund vouchers or legal RCM/PoS determination | High compliance boundary | docs/05, docs/13, GST review and domain engine | Keep unsupported cases blocked/constrained; qualified review |
+| HSN/SAC statutory rate classification and cess | High compliance boundary | GST review; cess explicitly rejected | Not implemented; no claims of full statutory compliance |
+| Browser live data not encrypted at rest by backup feature | Security/privacy consideration | docs/36 and backup code | Security/product risk assessment before public release |
+| Single business per local browser installation | Product fit constraint | IndexedDB business repository and docs/34 unresolved decision | Owner decides single vs multiple profile scope |
+| Release manifest unsigned; production host/signing unresolved | Supply-chain and operations risk | docs/33, docs/34, docs/35 | Owner assigns hosting/signing and release operations |
+| No auth/subscriptions/payment gateway/Admin Centre | Commercial scope gap if public SaaS | docs/31, docs/34, docs/38 | Decide private pilot vs commercial V1; no implementation claim |
+
+## 20. Outstanding product-owner decisions from the acceptance runbook
+
+- Exact minimum OS/browser support floors, beyond the current latest-three-major browser policy.
+- One versus multiple business profiles per local installation. Current browser store enforces one business profile.
+- Canonical hosting provider/project, actual URL, deployment permissions, distribution and rollback ownership.
+- Artifact signing/integrity-key ownership. Current release manifest is unsigned.
+- Support channel, response expectations and incident owner.
+- Whether authentication, subscriptions and payment-gateway capability are mandatory for the intended private pilot or public/commercial V1.
+- Qualified GST-practitioner evidence: reviewer identity/qualification, date, official sources/amendments, scenarios, findings, limitations and explicit approval.
+- Whether a commercial-only credit/debit note workflow is in V1, distinct from statutory GST adjustment.
+
+All are recorded as open in docs/34. No dependent scope may be silently treated as approved.
