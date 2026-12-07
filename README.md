@@ -2,7 +2,9 @@
 
 India-ready, local-first billing for small and growing businesses.
 
-Fledge Billing is the current working repository/product label, not a founder-approved final brand name. Rename only after explicit founder approval.\n\nFledge Billing is being developed with GST and non-GST billing, Indian State/UT awareness, configurable invoice templates, offline operation, and versioned tax rules as core principles.
+Fledge Billing is the current working repository/product label, not a founder-approved final brand name. Rename only after explicit founder approval.
+
+Fledge Billing is being developed with GST and non-GST billing, Indian State/UT awareness, configurable invoice templates, offline operation, and versioned tax rules as core principles.
 
 ## Product baseline
 
