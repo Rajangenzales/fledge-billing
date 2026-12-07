@@ -70,6 +70,7 @@ The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-m
 6. Preserve and test the narrow schema-v5-to-v6 backup compatibility conversion; define explicit conversion logic and tests for any future schema beyond v6.
 7. Obtain founder approval of the final product name before any rename work.
 8. Confirm and implement the proposed future-date/historical-import policy for GST invoices. Current finalization does not enforce future-date rejection or provide a dedicated historical-import workflow; see docs/13 and docs/40.
+9. Resolve the legacy document status type/schema values `partial` and `paid`, which remain permitted even though payment settlement is required to be derived separately; see docs/31 and docs/40.
 
 ## 6. Change-control rule
 
