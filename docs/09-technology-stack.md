@@ -133,3 +133,9 @@ pnpm build
 pnpm start          # HTTP shell on FLEDGE_PORT (default 3847)
 node packages/app/dist/cli.js   # one-shot shell status (no server)
 ```
+
+## Current stack reconciliation (7 December 2026)
+The SQLite/Node stack documented here remains the preserved Node runtime path. The browser application was added later using React, Vite and native IndexedDB under `packages/web`. The repository also has asynchronous repository contracts and a curated browser-safe application entry. Do not interpret the original SQLite decision as the browser PWA's storage engine, and do not interpret the browser addition as authorization to remove SQLite. See [Architecture Evolution](./37-architecture-evolution.md) and the W1/W2 records [docs/22–30](./22-w1-browser-compatibility-and-repository-audit.md).
+
+V1 distribution is PWA-only. Tauri/Electron or other desktop packaging is deferred. Cloud sync and cloud backup are not implemented. The current release baseline and gaps are in [docs/31](./31-product-completion-prd-v1.1.md) and [docs/38](./38-current-implementation-status.md).
+
