@@ -214,7 +214,7 @@ The following remain outside this domain model until separately approved:
 - Historical import and late-document policies where statutory facts are uncertain.
 - Multi-device synchronization and globally safe offline allocation conflict resolution.
 
-Use docs/13 as the current M8-01 decision baseline. Qualified GST-practitioner review is still required before statutory automation or release claims.
+Use docs/13 as the current M8-01 decision baseline. The project owner has reported that qualified GST-practitioner review occurred, but reviewer identity/qualification, sources/amendment cut-off, reviewed scope, findings and explicit approval are not recorded. Treat statutory automation and compliance sign-off as gated until that evidence is captured.
 
 ## Current implementation reconciliation (7 December 2026)
 The original implementation sequence below is historical and has been superseded. M8-02A/B/C receipt, allocation/release and refund/reversal event foundations are implemented in SQLite and IndexedDB, with the browser Payments workflow integrated. Receipt identity snapshots are implemented (migration 12), and customer payment activity is integrated into the browser Payments screen. Credit/debit notes and statutory voucher classification/tax treatment remain unimplemented and gated. Ordinary payment receipt rendering/PDF is available in the application layer, but no browser print/PDF UI workflow is established. See docs/12, docs/15, docs/17–20 and docs/38. Manual browser acceptance remains pending.
