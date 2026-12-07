@@ -22,7 +22,7 @@ Use synthetic business, customer, product and payment data during acceptance. Do
 - The merge commit has a successful Vercel status for `fledge-billing-v1`; the separate `web` project deployment failed because the Vercel account exceeded its daily deployment quota. The successful status currently points to a Vercel deployment record, not a verified application URL.
 - No real browser/device acceptance has yet been recorded.
 - The production release manifest remains `0.0.0-dev`; the development descriptor is not a production release manifest.
-- Backup format v1 supports IndexedDB schema version 5 only.
+- Backup format v1 records IndexedDB schema version 6 and covers eleven stores. Restore supports a narrow schema-v5 legacy conversion for backups created before the logo-assets store; other schema mismatches are rejected.
 - The release manifest is unsigned. Same-origin HTTPS checksums do not protect against a compromised hosting origin.
 - PDF generation uses the portable built-in Helvetica face; custom embeddable PDF fonts are not bundled.
 - Authentication, subscription services, payment-gateway integration and the Admin Control Centre are not implemented.
