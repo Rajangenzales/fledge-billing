@@ -15,7 +15,7 @@ This document converts the Product Completion PRD into a trackable implementatio
 
 The issues are the actionable work items. The milestone groups below are the planning structure for sequencing and progress reporting. No target dates are assigned because capacity, delivery dates and product-owner decisions have not yet been confirmed.
 
-**Important GitHub state:** The connected GitHub integration supports creating issues and assigning an existing milestone number to an issue, but does not expose a create-milestone operation. Therefore, all 16 issues listed below have been created as open issues, but are not yet assigned to GitHub milestones. The milestone groups in this document are ready to be created in the repository's GitHub Milestones page and then assigned to the listed issues. Do not treat these proposed groups as existing GitHub milestone records until that action is completed.
+**Important GitHub state:** The connected GitHub integration supports creating issues and assigning an existing milestone number to an issue, but does not expose a create-milestone operation. Therefore, all 16 issues listed below have been created. As verified on 7 December 2026, issue #55 is closed as completed; the other 15 issues remain open. None of issues #46–#61 currently has a GitHub milestone assignment. The milestone groups in this document are ready to be created in the repository's GitHub Milestones page and then assigned to the listed issues. Do not treat these proposed groups as existing GitHub milestone records until that action is completed.
 
 ## 2. Proposed GitHub milestones
 
@@ -148,3 +148,17 @@ The issue groups and issue descriptions above were created as an execution backl
 
 V1 distribution is PWA-only. Desktop installers and cloud synchronization are deferred. PDF download/share has an observed runtime module-loading failure and remains unresolved; it is a release blocker until diagnosed and verified. The one-week execution plan must be derived from the current open gates, not copied mechanically from the original issue ordering.
 
+
+## 9. Live GitHub backlog reconciliation (7 December 2026)
+
+The current GitHub issue state was checked against issues #46–#61:
+
+- All 16 planned issues exist.
+- Issue #55 (M9 backup/recovery) is closed as completed.
+- Issues #46–#54 and #56–#61 remain open.
+- No milestone is assigned to any of these 16 issues. The proposed milestone groups above are not represented as issue milestone assignments.
+- Issue #59 has one product-owner comment dated 7 December 2026 approving PWA-only V1 distribution, first-load-online installation, offline operation after successful caching, and deferral of packaged desktop installers. All other decisions in #59 remain open.
+
+**Important acceptance distinction:** Closing issue #55 records completion of the implementation work tracked by that issue. It does not close the separate real-browser backup/restore acceptance gate in docs/34 and docs/38. That manual verification remains outstanding.
+
+This section supersedes the original issue-open counts and records a live snapshot. Recheck GitHub before making later scheduling or milestone decisions.
