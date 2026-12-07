@@ -75,3 +75,9 @@ Sensitive local data should use appropriate OS/database protection. Secrets must
 
 ## 13. Architectural Non-Goals
 Do not couple core billing logic to one UI framework, one PDF renderer, one operating system, one Indian state, or one future cloud provider.
+
+## 14. Current runtime architecture reconciliation (7 December 2026)
+This is the original layered architecture baseline. The implementation now has two persistence/runtime paths: the Node application uses the preserved SQLite adapter; the browser PWA uses IndexedDB. The browser transition introduced asynchronous repository contracts and a curated browser-safe application entry. These are additive adapters, not a replacement of SQLite. See [docs/37](./37-architecture-evolution.md) for the authoritative current architecture and [docs/22](./22-w1-browser-compatibility-and-repository-audit.md) through [docs/30](./30-w2-indexeddb-foundation-and-local-setup.md) for the migration history.
+
+V1 distribution is PWA-only. Desktop packaging and cloud synchronization are deferred. Browser storage transaction semantics are not assumed to be identical to SQLite; each adapter must preserve the documented business invariants and its own transaction lifecycle.
+
