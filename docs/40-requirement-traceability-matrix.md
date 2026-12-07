@@ -966,3 +966,24 @@ Observed CI evidence must be kept commit-specific:
 - Later trace commits have separate CI runs. A successful run on an earlier commit does not validate a later commit; final baseline freeze requires a green run for the exact final commit.
 
 **Task 2 status:** Test files and key assertion groups are indexed by requirement areas throughout sections 7, 14 and 23–32, with primary test references on PRD capability rows and the migration index. Remaining work is to reconcile any requirement that still has only broad suite-level evidence, explicitly mark requirements with no automated test, and keep manual evidence separate. This section does not claim exhaustive assertion-to-acceptance-criterion coverage.
+
+## 45. Explicit missing-test and limited-test evidence register
+
+The following requirements must not be upgraded to “tested” based only on adjacent unit/component tests:
+
+| Requirement / behaviour | Current automated evidence | Missing or limited evidence | Disposition |
+|---|---|---|---|
+| Complete first-run-to-offline-recovery journey (PRD §16 / §22) | Separate package/domain/browser unit and component suites | No single end-to-end test runs setup, catalog, GST invoice, output, payment, backup/restore and offline recovery as one user journey | Integration acceptance test absent; manual journey required |
+| Browser customer receipt print/PDF UI (PRD §6, docs/19) | Application receipt export/PDF tests; PaymentsDirectory test distinguishes ordinary receipts from statutory vouchers | No browser UI action test proving receipt print/PDF is wired and usable | UI integration not evidenced |
+| Payment-state/document-lifecycle separation (PRD §7, §11) | Payment activity tests prove derived balance/read-model behaviour | No dedicated test rejects partial/paid as document statuses; type/schema still permit legacy values | Contract test and code/schema correction absent |
+| SQLite logoReferenceSnapshot round trip | Browser IndexedDB document tests preserve full aggregate; preview tests cover saved rendering | No SQLite persistence test for the property because the SQLite mapping is absent | Confirmed implementation gap; no test |
+| Future-date statutory policy and historical-import workflow (PRD §20, docs/13) | Date/FY calculation tests cover saved document dates and numbering | No future-date legal policy enforcement or historical-import workflow test | Requirement constrained/not implemented; no test expected until owner/practitioner decision |
+| Application Updates component UI (PRD §14 / M10) | packages/web/src/pwa-updates.test.js covers update service; service-worker tests cover cache/update behaviour | No dedicated ApplicationUpdates.jsx component test | Service tested; UI test absent |
+| Real browser/device PWA install/offline/update/recovery (PRD §13–14, M10) | Service-worker and update unit tests | No test evidence from the declared Windows/Android/iOS/iPadOS/macOS browser/device matrix | Automated real-platform evidence absent; manual acceptance required |
+| Template visual fidelity, pagination, typography and layout (docs/06) | Domain template, preview and PDF tests; PDF text/structure assertions | No screenshot/visual-regression comparison against approved invoice specimens across devices/printers | Structural tests only; visual acceptance absent |
+| GST legal classification and practitioner sign-off (docs/05, docs/13) | Explicit-input GST calculation tests and supported-scenario review | No automated legal place-of-supply/HSN-SAC/RCM applicability determination; practitioner evidence not recorded in required form | Legal determination intentionally constrained; practitioner sign-off absent |
+| General audit trail, district, app settings | No implementation | No schema/repository/UI/tests | Not implemented; not a V1 completion claim |
+| Backup passphrase loss, browser eviction comprehension and user recovery understanding | Backup warnings and error-path tests | No user-comprehension study or real-browser storage-eviction acceptance | Manual usability evidence absent |
+
+**Interpretation:** “No test” can mean a missing test for an implemented path, a deliberately unimplemented requirement, or a real-world behaviour that cannot be proven by unit tests. Each case is classified above. No test is invented for a deferred or legally unresolved feature.
+
