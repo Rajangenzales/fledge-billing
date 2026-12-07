@@ -1,6 +1,6 @@
 # Documentation reconciliation register
 
-**Status:** Current reconciliation baseline  
+**Status:** Frozen documentation reconciliation baseline  
 **Date:** 7 December 2026  
 **Repository:** `Rajangenzales/fledge-billing`  
 **Purpose:** Establish document authority, resolve stale specifications, and prevent historical implementation notes from being mistaken for current product scope or release evidence.
@@ -18,6 +18,10 @@ When documents appear to conflict, use this order:
 The README is an index and summary, not the authority for detailed status. GitHub issues are execution records, not substitutes for specifications or acceptance evidence.
 
 The [40 Requirement-to-Code Traceability Matrix](./40-requirement-traceability-matrix.md) is the working crosswalk for requirements, code paths, automated tests, manual evidence and open gaps. It is an evidence index, not a replacement for the governing specifications, and remains in progress until Phase 1 reconciliation is complete.
+
+
+
+**Baseline freeze (7 December 2026):** Requirement/evidence trace v1.0 is recorded in [docs/40](./40-requirement-traceability-matrix.md). This freezes the current specification and evidence map, not product release readiness. The open items in section 5 remain explicit engineering, acceptance, practitioner or product-owner gates. The frozen repository commit is identified in the accompanying project handover record.
 
 ## 2. Current decisions that override earlier ambiguity
 
