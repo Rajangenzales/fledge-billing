@@ -589,3 +589,36 @@ docs/08, docs/12 and docs/13 describe a proposed rule that future dates may be u
 Current application code uses the user-selected documentDate to derive financialYear and records finalizedAt separately. The inspected application and SQLite finalization paths do not enforce the proposed future-date rejection or provide a dedicated historical-import workflow. No corresponding test was found in the reviewed test files. docs/13 now records this as a current implementation gap.
 
 **Classification:** Proposed compliance/product control, not implemented or acceptance-tested. Product owner and qualified practitioner must confirm the policy; engineering must not imply it is already enforced.
+
+
+## 28. Browser IndexedDB test trace
+
+packages/web/src/indexed-db.test.js:
+- persists the business profile and customer across database reopen
+- stores customer credit periods and defaults legacy records to immediate payment
+- persists saved rates and products across database reopen
+- persists scoped template revisions, defaults, previews, and document snapshots
+- persists idempotent receipts, allocation events, refunds, reversals, and snapshots
+- reads customer payment activity from one IndexedDB snapshot
+- serializes concurrent allocations against the same receipt balance
+- persists and edits a draft document across database reopen
+- recalculates and finalizes atomically using date-based numbering
+- does not consume a document number when finalization cannot revalidate its product
+- allocates distinct document numbers for concurrent finalizations
+- rejects missing customers and products without storing a draft
+- cancels drafts and finalized documents without allowing history edits
+- supports updates and activation changes for products and saved rates
+- rejects duplicate product codes and saved rate names without partial writes
+- rejects cross-business product and saved-rate writes
+- rejects customer writes without an active matching business
+- rejects stale and cross-business customer updates
+- aborts a duplicate customer insert without changing stored data
+- surfaces quota failures as actionable browser storage errors
+- reports when IndexedDB is unavailable
+- closes its connection on version change and preserves existing records
+- upgrades version 1 customer data to version 6 payment, product, document, template, and logo stores
+- adds payment stores to a version 4 database without losing template revisions
+- persists additional taxable charges on a billing document
+- rejects a blocked database upgrade and closes the late connection
+
+This is strong automated coverage of the fake-IndexedDB adapter, including upgrade, concurrency and rollback behaviour. It does not replace testing the browser's actual IndexedDB implementation, quota/eviction behaviour or offline operation on supported devices.
