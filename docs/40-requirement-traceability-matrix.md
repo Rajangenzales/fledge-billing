@@ -785,3 +785,16 @@ This table traces each PRD workstream's explicit acceptance criteria, not just i
 | M12 | Owner signs release checklist; production smoke test; verified backup; release artifacts/checksums; support owner; tag/docs | No verified production/test URL and commit, unsigned manifest, 0.0.0-dev version, no assigned support/incident owner or product sign-off. Not satisfied. |
 
 **Branch protection note:** The workflow is configured, but repository rules/branch protection were not verified. A workflow that runs on pull requests is not proof that failed checks are required to block merges.
+
+
+## 34. Update UX and release metadata trace (PRD docs/02 §14, M10)
+
+- ApplicationUpdates.jsx visibly presents installed application version, GST rules version, IndexedDB schema version and offline-shell status.
+- It exposes Check for updates and Update now, distinguishes checking/downloading/available/mandatory/installing/unsupported/incompatible/failed states, and renders release notes from the pending release or installed manifest.
+- pwa-updates.js validates semantic versions, release date, database compatibility/migration strategy, GST rules version, supported OS/browser policy, release notes and SHA-256 integrity metadata before invoking the service-worker update.
+- pwa-updates.test.js covers update metadata, compatibility, missing/invalid integrity, version ordering and worker states.
+- Current release-manifest.json remains 0.0.0-dev, releaseDate null, no SHA-256 hash, no artifact hashes, and minimumBrowserMajor values are 0. It is a development descriptor, not a production release manifest.
+- The ApplicationUpdates component has no dedicated UI component test in the current test inventory; the underlying update service has unit tests.
+- Product docs define latest-three-major browser support, but minimum OS versions are not encoded and real-platform update UI has not been accepted.
+
+**Classification:** Update UX and service logic are implemented, but production release metadata and support-floor configuration are incomplete; UI and platform acceptance remain pending.
