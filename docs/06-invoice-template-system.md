@@ -65,3 +65,6 @@ The template architecture has progressed beyond this original design baseline. B
 
 The browser preview currently has a documented readability/layout deficiency: invoice content appears as a vertically stacked text sequence, with line item fields presented in a pipe-delimited row. PDF download/share also has an observed dynamic-import loading failure in the owner's hosted workspace session. These observations are not yet root-cause diagnoses. Do not mark customer document output complete until corrected and manually compared across preview, PDF and print.
 
+
+
+**Current customization boundary:** The implemented template model exposes safe section/field labels, ordering, visibility/protection, custom fields, brand colour, a limited font-family preference and compact/comfortable density. The broader controls listed in section 4 (including arbitrary alignment, borders, logo placement, number/date formatting and page-behaviour controls) are not all represented by the current template configuration and must not be described as implemented. There is no unrestricted drag-and-drop layout builder. Preview/PDF/print quality remains unaccepted as recorded in [docs/38](./38-current-implementation-status.md).
