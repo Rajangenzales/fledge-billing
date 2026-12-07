@@ -880,7 +880,8 @@ The application aggregate in packages/application/src/document.ts defines the sh
 | documentType, status, documentNumber, financialYear, documentDate, dueDate, createdAt, finalizedAt, updatedAt | document columns; dueDate added by migration 13; number series separate | top-level document properties | Draft/finalize/numbering/cancel tests; partial/paid status mismatch remains |
 | placeOfSupplyStateId, gstEnabled, reverseCharge, supplierStateId, supplierGstRegistered, supplierGstin, recipientStateId, recipientRegistrationType, recipientGstin, ruleVersionId | document GST/jurisdiction/rule columns and migration-added registration/supply metadata | top-level document properties and tax snapshots | GST and historical rule-version tests; legal place-of-supply selection remains user-supplied |
 | supplierSnapshot, recipientSnapshot | document party snapshot columns added by migration 14 and subsequent business-detail snapshot migration 16 | nested supplier/recipient snapshot objects | Historical business/customer mutation test evidence |
-| paymentDetailsSnapshot, invoicePreferencesSnapshot, logoReferenceSnapshot | document snapshot columns added through later migrations | nested document snapshot properties; logo asset bytes in logoAssets store | Persistence historical output tests and logo-assets tests |
+| paymentDetailsSnapshot, invoicePreferencesSnapshot | document snapshot columns added through migration 16 | nested document snapshot properties | Persistence historical output tests |
+| logoReferenceSnapshot | No column and no mapping in SQLite readDocument/writeDocument were found | Preserved as a nested document property; logo bytes are stored in logoAssets | No SQLite persistence test found; application preview expects the snapshot reference. This is a confirmed SQLite/IndexedDB adapter-parity gap: a SQLite-saved invoice can lose its logo reference after reload |
 | promotionalOffers | document_promotional_offer child table added by migration 17 | promotionalOffers array in document record | Persistence promotional offer snapshot test and IndexedDB test |
 | lines | document_item child table with description/HSN/rate/quantity/discount/tax-inclusive/tax-category/supply-nature snapshots | lines array with line-level source and calculation snapshots | Billing/GST/document/IndexedDB tests |
 | charges | document_charge child table with taxable/rate/category snapshot data | charges array | GST taxable-charge and IndexedDB additional-charge tests |
@@ -888,3 +889,10 @@ The application aggregate in packages/application/src/document.ts defines the sh
 | subtotal, discountTotal, taxableTotal, exemptTotal, nonGstTotal, taxTotal, cessTotal, roundingResidual, grandTotal, notices | document totals and calculation metadata columns added across migrations | top-level totals/notices | GST, billing, persistence and PDF tests; exact rounding residual preserved |
 
 The SQLite schema is normalized into child tables and later additive migrations; IndexedDB stores the aggregate as nested records. The application contract is shared, but the physical shapes are intentionally different. A final field-by-field audit of every read/write serializer remains a required close-out check before baseline freeze.
+
+
+## 40. Confirmed document logo snapshot adapter gap
+
+The shared BillingDocument type and application toDocument() populate logoReferenceSnapshot from the business profile. Browser IndexedDB writeDocument() persists the full document record, and preview.ts uses the stored reference to load bytes from logoAssets. However, the inspected SQLite persistence readDocument() SELECT/return mapping and writeDocument() INSERT/UPDATE mapping contain no logoReferenceSnapshot column or property mapping. The SQLite document tests do not mention this property.
+
+**Classification:** Confirmed SQLite/IndexedDB adapter-parity defect. A document finalized through the SQLite path can lose its logo reference on persistence/reload, so the later preview/export path cannot recover the original logo from the document snapshot. Record for Phase 2 code verification and correction; do not silently treat it as implemented.
