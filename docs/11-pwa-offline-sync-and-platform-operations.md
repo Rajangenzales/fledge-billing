@@ -436,3 +436,9 @@ Before changing code, Cursor must:
 - Analytics: detailed operational/product telemetry with clear notice, minimization, retention controls and opt-out for optional product analytics.
 - Admin: private Admin Control Centre with account, device, entitlement, release, aggregate analytics and audited controls.
 - Data boundary: local business data remains local unless the user explicitly enables cloud backup or sync.
+
+## Current V1 platform boundary (7 December 2026)
+This document records the broader future platform direction. It does not authorize cloud sync, cloud backup, account services or packaged desktop installers in V1. The approved V1 distribution is PWA-only, with local IndexedDB records and encrypted file-based backup. Cloud backup and synchronization are deferred, separate capabilities requiring explicit product/security approval. Desktop packaging is also deferred.
+
+Offline use is limited by the PWA lifecycle: the first successful online load and required asset caching must occur before offline shell use. First-load offline installation is unsupported; previously loaded shell assets and fetched lazy assets have the limitations documented in [docs/33](./33-m10-pwa-lifecycle.md). Browser storage may be evicted and is not a backup. See [docs/36](./36-m9-backup-recovery.md) and [docs/37](./37-architecture-evolution.md).
+
