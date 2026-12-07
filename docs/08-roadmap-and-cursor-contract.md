@@ -283,3 +283,9 @@ The official-source research baseline and proposed product decisions are recorde
 - M8 implementation remains blocked pending product-owner approval, GST-practitioner review of open statutory questions, and confirmation that M5/M6/M7 snapshot/render dependencies are adequate.
 
 The decision record is a research baseline, not legal advice or authorization to automate unresolved tax treatment. Do not implement open decisions by inference.
+
+## 16. Current roadmap authority (7 December 2026)
+The milestone descriptions above are the original implementation roadmap. The historical snapshot in §2.1 is explicitly superseded and must not be used as the current status. Current implementation and release scope are governed by [Product Completion PRD V1.1](./31-product-completion-prd-v1.1.md), [V1 Implementation Milestones & GitHub Issue Backlog](./32-implementation-milestones-and-issues-v1.0.md), [Current Implementation Status](./38-current-implementation-status.md), and [V1 Acceptance Runbook](./34-v1-acceptance-runbook.md).
+
+The approved V1 distribution is PWA-only; desktop installers and cloud synchronization are deferred. The browser uses IndexedDB while the Node path retains SQLite. Encrypted backup export does not encrypt live IndexedDB records. PDF download/share currently has an observed dynamic-import failure in the owner's hosted workspace session and remains unresolved. These are current facts/gates, not completed roadmap items.
+
