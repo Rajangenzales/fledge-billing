@@ -249,7 +249,39 @@ The payment specifications were checked against docs 12 and 14–20 and the curr
 
 **Receipt terminology:** Keep an ordinary commercial payment acknowledgement distinct from a statutory GST receipt voucher. The existence of a domain document type named receipt does not prove the browser has a receipt document workflow.
 
-## 14. Remaining trace work
+
+## 15. Domain and repository-contract document trace
+
+| Source document | Contract / intended invariant | Current code and test evidence | Disposition |
+|---|---|---|---|
+| docs/12 M8 payments design | Immutable payment events, advances, allocation/release, refunds/reversals, independent document/payment status | Application payment use cases; SQLite and IndexedDB receipt/allocation/adjustment stores; docs 15 and 20 | Event foundation delivered; statutory voucher/note scope remains gated |
+| docs/13 M8-01 GST decision record | Separate actual money events from statutory receipt/refund vouchers; preserve issue dates and tax snapshots | GST engine and payment model; no statutory voucher engine | Research baseline only; practitioner evidence and owner decisions incomplete |
+| docs/14 payment/advance domain | Idempotent receipt and allocation events; immutable invoice and payment history | Application/persistence payment modules; migration 9–12; browser tests | Core payment domain delivered; old implementation sequence explicitly marked historical |
+| docs/15 refund/reversal implementation | Append-only refund/reversal, derived advance and allocation availability | payment-adjustment application/persistence; IndexedDB paymentAdjustmentEvents; tests | Implemented foundation; manual acceptance pending |
+| docs/16 credit/debit-note design | Linked note model, numbering, balance effects and statutory gates | No note schema/workflow confirmed | Design proposal only; owner/accountant/practitioner decision required |
+| docs/17 receipt-generation contract | Ordinary payment acknowledgement distinct from statutory receipt voucher | customer-receipt application module | Ordinary receipt render model exists; customer-facing browser export workflow not established |
+| docs/18 receipt identity snapshots | Capture immutable business/customer identity at receipt time | migration 12 and receipt identitySnapshot; persistence tests | Implemented / automated evidence; legacy null snapshots intentionally remain unavailable |
+| docs/19 receipt print/PDF | Read-only print/PDF from persisted receipt and immutable snapshot | application receipt export/PDF modules and persistence tests | Application layer only; no browser UI wiring identified; manual acceptance pending |
+| docs/20 customer payment activity | Read-only chronological customer activity and derived summary from consistent snapshot | application activity read model; SQLite/IndexedDB adapters; PaymentsDirectory.jsx | Browser view integrated; separate formal downloadable statement not implemented |
+| docs/22 W1 browser compatibility audit | Identify Node-only boundaries and async repository incompatibility before browser adapter | Browser-safe application entry and repository contract later delivered | Historical audit complete; superseded by W1H |
+| docs/23 W1A async repository contract | Promise-based repositories and explicit atomicity boundaries | Application repository interfaces; SQLite async adapters; browser IndexedDB adapter | Implemented architecture contract; full operation-by-operation audit still pending |
+| docs/24 W1C browser-safe entry | Curated browser entry; prevent Node built-ins/globals in web bundle | packages/application/src/browser.ts; Vite contract and bundle guard | Implemented; current web build validation evidence must be rerun on final baseline |
+| docs/25 W1D product/rate repositories | Async product and saved-rate workflows with business ownership checks | product use cases, SQLite and IndexedDB repositories; indexed-db.test.js | Implemented; old “pnpm unavailable” note is historical |
+| docs/26 W1E document repository | Async document operations; atomic finalization/numbering and snapshots | application/document.ts; SQLite/IndexedDB document repositories; document tests | Implemented; current browser manual lifecycle acceptance pending |
+| docs/27 W1F template repository | Atomic template revisions/default selection and historical template snapshots | application/template.ts; SQLite/IndexedDB template repositories; template tests | Implemented; old pre-merge status is historical |
+| docs/28 W1G payment repositories | Async receipt/allocation/adjustment and payment activity contracts | payment application/repository modules and browser-safe exports | Implemented and merged; full current validation evidence is tracked separately |
+| docs/29 W1H final async audit | All application repository contracts async; no missing awaits; browser-safe dependency graph; consistent activity snapshot | Browser entry, Vite guard and async use cases; docs 29 records completed audit | Audit complete as of PR #44; does not prove real-browser product acceptance |
+
+## 16. Remaining document-level conflicts and decisions
+
+1. **Credit/debit notes:** docs/02 §21–22 describes linked credit/debit note capability. docs/12 §16 and docs/16 state no note schema or workflow is authorized yet. docs/31 does not unambiguously decide whether a commercial-only note workflow is part of V1. Product-owner decision required.
+2. **Ordinary receipt output:** docs/17–19 define application-layer print/PDF, but docs/19 explicitly excludes UI wiring. Current browser Payments screen does not expose a complete customer-facing receipt print/PDF journey. Product Completion PRD language must not be read as proof this workflow is complete.
+3. **Document type list:** domain DOCUMENT_TYPES includes tax_invoice, non_gst_invoice, bill_of_supply, quotation and receipt. Browser DocumentDirectory exposes four choices and intentionally handles ordinary receipts separately in Payments. This is a known difference, not a direct implementation contradiction, but PRD acceptance wording must distinguish receipt event output from invoice document types.
+4. **Historical W1 status statements:** docs/22–28 contain implementation-time statements such as pending migrations or unavailable pnpm. They are historical snapshots; docs/29 and current docs/38 govern present implementation status. Do not interpret old “not implemented” paragraphs as current status without reading their later reconciliation notes.
+5. **GST practitioner review:** several records say the owner reported a review, but the reviewer identity/qualification, checked source amendments, reviewed scenarios, findings and explicit approval are absent. This remains an evidence gap, not a claim that no review occurred.
+6. **Business profile cardinality:** current browser IndexedDB enforces at most one business profile in a local installation. docs/34 records one-versus-multiple business profiles as an unresolved owner decision. This is a product-scope decision and acceptance constraint, not something to infer from the database.
+
+## 17. Remaining trace work
 
 This document is deliberately not marked complete. Continue the trace across the remaining authoritative and historical specifications, including:
 
