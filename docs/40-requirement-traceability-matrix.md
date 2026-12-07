@@ -378,23 +378,24 @@ Do not silently upgrade any row to Pass. The exact deployed URL and commit SHA f
 
 ## 17. Remaining trace work
 
-The current trace pass has now:
-- Reviewed the source-document groups 01–40 and the GST supported-scenarios review.
-- Mapped the PRD V1.1 workstreams A0–M12 and their explicit acceptance criteria to implementation, tests, manual evidence or open status.
-- Traced the original docs/04 entities and key BillingDocument property groups to SQLite, IndexedDB, application paths and test files.
-- Inventoried all 45 test files found in the repository tree and recorded named cases for the critical money, GST, document, template, payment, migration, backup, PWA and UI paths.
-- Recorded owner-observed hosted-session findings separately from automated tests.
-- Reconciled known stale statements in docs/04, 06, 13, 14, 18, 19, 30, 31, 32, 34, 38, 39 and README; the exact changes are described in docs/39.
+The requirement-to-code and evidence trace now covers:
+- All source-document groups 01–40 and the GST supported-scenarios review.
+- PRD V1.1 workstreams A0–M12 and explicit acceptance criteria.
+- Original docs/04 entities, key BillingDocument properties, persistence adapters and test-file references.
+- All 45 test files found in the repository tree, with named tests recorded for critical money, GST, document, template, payment, migration, backup, PWA, domain-validation and browser UI paths.
+- Owner-observed hosted-session findings, kept separate from automated tests.
+- Current GitHub issue/milestone status, including the PWA-only product-owner decision.
+- A complete relative-Markdown-link scan across all 40 numbered docs and the GST scenario review, with zero broken relative links.
+- Reconciliation updates to docs/04, 06, 13, 14, 18, 19, 30, 31, 32, 34, 38, 39 and README.
 
-The remaining work before Phase 1 can close is now narrower:
+The serializer audit identified and recorded two confirmed contract issues: SQLite does not persist BillingDocument.logoReferenceSnapshot, and DocumentStatus/database constraints still permit partial/paid values even though payment settlement is required to be derived separately. These are not documentation blockers to recording the baseline; they are explicit code/domain gaps to carry into Phase 2.
 
-1. Finish the per-property serializer audit for nested IndexedDB document records and migration-added SQLite fields, confirming every reader/writer/validator against the application aggregate and test evidence.
-2. Complete Markdown link validation: all 40 numbered documents plus the GST scenario review were scanned in four batches against the repository document inventory; zero broken relative Markdown links were found.
-3. Complete the final GitHub Actions run on the latest reconciliation commit. Multiple prior reconciliation commits passed; one intermediate test-stage failure was followed by green runs, with no root cause established for that transient failure.
-4. Keep product-owner decisions explicitly open or deferred where approval/evidence is missing. This includes GST-practitioner evidence, future-date policy approval, document/payment status enum cleanup, credit/debit note scope, one-versus-multiple business profiles, hosting/signing, support and private-pilot versus commercial scope.
-5. Only after the preceding evidence is complete, publish the frozen specification baseline and refreshed ChatGPT Project document pack.
+Remaining Phase 1 close-out:
+1. Complete a green GitHub Actions run on the latest documentation-reconciliation commit.
+2. Record unresolved product-owner and practitioner decisions as formally deferred/open; do not invent approvals.
+3. Publish the frozen specification baseline and refreshed ChatGPT Project document pack, with commit identity and known limitations.
 
-Do not mark this matrix complete or freeze the documentation baseline until these remaining checks are finished.
+Do not freeze the baseline until the latest CI run is green and the unresolved decision register is included in the final pack.
 
 ## 18. QA and release workstream trace (PRD M11–M12)
 
