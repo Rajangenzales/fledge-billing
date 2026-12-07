@@ -59,7 +59,7 @@ Do not infer the application URL from the Vercel dashboard link. Record the actu
 
 The product decision register (issue #59) must be resolved or explicitly deferred with owner approval. In particular:
 
-- [ ] Confirm PWA and packaged desktop distribution scope for this release. The product completion PRD records both as the approved direction, while implementation currently documents a PWA path; packaged desktop distribution is not evidenced as complete.
+- [x] **Resolved 7 December 2026:** V1 distribution is PWA-only. Packaged desktop installers are deferred and are not a V1 release requirement. The PWA must support installation while online and core local billing after successful initial asset caching. First-load offline use is not supported. Revisit desktop packaging only through a separately approved product decision.
 - [ ] Confirm exact browser and operating-system support floors. The current browser policy covers the latest three major releases, but minimum OS versions are not encoded.
 - [ ] Confirm one versus multiple business profiles per local installation.
 - [ ] Confirm production hosting, artifact distribution and integrity/signing ownership.
