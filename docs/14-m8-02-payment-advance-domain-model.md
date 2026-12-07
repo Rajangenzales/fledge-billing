@@ -1,6 +1,6 @@
 # Fledge Billing — M8-02 Payment & Customer Advance Domain Model
 
-**Status:** Product/domain design approved for implementation planning; no schema or application code changed  
+**Status:** Historical domain design baseline; M8-02A/B/C payment-event implementation is delivered, with browser UI integration added later. Credit/debit-note and statutory GST decisions remain gated  
 **Version:** 1.0  
 **Prepared:** 2026-10-31  
 **Scope:** Payment events, customer advances, allocation-ready domain boundaries and correction rules  
@@ -152,7 +152,7 @@ Do not use a negative invoice outstanding to represent customer credit. Do not m
 
 ## 8. Persistence and transaction direction
 
-This is a conceptual design. Before migration, inspect the actual schema and migration registry. The repository currently has migrations through version 8; use the next contiguous migration number after rechecking main.
+This is a conceptual design. Before migration, inspect the actual schema and migration registry. The original version-8 statement is historical and superseded. The current SQLite migration registry contains migrations 1–17, including M8 payment migrations 9–12 and later document/business additions. Recheck `packages/persistence/src/migrations.ts` before any new migration.
 
 Suggested persistence concepts:
 - Receipt/refund event table with positive amount and event kind.
