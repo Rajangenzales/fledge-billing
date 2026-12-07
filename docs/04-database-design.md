@@ -83,3 +83,9 @@ Store database schema version in migration metadata. Application startup must kn
 
 ## 9. Future Entities
 Possible later entities: branch, user, role, sync_event, e_invoice, e_way_bill, credit_note, debit_note, inventory, ledger, reconciliation.
+
+## 10. Current persistence reconciliation (7 December 2026)
+This schema document is the original logical data-model baseline, not a complete description of both live adapters. The Node runtime retains SQLite and its migration history. The browser PWA uses versioned IndexedDB stores for business, customer, product, saved GST-rate, document, template, receipt, payment/allocation/refund/reversal and logo-asset data. The adapters have different schema and transaction mechanics; do not assume a one-to-one physical table mapping. See [docs/37](./37-architecture-evolution.md), [docs/30](./30-w2-indexeddb-foundation-and-local-setup.md), and [docs/36](./36-m9-backup-recovery.md).
+
+The browser backup format v1 supports IndexedDB schema v5 only. It encrypts exported backup files, not live IndexedDB records. Current field/store inventory and release evidence must be checked against implementation and [docs/38](./38-current-implementation-status.md) before treating this conceptual schema as exhaustive.
+
