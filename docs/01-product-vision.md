@@ -205,3 +205,11 @@ Official baseline sources:
 - V1 boundaries locked
 
 Phase 2 may begin from this baseline.
+
+## 13. Current implementation and V1 reconciliation (7 December 2026)
+This document remains the approved product-vision baseline. Its V1 capability list describes intended product scope, not proof that every capability is implemented or release-accepted. Read current implementation status from [docs/31](./31-product-completion-prd-v1.1.md), the evidence register [docs/38](./38-current-implementation-status.md), and manual acceptance evidence in [docs/34](./34-v1-acceptance-runbook.md).
+
+The approved V1 distribution is PWA-only. Install while online; core local billing is intended to work offline after the first successful online load and required asset caching. First-load offline use is unsupported. Desktop installers and cloud synchronization are deferred and require separate approval. The later architecture decision is recorded in [docs/37](./37-architecture-evolution.md) and [docs/34](./34-v1-acceptance-runbook.md).
+
+GST capability is constrained to the scenarios in [gst-supported-scenarios-review.md](./gst-supported-scenarios-review.md). Configurable rates and explicit place-of-supply selection do not constitute automated statutory classification or legal determination.
+
