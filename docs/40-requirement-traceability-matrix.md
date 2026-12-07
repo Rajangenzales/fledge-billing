@@ -513,3 +513,18 @@ packages/application/src/product.test.ts:
 - propagates repository write failures instead of reporting a created product
 
 These tests establish validation and repository error-handling paths. The owner-observed GSTIN rejection remains unresolved because the exact input and validation message were not retained; the test suite's invalid-GSTIN rejection does not establish that the owner's input was valid or invalid.
+
+
+## 24. SQLite migration-runner test trace
+
+packages/persistence/src/migrate.test.ts:
+- ships the State and UT master as the first migration
+- leaves an empty database at schema version 0
+- applies only pending migrations when the database is already partially current
+- rolls back a failed migration and keeps earlier versions
+- refuses a gapped migration list before changing the database
+- refuses a database newer than this application without modifying it
+- refuses a renamed installed migration without applying later ones
+- reopens a file database at the current schema version
+
+The current migration registry contains versions 1–17. The migration runner validates sequential version numbers and unique migration names, checks installed migration history, refuses newer/inconsistent histories, and wraps each migration in a transaction. Automated migration tests provide source-level evidence; real user-database upgrade/recovery acceptance remains pending.
