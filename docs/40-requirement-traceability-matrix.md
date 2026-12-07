@@ -25,7 +25,7 @@
 | PRD-P03 | Financial logic belongs in domain/application, not presentation | `packages/domain/src/money.ts`, `gst.ts`, `billing.ts`; `packages/application/src/document.ts` | Domain/application tests identified; UI boundary audit docs 29/38 | Browser journey pending | Implemented foundation; boundary audit to finish |
 | PRD-P04 | Finalized financial documents preserve original values/snapshots | Application document model; SQLite document repository; browser document repository; snapshot migrations | Application and persistence document tests cover finalization and historical snapshots | Owner manually finalized a synthetic invoice; mutation/historical reload not fully tested | Implemented / automated evidence; manual pending |
 | PRD-P05 | Backup and synchronization are distinct, opt-in capabilities | `packages/web/src/backup.js`; no cloud sync implementation in current baseline | Backup tests identified; cloud sync absent | Backup/restore acceptance pending | Backup implemented; cloud sync deferred |
-| PRD-P06 | GST is sourced/versioned/testable/reviewed; settings cannot override legal treatment | `packages/domain/src/gst.ts`; `packages/persistence/src/gst.ts`; selected place-of-supply and user-entered rates | `packages/domain/src/gst.test.ts`, billing/application/persistence tests | GST UI limitation observed; practitioner evidence incomplete | Partial / constrained; compliance sign-off open |
+| PRD-P06 | GST is sourced/versioned/testable/reviewed; settings cannot override legal treatment | `packages/domain/src/gst.ts`; `packages/persistence/src/gst.ts`; selected place-of-supply and user-entered rates | `packages/domain/src/gst.test.ts`, billing/application/persistence tests | Owner reported GSTIN rejection and inability to locate place-of-supply selector in hosted session; exact value/message not retained; practitioner evidence incomplete | Partial / constrained; compliance sign-off open |
 | PRD-P07 | Versioned migrations and recoverable updates | `packages/persistence/src/migrate.ts`; SQLite migrations 1–17; IndexedDB schema version 6; PWA update path | Migration and backup tests identified | Upgrade/rollback and real-browser recovery pending | Implemented foundation / manual pending |
 | PRD-P08 | Feature completion requires full user journey and acceptance | PRD acceptance journey; runbook docs 34; implementation register docs 38 | Automated suites exist, but no single complete end-to-end acceptance result | Full journey remains incomplete; PDF download/share failure observed by owner | Not accepted / release gate open |
 
@@ -40,9 +40,9 @@
 | PRD-C05 | Tax invoice, non-GST invoice, Bill of Supply, quotation and receipt workflows | Domain DOCUMENT_TYPES includes five values; DocumentDirectory.jsx exposes four choices (tax invoice, non-GST invoice, Bill of Supply, quotation). Ordinary payment receipts are a separate event/workflow, not a rendered invoice document. Receipt render/print-line APIs exist in application/browser entry, but no receipt print/PDF UI wiring is identified. | Document type and payment tests exist; receipt output tests cover application layer | Owner previously observed fewer document types; browser acceptance not complete | Partial: four document choices in browser; ordinary receipt acknowledgement UI/output not proven |
 | PRD-C06 | Draft/edit/validation/finalize/retrieve/cancel | `packages/application/src/document.ts`; persistence document adapters | Application and persistence document tests | Owner created/finalized synthetic invoice; draft/reopen/cancel lifecycle pending | Implemented / automated evidence; manual pending |
 | PRD-C07 | Invoice numbering and financial-year uniqueness | Application number-series logic; SQLite and IndexedDB number-series stores | Billing/application/persistence tests | FY boundary and retry acceptance pending | Implemented / automated evidence; manual pending |
-| PRD-C08 | Supported GST calculation and display | `packages/domain/src/gst.ts`; application document calculation; persistence tax snapshots | GST/billing/application/persistence tests | Owner observed GST amount and total; place-of-supply UI unclear | Partial / constrained |
+| PRD-C08 | Supported GST calculation and display | `packages/domain/src/gst.ts`; application document calculation; persistence tax snapshots | GST/billing/application/persistence tests | Owner observed GST amount/total; reported no discoverable place-of-supply selector in hosted session, although source inspection finds a selector in the document workflow | Partial / constrained |
 | PRD-C09 | Built-in templates and approved customization | Domain templates; SQLite template persistence; IndexedDB templates; browser template UI | Template tests and PRD records PR #66 | Realistic template and historical rendering acceptance pending | Implemented foundation / manual pending |
-| PRD-C10 | Deterministic preview/PDF/print/share | `packages/application/src/preview.ts`, `packages/domain/src/print.ts`, `packages/application/src/pdf.ts`, `IssuedDocumentOutput.jsx` | PDF, preview, persistence tests | Preview appeared linear/text-like; PDF download/share both failed with module-fetch error; print dialog opened but output not inspected | Partial / defect unresolved |
+| PRD-C10 | Deterministic preview/PDF/print/share | `packages/application/src/preview.ts`, `packages/domain/src/print.ts`, `packages/application/src/pdf.ts`, `IssuedDocumentOutput.jsx` | PDF, preview, persistence tests | Preview appeared linear/text-like; PDF download/share both failed with module-fetch error; print dialog opened but output not inspected; GSTIN rejection and place-of-supply discoverability observations are recorded in docs/38 | Partial / defect unresolved |
 | PRD-C11 | Receipts, advances, partial/multiple payments, allocations, refunds and reversals | `PaymentsDirectory.jsx`; IndexedDB receipt/allocation/adjustment stores; application payment workflows | Payment/application/persistence tests | Manual financial-invariant and retry/reload acceptance pending | Implemented foundation / manual pending |
 | PRD-C12 | Derived balances/payment status separate from document lifecycle | Application payment read models and customer activity view | Payment activity/snapshot tests | UI balance scenarios pending | Implemented foundation / manual pending |
 | PRD-C13 | Offline billing after successful initial online load/cache | PWA manifest/service worker; IndexedDB local data | PWA/build tests; runtime offline proof not established here | Offline install/startup/billing not accepted | Implemented foundation / manual pending |
@@ -357,7 +357,26 @@ Direct inspection of migration DDL refined the logical-entity crosswalk:
 
 The database design crosswalk remains incomplete until every field in docs/04 and every migration-added field is mapped to its writer, reader, validation rule and test evidence.
 
-## 19. Remaining trace work
+
+## 19. Owner-observed manual evidence register
+
+The following evidence comes from the project owner's prior hosted-workspace session and is not equivalent to a complete acceptance run:
+
+| Test area | Owner observation | Evidence quality / next proof |
+|---|---|---|
+| Business/customer setup | Synthetic business and customer created; a GSTIN value the owner believed correctly formatted was rejected | Exact value/message/build SHA not retained. Reproduce with a clearly invalid test placeholder and a known-valid test fixture, record field-level validation output |
+| GST configuration | User-added GST rates had to be predefined before selection | Record the exact rate workflow and verify reload/edit/inactive behaviour |
+| Document type choices | Owner reported seeing only three options in the UI at that time | Current source lists four options in DocumentDirectory; re-test exact hosted commit and capture the visible choices |
+| Place of supply | Owner could not locate an explicit selector | Source inspection finds placeOfSupplyStateId in the document form; test its visibility, selection, persistence and effect on totals in the actual hosted build |
+| Invoice calculation | Synthetic invoice with quantity 2, unit rate ₹1,000 and 18% entered rate produced ₹360 tax and ₹2,360 total | Calculation observation only; not legal GST classification or statutory compliance proof |
+| Invoice finalization | An invoice number was issued and business/customer snapshots were stored | Draft/reopen/finalize/cancel/immutability full journey remains pending |
+| Preview | Narrow vertically stacked text; item values shown pipe-delimited | Output quality defect observed; visual redesign/acceptance required |
+| PDF download/share | Both actions failed with dynamic import module-fetch error | Root cause unknown; browser console/network evidence and deployed artifact inspection required |
+| Print | Native print dialog opened with A4 portrait | Actual page layout, multipage, fonts and totals not inspected |
+
+Do not silently upgrade any row to Pass. The exact deployed URL and commit SHA for this owner session were not captured in the current evidence register.
+
+## 20. Remaining trace work
 
 This document is deliberately not marked complete. Continue the trace across the remaining authoritative and historical specifications, including:
 
