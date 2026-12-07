@@ -40,11 +40,13 @@ The approved product and engineering baseline is maintained in [`docs/`](./docs/
 30. [W2 IndexedDB Foundation & Local Setup](./docs/30-w2-indexeddb-foundation-and-local-setup.md)
 31. [Product Completion PRD V1.1](./docs/31-product-completion-prd-v1.1.md)
 32. [V1 Implementation Milestones & GitHub Issue Backlog](./docs/32-implementation-milestones-and-issues-v1.0.md)
-33. [M9 Backup & Recovery](./docs/32-m9-backup-recovery.md)
+33. [M9 Backup & Recovery](./docs/36-m9-backup-recovery.md)
 34. [M10 PWA Lifecycle & Release Contract](./docs/33-m10-pwa-lifecycle.md)
 35. [V1 Acceptance Runbook](./docs/34-v1-acceptance-runbook.md)
 36. [Cloudflare Pages Testing & Deployment](./docs/35-cloudflare-pages-testing-deployment.md)
 37. [GST V1 Supported-Scenarios Review](./docs/gst-supported-scenarios-review.md)
+38. [Architecture Evolution: SQLite to Browser PWA](./docs/37-architecture-evolution.md)
+39. [Current Implementation Status & Evidence Register](./docs/38-current-implementation-status.md)
 
 These documents are the source of truth. Implementation must not silently expand V1 scope or introduce GST rules in UI code.
 
