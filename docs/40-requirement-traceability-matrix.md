@@ -389,7 +389,7 @@ The current trace pass has now:
 The remaining work before Phase 1 can close is now narrower:
 
 1. Finish the per-property serializer audit for nested IndexedDB document records and migration-added SQLite fields, confirming every reader/writer/validator against the application aggregate and test evidence.
-2. Run a final document-link/consistency validation across all Markdown sources; the targeted relative links inspected so far resolve, but a complete automated link check has not yet been retained.
+2. Complete Markdown link validation: all 40 numbered documents plus the GST scenario review were scanned in four batches against the repository document inventory; zero broken relative Markdown links were found.
 3. Complete the final GitHub Actions run on the latest reconciliation commit. Multiple prior reconciliation commits passed; one intermediate test-stage failure was followed by green runs, with no root cause established for that transient failure.
 4. Keep product-owner decisions explicitly open or deferred where approval/evidence is missing. This includes GST-practitioner evidence, future-date policy approval, document/payment status enum cleanup, credit/debit note scope, one-versus-multiple business profiles, hosting/signing, support and private-pilot versus commercial scope.
 5. Only after the preceding evidence is complete, publish the frozen specification baseline and refreshed ChatGPT Project document pack.
