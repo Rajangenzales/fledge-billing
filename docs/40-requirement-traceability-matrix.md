@@ -865,3 +865,23 @@ The closed #55 implementation issue does not close the manual browser backup/res
 | audit_event | No general audit table/repository found | No store found | No tests; not implemented |
 
 This index connects the logical entities to their principal persistence/application boundaries and test files. It does not claim every individual field has a one-to-one SQLite/IndexedDB representation. Snapshot, migration-added and nested browser properties must still be verified when the adapter contract changes.
+
+
+## 39. BillingDocument property-group mapping
+
+The application aggregate in packages/application/src/document.ts defines the shared contract used by both persistence adapters. Its property groups map as follows:
+
+| BillingDocument properties | SQLite representation | Browser IndexedDB representation | Evidence / note |
+|---|---|---|---|
+| id, businessId, customerId | document primary/foreign keys and business/customer ownership | top-level documents record keys | Business scoping and duplicate ID tests |
+| documentType, status, documentNumber, financialYear, documentDate, dueDate, createdAt, finalizedAt, updatedAt | document columns; dueDate added by migration 13; number series separate | top-level document properties | Draft/finalize/numbering/cancel tests; partial/paid status mismatch remains |
+| placeOfSupplyStateId, gstEnabled, reverseCharge, supplierStateId, supplierGstRegistered, supplierGstin, recipientStateId, recipientRegistrationType, recipientGstin, ruleVersionId | document GST/jurisdiction/rule columns and migration-added registration/supply metadata | top-level document properties and tax snapshots | GST and historical rule-version tests; legal place-of-supply selection remains user-supplied |
+| supplierSnapshot, recipientSnapshot | document party snapshot columns added by migration 14 and subsequent business-detail snapshot migration 16 | nested supplier/recipient snapshot objects | Historical business/customer mutation test evidence |
+| paymentDetailsSnapshot, invoicePreferencesSnapshot, logoReferenceSnapshot | document snapshot columns added through later migrations | nested document snapshot properties; logo asset bytes in logoAssets store | Persistence historical output tests and logo-assets tests |
+| promotionalOffers | document_promotional_offer child table added by migration 17 | promotionalOffers array in document record | Persistence promotional offer snapshot test and IndexedDB test |
+| lines | document_item child table with description/HSN/rate/quantity/discount/tax-inclusive/tax-category/supply-nature snapshots | lines array with line-level source and calculation snapshots | Billing/GST/document/IndexedDB tests |
+| charges | document_charge child table with taxable/rate/category snapshot data | charges array | GST taxable-charge and IndexedDB additional-charge tests |
+| taxes | document_tax child table with tax type/rate/taxable amount/jurisdiction/rule/reverse-charge linkage | taxes array | GST component and historical snapshot tests |
+| subtotal, discountTotal, taxableTotal, exemptTotal, nonGstTotal, taxTotal, cessTotal, roundingResidual, grandTotal, notices | document totals and calculation metadata columns added across migrations | top-level totals/notices | GST, billing, persistence and PDF tests; exact rounding residual preserved |
+
+The SQLite schema is normalized into child tables and later additive migrations; IndexedDB stores the aggregate as nested records. The application contract is shared, but the physical shapes are intentionally different. A final field-by-field audit of every read/write serializer remains a required close-out check before baseline freeze.
