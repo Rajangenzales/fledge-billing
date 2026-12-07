@@ -751,3 +751,14 @@ packages/application/src/document.test.ts:
 - selects a document-type-compatible template when changing a draft type
 
 These application tests cover async repository ordering, error propagation, read-model composition and selected PDF output. The receipt PDF test does not prove a browser Payments screen can invoke it; no such UI wiring was identified.
+
+
+## 32. Remaining support test files reviewed
+
+- packages/application/src/config.test.ts: applies defaults for a minimal environment; rejects invalid port values with a safe message.
+- packages/domain/src/format-inr.test.ts: formats stored amounts without changing their scale; rejects a logo that is not a small PNG or JPEG; keeps the total with its label across print pages.
+- packages/domain/src/smoke.test.ts: is wired for future billing and GST modules.
+- packages/persistence/src/state-ut.test.ts: seeds the domain master and does not insert it again.
+- packages/web/src/local-date.test.js: uses the local calendar date around midnight rather than the UTC date; pads single-digit months and days.
+
+This completes the inventory of the current test files found in the repository tree for this review pass. It does not mean every individual assertion has been mapped to every PRD requirement or that all tests were executed on the final documentation commit.
