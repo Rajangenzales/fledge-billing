@@ -2,7 +2,7 @@
 
 **Document ID:** TRACE-001  
 **Version:** 1.0  
-**Status:** Freeze candidate; tasks 1–4 complete, final commit CI pending  
+**Status:** Frozen requirement-and-evidence baseline v1.0; product, acceptance and release gaps remain open  
 **Started:** 7 December 2026  
 **Scope:** Working requirement-to-code, automated-test and manual-evidence trace across repository documentation 01–40 and current implementation  
 **Rule:** A source file proves implementation presence, not end-to-end acceptance. Automated tests and owner-observed manual evidence are recorded separately. Missing evidence is not inferred.
@@ -380,7 +380,7 @@ Do not silently upgrade any row to Pass. The exact deployed URL and commit SHA f
 
 ## 17. Trace baseline scope and change control
 
-This working version records the requirement/evidence trace for the repository checkpoint verified on 7 December 2026. It includes the following broad coverage, but the detailed mapping and consistency checks below are not yet fully closed:
+This frozen version records the requirement/evidence trace for the repository checkpoint verified on 7 December 2026. It includes the following coverage:
 - Source-document groups 01–40 and the GST supported-scenarios review.
 - PRD V1.1 workstreams A0–M12 and explicit acceptance criteria.
 - Original docs/04 entities, key BillingDocument properties, persistence adapters and test-file references.
@@ -954,7 +954,7 @@ The trace now covers:
 
 Requirements with no current implementation are explicitly classified as absent, deferred, constrained or unverified rather than assigned an invented code path. Confirmed implementation defects, including the SQLite `logoReferenceSnapshot` omission and document-status contract mismatch, remain visible as mapped gaps.
 
-**Boundary:** This section records the close-out of Phase 1 task 1 (requirement-to-code trace). Tasks 2, 3 and 4 are separately closed in §§46–48. Task 5 (final baseline freeze) remains open; Phase 2 is not authorized.
+**Boundary:** This section records the close-out of Phase 1 task 1 (requirement-to-code trace). Tasks 2–5 are separately closed in §§46–49.
 
 
 ## 44. Test inventory and CI evidence checkpoint
@@ -999,7 +999,7 @@ For each traced requirement group, docs/40 now records the relevant automated te
 
 The CI record is commit-specific. The last completed green run at the time of this entry is run `47796086358` for commit `ef64b519ce59d8bdcdfd0add9199fe387047867f`; later task-closeout commits must receive their own completed run before the baseline can be frozen. One prior run (`47793962053`) recorded a single failed IndexedDB blocked-upgrade test; the exact test and 245/246 result are preserved in section 44.
 
-**Boundary:** This section records the close-out of Phase 1 task 2 only. It does not mean the application has passed manual acceptance. Tasks 3 and 4 are separately closed in §§47–48. Task 5 (final baseline freeze) remains open. Phase 2 is not authorized.
+**Boundary:** This section records the close-out of Phase 1 task 2 only. It does not mean the application has passed manual acceptance. Tasks 3–5 are separately closed in §§47–49.
 
 
 ## 47. Phase 1 task 3 close-out: gap and conflict classification
@@ -1030,7 +1030,7 @@ This register distinguishes implementation defects, constrained capabilities, ab
 | GAP-20 | Qualified GST practitioner review is reported but reviewer, amendment cutoff, scope, findings and approval are not recorded | Compliance evidence gap | docs/05/13/31/34/39 | Record review evidence before GST compliance sign-off |
 | GAP-21 | Intermittent CI history includes one failed IndexedDB blocked-upgrade test on run 47793962053, with 245/246 tests passing; later commits have green runs | Test-stability observation, not root-caused | Section 44 | Same-commit reproduction/root-cause only if repeated; exact final commit CI must pass |
 
-**Task 3 disposition:** Complete. The known findings are classified in this matrix. Task 4 cross-document reconciliation is separately closed in §48. Owner/practitioner decisions remain explicit gates, not silent implementation assumptions. Task 5 baseline freeze remains open.
+**Task 3 disposition:** Complete. The known findings are classified in this matrix. Task 4 cross-document reconciliation is separately closed in §48 and task 5 baseline freeze in §49. Owner/practitioner decisions remain explicit gates, not silent implementation assumptions.
 
 
 ## 48. Phase 1 task 4 close-out: cross-document reconciliation
@@ -1051,3 +1051,19 @@ Reconciliation completed across the governing document groups:
 **Link evidence:** the earlier full documentation scan recorded zero broken relative Markdown links across the numbered documentation set and GST scenario review. A subsequent targeted scan of seven updated authority/PRD/matrix files checked 102 relative links and found zero broken links. Newly added cross-references in docs/08, 10, 12, 17 and 39 point to existing repository documents.
 
 **Boundary:** This closes Phase 1 task 4. Task 5 remains open until the final documentation pack is frozen, the exact final repository commit is verified, and CI passes on that same commit. No code-verification or manual-acceptance phase is authorized before task 5 is complete.
+
+## 49. Phase 1 task 5 close-out: frozen documentation baseline
+
+**Disposition:** Complete. Documentation reconciliation baseline v1.0 is frozen as of 7 December 2026.
+
+The frozen baseline consists of:
+- This requirement-to-code and test-evidence matrix, including implementation classifications, known gaps, manual observations and source-document reconciliation.
+- docs/39, which defines authority order, current decisions, historical supersession and change control.
+- The reconciled governing specifications and acceptance documents in docs/01–38, plus README and the GST supported-scenarios review.
+- The eight-document foundation pack, with its authority note identifying the full GitHub repository as the live source of truth.
+
+The repository-wide documentation link scan previously found zero broken relative Markdown links across the numbered documentation set and GST scenario review. The final targeted scan of seven updated authority/PRD/matrix files checked 88 relative links and found zero broken links. All 45 repository test files are indexed; test evidence and gaps are classified separately from manual acceptance.
+
+**Validation boundary:** The freeze-candidate commit 8be6070f027156bb0cf1352fcd04b54cff0c222f passed CI run 47796941386, including 45 test files / 246 tests, typecheck, workspace build and browser build. The final status commit and its own CI run are recorded in the accompanying project handover. This documentation freeze does not close the open engineering defects, GST practitioner evidence, product-owner decisions, real-browser acceptance or release gates in docs/34, docs/38 and docs/39.
+
+**Change control:** Any subsequent change to code, product decisions, tests, manual evidence or specifications creates a new baseline revision. Update docs/38 and docs/40, record the relevant commit/PR and test evidence, and do not silently alter this frozen v1.0 record.
