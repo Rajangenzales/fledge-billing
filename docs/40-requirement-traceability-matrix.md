@@ -528,3 +528,16 @@ packages/persistence/src/migrate.test.ts:
 - reopens a file database at the current schema version
 
 The current migration registry contains versions 1–17. The migration runner validates sequential version numbers and unique migration names, checks installed migration history, refuses newer/inconsistent histories, and wraps each migration in a transaction. Automated migration tests provide source-level evidence; real user-database upgrade/recovery acceptance remains pending.
+
+
+## 25. Invoice-template control-surface trace
+
+The original docs/06 lists visibility, order, labels, typography, spacing, alignment, borders, logo placement, brand colours, number/date formatting and page behaviour. The current domain template model in packages/domain/src/template.ts supports:
+- template families and document-type matching;
+- section and field definitions with label, order, visibility, required and protected flags;
+- custom fields;
+- brand colour;
+- limited font preference (Source Sans/system);
+- density (comfortable/compact).
+
+The current inspected model does not expose arbitrary alignment, border styling, logo placement, number/date formatting rules or page-behaviour configuration, and it is not an unrestricted layout designer. These broader design-baseline controls are not all implemented. docs/06 has been updated to state this boundary. Visual invoice output remains a separate acceptance blocker.
