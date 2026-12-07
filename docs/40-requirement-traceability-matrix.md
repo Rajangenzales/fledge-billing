@@ -839,3 +839,29 @@ Live GitHub issue search on 7 December 2026 confirms:
 - GitHub milestone creation/assignment is still pending. The milestone groups in docs/32 are proposed planning groups, not active GitHub milestone records.
 
 The closed #55 implementation issue does not close the manual browser backup/restore acceptance gate. This is a deliberate distinction between implementation backlog status and product release acceptance.
+
+
+## 38. Database entity-to-code/test index
+
+| Entity / aggregate | SQLite writer/reader | Browser writer/reader | Automated test evidence |
+|---|---|---|---|
+| business + business_setting | packages/persistence/src/business.ts | business repository in packages/web/src/indexed-db.js | packages/persistence/src/business.test.ts; packages/domain/src/business-profile.test.ts; packages/web/src/App.test.jsx |
+| state_ut | packages/persistence/src/state-ut.ts | compiled domain reference data; no IndexedDB store | packages/persistence/src/state-ut.test.ts; packages/domain/src/state-ut.test.ts |
+| district | No table/repository | No store | No district tests; not implemented |
+| customer | packages/persistence/src/customer.ts | customer repository in packages/web/src/indexed-db.js | packages/persistence/src/customer.test.ts; packages/domain/src/customer.test.ts; packages/web/src/CustomerDirectory.test.jsx |
+| product_service | packages/persistence/src/product.ts | product repository in packages/web/src/indexed-db.js | packages/persistence/src/product.test.ts; packages/domain/src/product.test.ts; packages/web/src/ProductDirectory.test.jsx |
+| saved tax rates / tax_category | packages/persistence/src/product.ts and GST references in packages/persistence/src/gst.ts | savedGstRates store and product references in packages/web/src/indexed-db.js | packages/persistence/src/product.test.ts; packages/domain/src/product.test.ts; packages/web/src/indexed-db.test.js |
+| gst_rule_version / UTGST territory | packages/persistence/src/gst.ts | domain GST_RULE_VERSIONS and STATE_UTS; no dedicated rule store | packages/domain/src/gst.test.ts; packages/domain/src/state-ut.test.ts |
+| document | packages/application/src/document.ts; packages/persistence/src/document.ts | document repository and finalization helpers in packages/web/src/indexed-db.js | packages/application/src/document.test.ts; packages/persistence/src/document.test.ts; packages/web/src/indexed-db.test.js; packages/web/src/DocumentDirectory.test.jsx |
+| document_item / document_tax / document_charge | document child-row read/write helpers in packages/persistence/src/document.ts | nested line/tax/charge data in documents store in packages/web/src/indexed-db.js | packages/persistence/src/document.test.ts; packages/domain/src/gst.test.ts; packages/domain/src/billing.test.ts; packages/web/src/indexed-db.test.js |
+| payment (superseded) | Replaced by customer receipt and event repositories | Replaced by customerReceipts, paymentAllocationEvents and paymentAdjustmentEvents | See receipt/allocation/adjustment tests below |
+| customer_receipt / identity snapshot | packages/persistence/src/customer-receipt.ts | customerReceipts store and snapshot operations in packages/web/src/indexed-db.js | packages/persistence/src/customer-receipt.test.ts; packages/web/src/indexed-db.test.js |
+| payment_allocation_event | packages/persistence/src/allocation.ts | paymentAllocationEvents store in packages/web/src/indexed-db.js | packages/persistence/src/allocation.test.ts; packages/web/src/indexed-db.test.js |
+| payment_adjustment_event | packages/persistence/src/payment-adjustment.ts | paymentAdjustmentEvents store in packages/web/src/indexed-db.js | packages/persistence/src/payment-adjustment.test.ts; packages/web/src/indexed-db.test.js |
+| customer payment activity | packages/application/src/customer-payment-activity.ts and persistence snapshot reader | PaymentsDirectory read model via IndexedDB activity snapshot | packages/application/src/customer-payment-activity.test.ts; packages/persistence/src/customer-payment-activity.test.ts; packages/web/src/indexed-db.test.js |
+| number_series | packages/persistence/src/document.ts | numberSeries store and concurrent finalize helper in packages/web/src/indexed-db.js | packages/domain/src/billing.test.ts; packages/persistence/src/document.test.ts; packages/web/src/indexed-db.test.js |
+| invoice_template / template_section / template_field | packages/persistence/src/template.ts | templates store and template repository in packages/web/src/indexed-db.js | packages/domain/src/template.test.ts; packages/persistence/src/template.test.ts; packages/application/src/template.test.ts; packages/web/src/indexed-db.test.js |
+| app_setting | No table/repository found | No store found | No tests; not implemented |
+| audit_event | No general audit table/repository found | No store found | No tests; not implemented |
+
+This index connects the logical entities to their principal persistence/application boundaries and test files. It does not claim every individual field has a one-to-one SQLite/IndexedDB representation. Snapshot, migration-added and nested browser properties must still be verified when the adapter contract changes.
