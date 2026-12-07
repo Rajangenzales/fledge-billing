@@ -37,7 +37,7 @@
 | PRD-C02 | Seven optional sector presets and matching templates | Domain preset/template definitions and browser setup workflow | Preset/template tests to map fully | Not fully accepted | Implemented foundation / manual pending |
 | PRD-C03 | Customer CRUD and business ownership | Browser customer repository in `indexed-db.js`; SQLite customer persistence | Customer adapter tests to map fully | Owner created sample customer; full CRUD/scoping pending | Implemented foundation / manual pending |
 | PRD-C04 | Products/services, HSN/SAC, units, price, discount and saved rates | Browser product/saved-rate repositories; SQLite product persistence | Product and saved-rate tests to map fully | User entered saved GST rates and product; edit/inactive/reload pending | Implemented foundation / manual pending |
-| PRD-C05 | Tax invoice, non-GST invoice, Bill of Supply, quotation and receipt workflows | Domain document types; application document workflow; receipt/payment application services | Domain/application/persistence document and payment tests | Owner saw only three document types in UI; full supported document matrix not accepted | Partial / UI discrepancy to trace |
+| PRD-C05 | Tax invoice, non-GST invoice, Bill of Supply, quotation and receipt workflows | Domain DOCUMENT_TYPES includes five values; DocumentDirectory.jsx exposes four choices (tax invoice, non-GST invoice, Bill of Supply, quotation). Ordinary payment receipts are a separate event/workflow, not a rendered invoice document. Receipt render/print-line APIs exist in application/browser entry, but no receipt print/PDF UI wiring is identified. | Document type and payment tests exist; receipt output tests cover application layer | Owner previously observed fewer document types; browser acceptance not complete | Partial: four document choices in browser; ordinary receipt acknowledgement UI/output not proven |
 | PRD-C06 | Draft/edit/validation/finalize/retrieve/cancel | `packages/application/src/document.ts`; persistence document adapters | Application and persistence document tests | Owner created/finalized synthetic invoice; draft/reopen/cancel lifecycle pending | Implemented / automated evidence; manual pending |
 | PRD-C07 | Invoice numbering and financial-year uniqueness | Application number-series logic; SQLite and IndexedDB number-series stores | Billing/application/persistence tests | FY boundary and retry acceptance pending | Implemented / automated evidence; manual pending |
 | PRD-C08 | Supported GST calculation and display | `packages/domain/src/gst.ts`; application document calculation; persistence tax snapshots | GST/billing/application/persistence tests | Owner observed GST amount and total; place-of-supply UI unclear | Partial / constrained |
@@ -229,7 +229,27 @@ The following backup-schema references were found to be stale and corrected in t
 
 This closes the identified schema-version documentation conflict. It does not mean all documentation conflicts or the full trace are complete.
 
-## 12. Remaining trace work
+
+## 13. Payments, receipts and adjustment scope clarification
+
+The payment specifications were checked against docs 12 and 14–20 and the current browser/application paths:
+
+| Requirement | Current implementation | Evidence boundary / classification |
+|---|---|---|
+| Record ordinary customer receipts and advances | Application workflow plus SQLite and IndexedDB persistence; Payments screen exposes record receipt | Implemented foundation; manual workflow acceptance pending |
+| Allocate/release receipts against invoices | Event-based application and persistence commands; browser Payments screen actions | Implemented with automated financial-invariant coverage; manual acceptance pending |
+| Refunds and reversals | Append-only payment adjustment events; browser Payments screen actions | Implemented as money events; statutory refund voucher is explicitly out of scope |
+| Receipt-time identity snapshot | Migration 12 and browser receipt snapshot | Implemented; snapshot immutability is tested |
+| Ordinary payment receipt rendering | Application render/print-lines and PDF export APIs | Application-layer capability only; no customer-facing browser print/PDF controls identified |
+| Customer payment activity | Consistent snapshot/read model integrated into browser Payments screen | Implemented view; no separate downloadable customer statement/PDF/email/WhatsApp |
+| Statutory receipt/refund vouchers | No statutory voucher classification/numbering/rendering workflow | Not implemented; qualified practitioner and product approval gate |
+| Credit/debit notes | Design proposal in docs/16 only; no note schema, tax logic or workflow authorized | Not implemented; owner/accountant and practitioner decisions required |
+
+**Product-scope conflict to resolve before freezing:** Original PRD V1 (docs/02, §21–22) describes linked credit/debit-note support as a product capability. The current M8 design record (docs/12, §16) and dedicated design proposal (docs/16) explicitly say the note workflow is design-only and no implementation is authorized until owner/accounting decisions and qualified practitioner review are complete. Product Completion PRD V1.1 lists automatic statutory treatment of credit/debit notes as a non-goal, but does not unambiguously state whether a purely commercial note workflow is in or out of V1. This requires an explicit product-owner decision. Do not implement or claim it by inference.
+
+**Receipt terminology:** Keep an ordinary commercial payment acknowledgement distinct from a statutory GST receipt voucher. The existence of a domain document type named receipt does not prove the browser has a receipt document workflow.
+
+## 14. Remaining trace work
 
 This document is deliberately not marked complete. Continue the trace across the remaining authoritative and historical specifications, including:
 
