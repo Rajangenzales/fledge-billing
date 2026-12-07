@@ -485,3 +485,31 @@ This table maps the original docs/04 fields to the current SQLite model and brow
 | B4 Payments | Browser receipt, allocation, adjustment stores and PaymentsDirectory UI | indexed-db.test.js covers idempotency, activity snapshot, concurrent allocations, refund/reversal and business scoping | Automated foundation; full manual payment/receipt acceptance pending |
 
 **Runtime version note:** The current CI workflow pins Node 22, while the project owner's prior local baseline used Node 24.22.2. Both have supporting evidence, but the formal minimum/supported Node policy is not explicitly declared as an engines constraint in the root package manifest. Treat Node 22 as the CI runtime, not an inferred universal support promise.
+
+
+## 23. Business, customer and product validation test trace
+
+packages/persistence/src/business.test.ts:
+- saves and updates the local business without changing its id
+- rejects an invalid GSTIN without replacing the saved profile
+- rejects a state that is not in the master and rolls back
+- waits for asynchronous repository completion and propagates rejection
+
+packages/persistence/src/customer.test.ts:
+- requires a business profile before a customer can be saved
+- creates, lists, and deactivates customers for the business
+- leaves the saved customer unchanged when a GSTIN is rejected
+- waits for asynchronous customer repositories and propagates write failures
+
+packages/persistence/src/product.test.ts:
+- requires a business profile before a product can be saved
+- saves a user GST rate and a taxable product without calculating tax
+- leaves the saved product unchanged when the price is rejected
+- rejects a product that references a saved GST rate owned by another business
+
+packages/application/src/product.test.ts:
+- waits for a delayed product write before resolving
+- propagates repository read failures instead of returning an empty list
+- propagates repository write failures instead of reporting a created product
+
+These tests establish validation and repository error-handling paths. The owner-observed GSTIN rejection remains unresolved because the exact input and validation message were not retained; the test suite's invalid-GSTIN rejection does not establish that the owner's input was valid or invalid.
