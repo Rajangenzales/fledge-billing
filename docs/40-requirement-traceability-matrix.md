@@ -542,3 +542,41 @@ The original docs/06 lists visibility, order, labels, typography, spacing, align
 - density (comfortable/compact).
 
 The current inspected model does not expose arbitrary alignment, border styling, logo placement, number/date formatting rules or page-behaviour configuration, and it is not an unrestricted layout designer. These broader design-baseline controls are not all implemented. docs/06 has been updated to state this boundary. Visual invoice output remains a separate acceptance blocker.
+
+
+## 26. Payment-event, receipt-snapshot and activity test trace
+
+packages/persistence/src/customer-receipt.test.ts:
+- upgrades a version-8 database through the current additive migration chain
+- returns zero advance before any receipt
+- records a customer receipt before any invoice exists and derives advance balance
+- makes retries idempotent and rejects reuse of a key for different details
+- keeps receipt identity unchanged when business and customer masters later change
+- prints a payment acknowledgement from the saved identity snapshot and original payment date
+- blocks formal printing of legacy receipts without receipt-time identity
+- rejects invalid dates, zero amounts, and fractions of a paisa
+
+packages/persistence/src/allocation.test.ts:
+- upgrades a version-9 database through the current migration chain
+- allocates receipts to finalized invoices and derives outstanding and advance balances
+- releases an allocation as a compensating event without deleting history
+- rejects draft invoices and over-allocation
+
+packages/persistence/src/payment-adjustment.test.ts:
+- upgrades schema version 10 with migration 11 only
+- records partial refunds and reduces the customer advance
+- requires active allocations to be released before a refund
+- reverses a refund entry without pretending money was returned, and supports receipt reversal
+- limits later allocations to the unrefunded receipt balance
+- rejects receipt reversal while allocations or net refunds remain
+
+packages/persistence/src/customer-payment-activity.test.ts:
+- reads customer events and summary totals through one committed snapshot
+- does not return an empty snapshot for a customer outside the business
+- keeps all reads on the same SQLite snapshot while another connection commits
+
+packages/web/src/logo-assets.test.js:
+- persists scoped logo assets and includes them in encrypted-backup records
+- rejects an asset belonging to another business
+
+These tests establish selected SQLite and browser persistence invariants. The corresponding browser Payments user journey, receipt rendering/export UI, and real-device behaviour remain separate manual acceptance items.
