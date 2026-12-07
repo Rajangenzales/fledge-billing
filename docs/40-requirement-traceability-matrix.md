@@ -72,7 +72,7 @@ The original database design is a logical model, not a physical schema shared id
 | invoice_template | Template schema/repository | `templates` store | Implemented concept; richer revision/section model |
 | template_section | SQLite template section/field structures | Template configuration/revision data in `templates` records | Concept represented; exact shape mapping pending |
 | app_setting | No dedicated implementation confirmed | No dedicated store | Not evidenced; verify whether unused/out of scope |
-| business_setting | Business settings embedded in business/profile or related records; exact mapping pending | No dedicated store confirmed | Needs field-level trace |
+| business_setting | Dedicated SQLite table created by businessProfile migration | No dedicated IndexedDB store confirmed; settings are represented in browser business/profile records where applicable | Implemented in SQLite; browser physical mapping needs field-level trace |
 | audit_event | No general audit-event table confirmed | No general audit-event store | Not evidenced; likely not implemented |
 | Future entities (branch/user/role/sync/e-invoice/e-waybill/credit/debit/inventory/ledger/reconciliation) | No current implementation claimed | No current implementation claimed | Future-only/non-goals unless separately approved |
 
@@ -339,7 +339,25 @@ docs/35 is a proposed Cloudflare Pages testing-host plan, not evidence of an act
 - Hosting provider and operations ownership remain product-owner decisions.
 - A successful hosting status must not be treated as app acceptance or production readiness.
 
-## 18. Remaining trace work
+
+## 18. Database schema observations from migration DDL
+
+Direct inspection of migration DDL refined the logical-entity crosswalk:
+
+- SQLite migration inventory is sequential through version 17. The migration runner validates version/name continuity and applies each migration in a transaction.
+- SQLite has a dedicated business_setting table. The original logical design's district table is not present in the inspected migration inventory; neither business nor customer DDL currently establishes a district_id field. Do not imply district normalization is implemented.
+- Customer DDL includes notes and State/UT references; later migration 15 adds customer credit-period data, which was not in the original docs/04 entity sketch.
+- Product DDL includes a dedicated tax_category table and saved_gst_rate table. Product-to-rate ownership and category constraints are enforced in the repository/schema.
+- Document DDL contains the original five document_type values, including receipt. This is a domain/database enum, not proof that all five are exposed in the browser UI.
+- Document and line-item schemas have evolved beyond docs/04: supplier/recipient GST snapshots, reverse-charge metadata, exempt/non-GST/cess totals, rounding residual, calculation notes, document due date, party snapshots, promotional offers and tax rows were added through migrations.
+- Template storage is richer than the original design sketch: invoice_template metadata plus template_section and template_field tables, with revision/version/default constraints.
+- The original single payment entity is not the current payment model. SQLite uses customer_receipt, payment_allocation_event and payment_adjustment_event, plus receipt identity snapshots. The browser uses corresponding receipt/allocation/adjustment stores.
+- app_setting and audit_event were not found in the inspected migration inventory. They remain conceptual/not evidenced, not implemented claims.
+- Browser IndexedDB is not a table-for-table copy of SQLite. It has eleven stores and uses nested document records; schema parity must be expressed as domain contracts and field-level mapping, not identical physical DDL.
+
+The database design crosswalk remains incomplete until every field in docs/04 and every migration-added field is mapped to its writer, reader, validation rule and test evidence.
+
+## 19. Remaining trace work
 
 This document is deliberately not marked complete. Continue the trace across the remaining authoritative and historical specifications, including:
 
