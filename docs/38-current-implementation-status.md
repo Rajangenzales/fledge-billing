@@ -72,6 +72,7 @@ It does not:
 - Calculate cess.
 - Automate exports, imports, SEZ treatment or all cross-border/transaction-specific rules.
 - Establish GST registration status or provide a complete statutory compliance determination.
+- Enforce the proposed future-dated GST invoice rejection or provide a dedicated historical-import workflow; the current document finalization path does not establish these controls.
 
 The supported-scenarios review remains the reference for this boundary. Do not describe the product as fully GST-compliant or a statutory tax adviser on the basis of calculation tests alone.
 
