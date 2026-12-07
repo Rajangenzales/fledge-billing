@@ -80,7 +80,7 @@ The original database design is a logical model, not a physical schema shared id
 
 | ID | Principle | Evidence | Classification |
 |---|---|---|---|
-| DB-P01 | Normalized entities, snapshots, version references, controlled migrations | SQLite migration history 1–17; IndexedDB v6; separate adapters | Implemented foundation; detailed schema audit pending |
+| DB-P01 | Normalized entities, snapshots, version references, controlled migrations | SQLite migration history 1–17; IndexedDB v6; separate adapters; entity/property and migration index in sections 21 and 42 | Implemented foundation; physical schemas intentionally differ; real-user migration/upgrade acceptance pending |
 | DB-P02 | Finalized document snapshots protect historical invoices | `packages/application/src/document.ts`; `packages/persistence/src/document.ts`; browser `writeDocument` in `packages/web/src/indexed-db.js`; migrations 6, 12–17 | `packages/persistence/src/document.test.ts`; `packages/application/src/document.test.ts`; `packages/web/src/indexed-db.test.js`; `packages/application/src/pdf.test.ts` | Snapshot paths are mapped; SQLite logoReferenceSnapshot omission remains a confirmed defect |
 | DB-P03 | Saved product rate distinct from statutory GST rule version | Saved GST rate store vs `gst_rule_version` and domain rule catalogue | Implemented concept |
 | DB-P04 | State/UT IDs and historical jurisdiction context | State references and document supplier/recipient/place-of-supply snapshots | Partial; browser UX and full historical state context need acceptance |
@@ -883,7 +883,7 @@ The application aggregate in packages/application/src/document.ts defines the sh
 | taxes | document_tax child table with tax type/rate/taxable amount/jurisdiction/rule/reverse-charge linkage | taxes array | GST component and historical snapshot tests |
 | subtotal, discountTotal, taxableTotal, exemptTotal, nonGstTotal, taxTotal, cessTotal, roundingResidual, grandTotal, notices | document totals and calculation metadata columns added across migrations | top-level totals/notices | GST, billing, persistence and PDF tests; exact rounding residual preserved |
 
-The SQLite schema is normalized into child tables and later additive migrations; IndexedDB stores the aggregate as nested records. The application contract is shared, but the physical shapes are intentionally different. Section 41 is an aggregate-level parity summary, not proof that every property and migration-added field has been traced through every read/write serializer and named test. That detailed field-by-field audit remains a required Phase 1 close-out check.
+The SQLite schema is normalized into child tables and later additive migrations; IndexedDB stores the aggregate as nested records. The application contract is shared, but the physical shapes are intentionally different. Sections 21, 41 and 42 together record the inspected core property groups, migration additions, principal writers/readers and named tests. This is a requirement-level trace, not an assertion-by-assertion coverage proof. Confirmed exceptions and deliberately absent concepts remain explicit.
 
 
 ## 40. Confirmed document logo snapshot adapter gap
