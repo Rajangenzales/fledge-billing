@@ -16,7 +16,7 @@ the browser and make a fresh backup after important changes.
 4. Store the file somewhere separate from this device and keep the passphrase
    separately in a secure place.
 
-The export encrypts all ten business-owned IndexedDB stores with AES-GCM-256.
+The export encrypts all eleven business-owned IndexedDB stores with AES-GCM-256.
 The key is derived from the passphrase using PBKDF2-SHA-256 and a fresh random
 salt; each export also uses a fresh random IV. The file contains sensitive
 business, customer, invoice, and payment data. Do not share it as an ordinary
@@ -43,9 +43,7 @@ unchanged.
 
 ## Compatibility and scope
 
-Backup format version 1 supports IndexedDB schema version 5 only. A backup
-from an older or newer schema is rejected without modifying the workspace;
-restore is not a schema migration mechanism. Create a fresh export after
+Backup format version 1 records the IndexedDB database schema version. The current database schema version is 6. Restore accepts schema version 6 and includes a narrowly defined compatibility upgrade for schema version 5 backups that predate the `logoAssets` store, adding that empty store to the restored payload. Other older or newer schema versions are rejected without modifying the workspace. This compatibility step is not a general schema migration mechanism. Create a fresh export after
 upgrading Fledge. Version compatibility is expanded only with explicit
 conversion logic and tests.
 
@@ -58,7 +56,7 @@ implemented.
 
 Automated browser tests create a valid business with a finalized GST invoice,
 receipt, and partial allocation; export it; restore it into a clean IndexedDB
-profile; compare record counts and records in all ten stores; and verify the
+profile; compare record counts and records in all eleven stores; and verify the
 restored invoice outstanding amount and customer advance. Tests also cover
 current schema compatibility, rejection of older/newer schemas, corrupted
 files, wrong passphrases, malformed records, and transaction rollback.
