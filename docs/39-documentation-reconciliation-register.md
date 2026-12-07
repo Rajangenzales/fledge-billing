@@ -63,6 +63,7 @@ The README is an index and summary, not the authority for detailed status. GitHu
 5. Resolve hosting ownership, public pilot versus commercial V1 scope, authentication/subscription requirements, support and operational ownership.
 6. Preserve and test the narrow schema-v5-to-v6 backup compatibility conversion; define explicit conversion logic and tests for any future schema beyond v6.
 7. Obtain founder approval of the final product name before any rename work.
+8. Confirm and implement the proposed future-date/historical-import policy for GST invoices. Current finalization does not enforce future-date rejection or provide a dedicated historical-import workflow; see docs/13 and docs/40.
 
 ## 6. Change-control rule
 
