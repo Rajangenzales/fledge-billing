@@ -83,3 +83,9 @@ for current implementation details and release gates.
 
 ## 12. Future
 Possible later features: staged releases, update channels, admin-controlled deployment, telemetry with explicit privacy controls.
+
+## 13. Current V1 distribution decision (7 December 2026)
+This document's platform-general discussion is an architectural background, not approval to ship multiple installers in V1. The approved V1 distribution is PWA-only. Desktop installers are deferred to a separately approved milestone. First installation requires an online load; documented offline shell use begins only after the required assets have been successfully cached. First-load offline installation is unsupported.
+
+The implemented PWA lifecycle and its exact cache/update limitations are specified in [docs/33](./33-m10-pwa-lifecycle.md). Production hosting, real-browser/device installation, offline, update and recovery verification remain release gates in [docs/31](./31-product-completion-prd-v1.1.md) and [docs/34](./34-v1-acceptance-runbook.md). The release manifest is not a substitute for signed release provenance; see the M10 contract.
+
