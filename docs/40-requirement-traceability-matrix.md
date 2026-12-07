@@ -2,7 +2,7 @@
 
 **Document ID:** TRACE-001  
 **Version:** 1.0  
-**Status:** Frozen requirement-and-evidence baseline; product/release gaps remain open  
+**Status:** Working requirement-and-evidence trace; Phase 1 close-out and baseline freeze pending  
 **Started:** 7 December 2026  
 **Scope:** Working requirement-to-code, automated-test and manual-evidence trace across repository documentation 01–40 and current implementation  
 **Rule:** A source file proves implementation presence, not end-to-end acceptance. Automated tests and owner-observed manual evidence are recorded separately. Missing evidence is not inferred.
@@ -378,7 +378,7 @@ Do not silently upgrade any row to Pass. The exact deployed URL and commit SHA f
 
 ## 17. Trace baseline scope and change control
 
-This version freezes the requirement/evidence trace for the current repository state as of 7 December 2026. It includes:
+This working version records the requirement/evidence trace for the repository checkpoint verified on 7 December 2026. It includes the following broad coverage, but the detailed mapping and consistency checks below are not yet fully closed:
 - Source-document groups 01–40 and the GST supported-scenarios review.
 - PRD V1.1 workstreams A0–M12 and explicit acceptance criteria.
 - Original docs/04 entities, key BillingDocument properties, persistence adapters and test-file references.
@@ -390,7 +390,7 @@ This version freezes the requirement/evidence trace for the current repository s
 
 The trace records known gaps rather than treating them as passes. In particular, the SQLite logoReferenceSnapshot omission, legacy partial/paid document statuses, future-date policy, GST legal-determination limits, receipt export UI gap, PDF runtime defect and visual output issues remain explicitly open. Product-owner/practitioner decisions remain open or deferred in docs/39 and GitHub issue #59.
 
-**Freeze rule:** This document is the baseline evidence map, not a claim that V1 is release-ready. Any subsequent code change, owner decision, new test evidence or manual acceptance result must update the relevant source document, docs/38 and this matrix under the change-control rule in docs/39. Phase 2 code verification may now use this frozen baseline without silently rewriting its scope.
+**Close-out rule:** This document is not yet the frozen baseline and does not authorize Phase 2. Complete the remaining requirement-to-code/test/manual-evidence mappings, reconcile contradictory status statements and linked specifications, and record the final repository commit plus successful CI run. Only then may Phase 1 be declared complete. Any subsequent code change, owner decision, new test evidence or manual acceptance result must update the relevant source document, docs/38 and this matrix under the change-control rule in docs/39.
 ## 18. QA and release workstream trace (PRD M11–M12)
 
 | Workstream requirement | Evidence / current state | Classification |
@@ -475,7 +475,7 @@ This table maps the original docs/04 fields to the current SQLite model and brow
 
 | Workstream | Requirement and implementation evidence | Automated/manual evidence | Disposition |
 |---|---|---|---|
-| A0 Repository/environment | Root package pins pnpm 9.15.9; Node is used by packages/app and SQLite persistence. CI uses Node 22. Owner's local baseline used Node 24.22.2 and pnpm 9.15.9. | Owner reported frozen install, tests (45 files/246 tests at that baseline), typecheck, workspace build and web build passed. Current CI is running on Node 22. | Reproducible baseline evidence exists, but supported Node floor/version policy should be stated explicitly; final-commit checks still pending |
+| A0 Repository/environment | Root package pins pnpm 9.15.9; Node is used by packages/app and SQLite persistence. CI uses Node 22. Owner's local baseline used Node 24.22.2 and pnpm 9.15.9. | Owner reported frozen install, tests (45 files/246 tests at that baseline), typecheck, workspace build and web build passed. Current CI is running on Node 22. | Reproducible baseline evidence exists, but supported Node floor/version policy should be stated explicitly; the verified checkpoint CI run passed; a new CI run is required if this working matrix is subsequently changed |
 | A1 Continuous integration | .github/workflows/ci.yml runs frozen install, tests, typecheck, workspace build and web build on pull requests and main pushes | Multiple docs-only commits passed CI. One intermediate run failed at the test step after install, then later commits passed; its detailed failure log was unavailable. The latest reconciliation commit run is queued/in progress. | Workflow implemented; final reconciliation commit and release-candidate CI gate remain open |
 | B0 IndexedDB foundation | Native IndexedDB open/versionchange/blocked-upgrade handling, scoped repositories, transaction helper and browser storage error handling in packages/web/src/indexed-db.js | indexed-db.test.js covers create/reopen, quota/unavailable storage, blocked upgrade, versionchange and preserving data across upgrade | Automated foundation; real-browser quota/blocked-upgrade/durability acceptance pending |
 | B1 Product and saved GST rates | Browser repositories for products and savedGstRates; cross-business saved-rate ownership validation | indexed-db.test.js covers product/rate persistence, active state, duplicates and cross-business writes | Automated foundation; owner manual edit/inactive/reload acceptance pending |
@@ -805,7 +805,7 @@ This table traces each PRD workstream's explicit acceptance criteria, not just i
 
 docs/02 §7 and §11 require document lifecycle to remain independent from derived payment settlement. The current payment activity model derives outstanding/settled balances from receipt/allocation/adjustment events and the inspected payment workflows do not mutate document status to partial/paid. However, the shared DocumentStatus TypeScript union and SQLite document.status CHECK constraint still permit "partial" and "paid" alongside draft/finalized/cancelled. The browser cancel path only writes cancelled; finalization writes finalized.
 
-**Classification:** Runtime behaviour currently follows the separation principle in inspected write paths, but the type/schema contract still allows the prohibited coupling. No test or migration removes or formally deprecates these legacy status values. Record as a schema/domain contract mismatch to resolve before the baseline is frozen; do not claim the invariant is enforced by the type or database.
+**Classification:** Runtime behaviour currently follows the separation principle in inspected write paths, but the type/schema contract still allows the prohibited coupling. No test or migration removes or formally deprecates these legacy status values. Record as a schema/domain contract mismatch for Phase 2 code verification; do not claim the invariant is enforced by the type or database.
 
 
 ## 36. Foundation specification trace (docs/01–11)
@@ -883,7 +883,7 @@ The application aggregate in packages/application/src/document.ts defines the sh
 | taxes | document_tax child table with tax type/rate/taxable amount/jurisdiction/rule/reverse-charge linkage | taxes array | GST component and historical snapshot tests |
 | subtotal, discountTotal, taxableTotal, exemptTotal, nonGstTotal, taxTotal, cessTotal, roundingResidual, grandTotal, notices | document totals and calculation metadata columns added across migrations | top-level totals/notices | GST, billing, persistence and PDF tests; exact rounding residual preserved |
 
-The SQLite schema is normalized into child tables and later additive migrations; IndexedDB stores the aggregate as nested records. The application contract is shared, but the physical shapes are intentionally different. A final field-by-field audit of every read/write serializer remains a required close-out check before baseline freeze.
+The SQLite schema is normalized into child tables and later additive migrations; IndexedDB stores the aggregate as nested records. The application contract is shared, but the physical shapes are intentionally different. Section 41 is an aggregate-level parity summary, not proof that every property and migration-added field has been traced through every read/write serializer and named test. That detailed field-by-field audit remains a required Phase 1 close-out check.
 
 
 ## 40. Confirmed document logo snapshot adapter gap
@@ -906,4 +906,4 @@ The shared BillingDocument type and application toDocument() populate logoRefere
 | Allocation and adjustment events | SQLite allocation.ts and payment-adjustment.ts; browser paymentAllocationEvents/paymentAdjustmentEvents | Append-only allocation/release/refund/reversal events; tests cover invariants and idempotency. |
 | Customer payment activity | Application read model; SQLite and IndexedDB snapshot readers | Derived balances and event history are read from one consistent snapshot; separate downloadable statement absent. |
 
-**Serializer close-out:** The confirmed cross-adapter mismatch is logoReferenceSnapshot. The document status enum/schema mismatch is a separate domain-contract issue. All other reviewed core aggregate mappings are recorded above; remaining unverified edge cases are explicitly classified as manual acceptance or future code-verification work rather than presumed parity.
+**Interim serializer finding summary:** The confirmed cross-adapter mismatch is `logoReferenceSnapshot`. The document status enum/schema mismatch is a separate domain-contract issue. The aggregate-level review is useful evidence, but it does not close the field-by-field serializer audit. Remaining unverified mappings must be traced and classified before Phase 1 baseline freeze.
