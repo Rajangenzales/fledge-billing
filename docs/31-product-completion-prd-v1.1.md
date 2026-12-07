@@ -61,6 +61,8 @@ The current main-branch browser implementation includes IndexedDB persistence fo
 
 Refer to [W2 IndexedDB Foundation](./30-w2-indexeddb-foundation-and-local-setup.md), [W1H Audit](./29-w1h-final-async-boundary-audit.md), and the original roadmap for detailed implementation boundaries.
 
+**Document/payment state contract note (7 December 2026):** Payment activity is derived from receipt/allocation/adjustment events and current inspected write paths do not change document status to partial/paid. However, the shared DocumentStatus type and SQLite status constraint still allow `partial` and `paid` as document statuses. This remains a type/schema contract mismatch against the original PRD's separation rule; see [traceability matrix](./40-requirement-traceability-matrix.md).
+
 **CI reconciliation (7 December 2026):** The historical CI row above records the earlier planning snapshot. The repository now has an enabled GitHub Actions workflow at `.github/workflows/ci.yml` that runs frozen pnpm install, tests, typecheck, workspace build and browser build on pull requests and pushes to `main`. The project owner's earlier local baseline passed those commands (45 test files / 246 tests at that baseline). Documentation-reconciliation commits have also triggered CI runs; do not treat a run on an intermediate documentation commit as release-candidate sign-off. Record the exact final commit and completed run before release.
 
 
