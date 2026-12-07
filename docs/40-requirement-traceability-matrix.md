@@ -580,3 +580,12 @@ packages/web/src/logo-assets.test.js:
 - rejects an asset belonging to another business
 
 These tests establish selected SQLite and browser persistence invariants. The corresponding browser Payments user journey, receipt rendering/export UI, and real-device behaviour remain separate manual acceptance items.
+
+
+## 27. Invoice issue-date policy trace
+
+docs/08, docs/12 and docs/13 describe a proposed rule that future dates may be used on drafts/pro-forma documents but a GST tax invoice must not be finalized with an issue date later than actual finalization; historical invoices genuinely issued outside the app would need a separate import path and system-entry timestamp.
+
+Current application code uses the user-selected documentDate to derive financialYear and records finalizedAt separately. The inspected application and SQLite finalization paths do not enforce the proposed future-date rejection or provide a dedicated historical-import workflow. No corresponding test was found in the reviewed test files. docs/13 now records this as a current implementation gap.
+
+**Classification:** Proposed compliance/product control, not implemented or acceptance-tested. Product owner and qualified practitioner must confirm the policy; engineering must not imply it is already enforced.
