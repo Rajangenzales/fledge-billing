@@ -145,3 +145,7 @@ M8-04 does not:
 6. Keep statutory receipt-voucher automation blocked until qualified GST-practitioner review and the applicable source/effective-date checks are recorded.
 
 **Stop condition:** If the receipt number, legacy-record handling or snapshot display policy is not approved, do not invent it in code.
+
+## Current implementation reconciliation (7 December 2026)
+
+M8-04A receipt identity snapshots are implemented by migration 12 and the receipt persistence/browser adapters. M8-04B ordinary payment receipt render/print-line and local PDF export APIs are implemented in the application layer with automated tests. The browser Payments screen does not currently expose a customer-facing receipt print/PDF workflow; no such UI wiring is identified. Statutory receipt-voucher/refund-voucher classification, GST advance treatment, human-facing receipt serial numbering and separate downloadable customer statements remain outside the implemented scope or gated on owner/practitioner decisions. Real-browser receipt acceptance remains pending. See docs/18–20, docs/38 and docs/40.
