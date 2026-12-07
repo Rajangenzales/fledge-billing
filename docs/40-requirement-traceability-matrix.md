@@ -435,6 +435,7 @@ Do not mark this matrix complete or freeze the documentation baseline until thes
 - Exact minimum OS/browser support floors, beyond the current latest-three-major browser policy.
 - One versus multiple business profiles per local installation. Current browser store enforces one business profile.
 - Canonical hosting provider/project, actual URL, deployment permissions, distribution and rollback ownership.
+**Hosting-provider ambiguity:** docs/34 records historical Vercel deployment statuses for `fledge-billing-v1`, while docs/35 proposes Cloudflare Pages project `fledge-billing-test` and explicitly says project creation/deployment are pending. Neither record establishes a verified current public URL and deployed commit. The product owner must select and own the canonical testing/production host; do not assume either proposal is live.
 - Artifact signing/integrity-key ownership. Current release manifest is unsigned.
 - Support channel, response expectations and incident owner.
 - Whether authentication, subscriptions and payment-gateway capability are mandatory for the intended private pilot or public/commercial V1.
