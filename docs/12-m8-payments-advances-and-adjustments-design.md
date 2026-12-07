@@ -9,7 +9,7 @@
 
 M8 adds a traceable financial-event model for customer receipts, advances, allocations, refunds/reversals, receipts and linked credit/debit notes.
 
-The read-only audit found no payment domain model, payment repository/use case, payment migration, advance/allocation/refund workflow or credit/debit-note implementation. Existing `paymentDetails` is unstructured business-profile text. The standalone receipt document is not linked to payment events. Existing `partial`/`paid` document status values conflict with the required separation of document lifecycle and payment state.
+The read-only audit on 31 October 2026 found no payment domain model, payment repository/use case, payment migration, advance/allocation/refund workflow or credit/debit-note implementation at that historical checkpoint. This statement is not the current implementation status: M8-02A/B/C receipts, allocations/releases and refunds/reversals have since been implemented in SQLite and IndexedDB, with browser Payments integration. Credit/debit notes and statutory voucher/tax effects remain gated. See §16 and docs/15–20. The legacy `partial`/`paid` document status values remain a separate type/schema contract mismatch.
 
 This is a design, not permission to begin implementation before statutory and product decisions are resolved.
 
